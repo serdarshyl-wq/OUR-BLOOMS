@@ -2,58 +2,76 @@
   GALLERY — TABLET
   Bileşenlerdeki Tailwind sınıfları desktop (1280px) içindir; tablette değişen değerler
   burada @apply ile ezilir. Font boyutları globals.css içindeki clamp token'larıyla akışkan.
-  homepage-*.css dosyalarından sonra import edilir; ortak bloklarda (CtaBlock, Footer) Gallery değerleri öne geçer.
+  homepage-*.css dosyalarından sonra import edilir; ortak bloklarda (CtaBlock, Header, Footer) Gallery değerleri öne geçer.
 
   - Dikey tablet (768px – 1023px, md:max-lg:): referans public/referanslar/sweet-flower-gallery/gallery-tablet.png (800px)
-  - Yatay tablet (1024px – 1279px, lg:max-xl:): desktop düzeni temel alınır.
+  - Yatay tablet (1024px – 1279px, lg:max-xl:): Figma tablet önizlemesi (1264px). Başlık (GALLERY) Figma'da
+    yanlışlıkla en altta; burada desktop'taki gibi en üstte kalır.
+  - İki tablette ortak kurallar md:max-xl: ile yazılır.
 */
 
-/* ===================== DİKEY TABLET (md:max-lg:) ===================== */
+/* ===================== ORTAK (md:max-xl:) — 768px – 1279px ===================== */
 
 /* ---------- Sayfa ---------- */
-/* İçerik 760px: kenarlardan 20px */
+/* İçerik kenarlardan 20px */
 .gallery {
-  @apply md:max-lg:px-5;
+  @apply md:max-xl:px-5;
 }
 
 /* ---------- Seasonal Arrangements ---------- */
-/* Dikey, gap 40; etiket üstte tek satır; 2 sütun ızgara, 20px sütun / 60px satır boşluğu (desktop ile aynı) */
+/* Dikey, gap 40; etiket üstte tek satır, ızgara tam genişlik (20px sütun / 60px satır boşluğu desktop ile aynı) */
 .seasonal {
-  @apply md:max-lg:flex-col md:max-lg:items-stretch md:max-lg:gap-10;
+  @apply md:max-xl:flex-col md:max-xl:items-stretch md:max-xl:gap-10;
 }
 .seasonal__label {
-  @apply md:max-lg:w-auto;
+  @apply md:max-xl:w-auto;
 }
 .seasonal__label-break {
-  @apply md:max-lg:hidden;
+  @apply md:max-xl:hidden;
 }
-.seasonal__grid {
-  @apply md:max-lg:grid-cols-2;
-}
-/* Tek kalan son kart (Still Waters) satırı doldurur */
-.seasonal__card:last-child {
-  @apply md:max-lg:col-span-2;
-}
-/* Görsel yüksekliği sabit 318.33, sadece genişlik büyür (tam genişlikteki son kart dahil) */
+/* Görsel yüksekliği sabit 318.33, sadece genişlik büyür */
 .seasonal__image {
-  @apply md:max-lg:aspect-auto;
+  @apply md:max-xl:aspect-auto;
 }
 
 /* ---------- Services ---------- */
-/* Etiket üstte (gap 40); Seasonal ile arası desktop'taki gibi 200px */
+/* Etiket üstte (gap 40), ayırıcı tam genişlik; Seasonal ile arası desktop'taki gibi 200px */
 .services {
-  @apply md:max-lg:flex-col md:max-lg:items-stretch md:max-lg:gap-10;
+  @apply md:max-xl:flex-col md:max-xl:items-stretch md:max-xl:gap-10;
 }
 .services__label {
-  @apply md:max-lg:w-auto;
+  @apply md:max-xl:w-auto;
 }
-/* Satır desktop gibi yan yana: metin ve görsel eşit genişlik (800'de 370 + 20 + 370); görsel 370 x 619 */
+/*
+  Satır yan yana: metin ve görsel eşit paylaşır, metin en fazla 400px
+  (800'de 370 + 20 + 370, 1264'te 400 + 20 + 789). Görsel 370/619 oranında.
+*/
+.services__text {
+  @apply md:max-xl:max-w-[400px];
+}
 .services__image {
-  @apply md:max-lg:aspect-[370/619];
+  @apply md:max-xl:aspect-[370/619];
+}
+
+/* ---------- Footer ---------- */
+/* Gallery tablet tasarımında kart kenarlardan 60px içeride; ana sayfada 80px */
+body:has(.gallery) .footer {
+  @apply md:max-xl:px-15;
+}
+
+/* ===================== DİKEY TABLET (md:max-lg:) ===================== */
+
+/* ---------- Seasonal Arrangements ---------- */
+/* 2 sütun; tek kalan son kart (Still Waters) satırı doldurur */
+.seasonal__grid {
+  @apply md:max-lg:grid-cols-2;
+}
+.seasonal__card:last-child {
+  @apply md:max-lg:col-span-2;
 }
 
 /* ---------- Work With Us (CtaBlock) ---------- */
-/* Desktop ile aynı: padding 40 yatay, içerik 400 (ana sayfa tablet kuralları burada geri alınır) */
+/* Desktop ile aynı: padding 40 yatay, içerik 400 (ana sayfa dikey tablet kuralları burada geri alınır) */
 .cta--gallery-work {
   @apply md:max-lg:px-10;
 }
@@ -61,17 +79,20 @@
   @apply md:max-lg:w-[400px];
 }
 
-/* ---------- Footer ---------- */
-/* Gallery tablet referansında kart kenarlardan 60px içeride (680px); ana sayfada 80px */
-body:has(.gallery) .footer {
-  @apply md:max-lg:px-15;
+/* ===================== YATAY TABLET (lg:max-xl:) ===================== */
+
+/* ---------- Header ---------- */
+/* Desktop header, kenarlardan 20px (ana sayfada 40px) */
+body:has(.gallery) .header {
+  @apply lg:max-xl:px-5;
 }
 
-/* ===================== YATAY TABLET (lg:max-xl:) — desktop düzeni ===================== */
+/* ---------- Seasonal Arrangements ---------- */
+/* Izgara desktop'taki gibi 3 sütun (1264'te 390px kartlar) — ezme yok */
 
 /* ---------- Services ---------- */
 /*
-  1024px civarında metin sütunu ~360px'e düşer; en uzun kelime (ARRANGEMENTS ≈ 7.99em) sığmaz.
+  Metin sütunu 400px; 1280'e yaklaşırken en uzun kelime (ARRANGEMENTS ≈ 7.99em) sütunu doldurur.
   Font, clamp token'ı (text-h1) ile sütun genişliğinin 1/8.05'inden küçük olanıdır (ana sayfa What We Do ile aynı yöntem).
 */
 .services__text {

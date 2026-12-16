@@ -54,8 +54,8 @@ export default function SeasonalArrangements() {
                 src={src}
                 alt={alt}
                 fill
-                // Dikey tablette 2 sütun; son kart tam genişlik
-                sizes={`(min-width: 1920px) calc((100vw - 630px) / 3), (min-width: 1280px) 430px, (min-width: 1024px) 330px, (min-width: 768px) ${
+                // Yatay tablette tam genişlik 3 sütun; dikey tablette 2 sütun, son kart tam genişlik
+                sizes={`(min-width: 1920px) calc((100vw - 630px) / 3), (min-width: 1280px) 430px, (min-width: 1024px) calc((100vw - 80px) / 3), (min-width: 768px) ${
                   i === ARRANGEMENTS.length - 1 ? "calc(100vw - 40px)" : "calc((100vw - 60px) / 2)"
                 }, calc(100vw - 32px)`}
                 className="object-cover"
