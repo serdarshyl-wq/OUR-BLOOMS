@@ -5,7 +5,7 @@ export default function WorkWithUs() {
     <CtaBlock
       eyebrow="Work with us"
       title="Discover how we can add a touch of natural beauty to your next event."
-      className="py-50"
+      className="cta--work py-50"
     />
   );
 }

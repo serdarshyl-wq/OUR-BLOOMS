@@ -2,8 +2,8 @@ import Image from "next/image";
 
 export default function Footer() {
   return (
-    <footer className="w-full px-20">
-      <div className="relative flex h-[582px] w-full flex-col items-center justify-end gap-[19px] overflow-hidden rounded-t-[30px] px-7.5 pb-[21px] text-white">
+    <footer className="footer w-full px-20">
+      <div className="footer__card relative flex h-[582px] w-full flex-col items-center justify-end gap-[19px] overflow-hidden rounded-t-[30px] px-7.5 pb-[21px] text-white">
         <Image
           src="/imgs/footer.webp"
           alt=""
@@ -21,7 +21,7 @@ export default function Footer() {
           OB.
         </p>
 
-        <div className="relative flex w-full items-center justify-between text-[24px] leading-[34px] font-medium tracking-[-0.01em]">
+        <div className="footer__row relative flex w-full items-center justify-between text-[24px] leading-[34px] font-medium tracking-[-0.01em]">
           <p>Miami, FL</p>
           <p>Contact</p>
         </div>

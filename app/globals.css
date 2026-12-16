@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Responsive stiller (Tailwind @apply ile) */
+@import "../styles/responsive/mobile.css";
+
 :root {
   /* Figma renk paleti */
   --background: #ffffff;

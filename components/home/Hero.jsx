@@ -6,16 +6,16 @@ const STAR_PATH =
 
 export default function Hero() {
   return (
-    <section className="relative flex w-full flex-col gap-11 px-10 pt-37.5">
+    <section className="hero relative flex w-full flex-col gap-11 px-10 pt-37.5">
       {/* Başlık: kutu genişliğini tam doldurur, container query ile ölçeklenir */}
       <div className="@container w-full">
         {/*
           Toplam genişlik = "Our Blooms" (5.328em) + 12px gap + ® (0.4645em)
           → font-size = (100cqi - 12px) / 5.7925
         */}
-        <h1 className="flex items-start gap-3 font-logo text-[calc((100cqi-12px)/5.7925)] leading-[0.784] tracking-[-0.064em] text-logo">
+        <h1 className="hero__title flex items-start gap-3 font-logo text-[calc((100cqi-12px)/5.7925)] leading-[0.784] tracking-[-0.064em] text-logo">
           <span className="relative top-[0.021em] whitespace-nowrap">Our Blooms</span>
-          <span className="text-[0.597em] leading-[0.6725] tracking-normal">
+          <span className="hero__reg text-[0.597em] leading-[0.6725] tracking-normal">
             ®
           </span>
         </h1>
@@ -37,17 +37,17 @@ export default function Hero() {
         </div>
 
         {/* Rozet */}
-        <div className="absolute bottom-2.5 left-2.5 flex size-[213.3px] items-center justify-center">
+        <div className="hero__badge absolute bottom-2.5 left-2.5 flex size-[213.3px] items-center justify-center">
           <svg
             aria-hidden="true"
             viewBox="0 0 188.31 188.31"
-            className="absolute size-[188.31px] fill-button drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)]"
+            className="hero__star absolute size-[188.31px] fill-button drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)]"
           >
             <path d={STAR_PATH} />
           </svg>
-          <p className="relative flex w-[130.58px] flex-col items-center gap-[8.42px] text-center text-foreground">
-            <span className="text-[14px] leading-[1.26] font-bold">NEW</span>
-            <span className="text-[24px] leading-8.5 font-medium tracking-[-0.01em] whitespace-nowrap">
+          <p className="hero__badge-text relative flex w-[130.58px] flex-col items-center gap-[8.42px] text-center text-foreground">
+            <span className="hero__badge-new text-[14px] leading-[1.26] font-bold">NEW</span>
+            <span className="hero__badge-offer text-[24px] leading-8.5 font-medium tracking-[-0.01em] whitespace-nowrap">
               10% Off Your
               <br />
               First Order

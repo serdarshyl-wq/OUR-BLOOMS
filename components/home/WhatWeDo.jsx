@@ -31,14 +31,15 @@ const SERVICES = [
 ];
 
 // Ortak metin stilleri (Figma: Heading 1, Florist/Body)
-const HEADING = "text-[50px] leading-13.75 font-bold tracking-[-0.02em] text-heading";
+// Responsive stiller: styles/responsive/*.css (wwd__*)
+const HEADING = "wwd__heading text-[50px] leading-13.75 font-bold tracking-[-0.02em] text-heading";
 const BODY = "text-[16px] leading-5.5 font-normal tracking-tight text-logo";
 
 export default function WhatWeDo() {
   return (
     <section aria-labelledby="what-we-do-title" className="w-full">
       {/* Numaralı liste */}
-      <ol className="flex w-full flex-col gap-10 px-10 py-25">
+      <ol className="wwd__list flex w-full flex-col gap-10 px-10 py-25">
         {SERVICES.map(({ title, text, image }, i) => (
           <li key={title} className="flex flex-col items-center gap-20">
             <span aria-hidden="true" className={HEADING}>
@@ -58,8 +59,8 @@ export default function WhatWeDo() {
             </div>
 
             <div className="flex w-full flex-col items-center gap-7.5 text-center">
-              <h3 className={`${HEADING} uppercase`}>{title}</h3>
-              <p className={`w-[540px] ${BODY}`}>{text}</p>
+              <h3 className={`wwd__service-title ${HEADING} uppercase`}>{title}</h3>
+              <p className={`wwd__text w-[540px] ${BODY}`}>{text}</p>
             </div>
 
             <div aria-hidden="true" className="h-px w-full bg-divider" />
@@ -72,7 +73,7 @@ export default function WhatWeDo() {
         <h2 id="what-we-do-title" className={`${HEADING} uppercase`}>
           What we do
         </h2>
-        <p className="text-[17px] leading-5.75 font-normal tracking-tight text-logo">
+        <p className="wwd__subtitle text-[17px] leading-5.75 font-normal tracking-tight text-logo">
           We bring a touch of that simple magic into your world.
         </p>
         <div aria-hidden="true" className="h-px w-full bg-divider" />
