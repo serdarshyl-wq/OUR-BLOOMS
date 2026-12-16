@@ -54,7 +54,7 @@ export default function Services() {
               <h3 className="services__title text-h1 font-bold tracking-[-0.02em] text-heading uppercase">
                 {title}
               </h3>
-              <p className="services__body text-[17px] leading-6 font-normal tracking-tight text-logo">
+              <p className="services__body text-body font-normal tracking-tight text-logo">
                 {text}
               </p>
             </div>

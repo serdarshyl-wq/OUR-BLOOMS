@@ -1,0 +1,71 @@
+/*
+  GALLERY — MOBILE (< 768px): referans public/referanslar/sweet-flower-gallery/gallery-mobile.png (375px)
+  Bileşenlerdeki Tailwind sınıfları desktop (1280px) içindir; burada sadece
+  mobilde değişen değerler @apply + max-md: ile ezilir.
+  Font boyutları burada değil: app/globals.css içindeki clamp token'ları (text-h1, text-price vb.) ile akışkan.
+  homepage-*.css dosyalarından sonra import edilir; ortak bloklarda (CtaBlock, Footer) Gallery değerleri öne geçer.
+*/
+
+/* ---------- Header ---------- */
+/* Gallery mobil referansında header kenarlardan 16px içeride (çizgi 16–359, logo 32px); ana sayfada 40px */
+body:has(.gallery) .header {
+  @apply max-md:px-4;
+}
+
+/* ---------- Sayfa ---------- */
+/* İçerik 343px: kenarlardan 16px */
+.gallery {
+  @apply max-md:px-4;
+}
+/* Başlık → Seasonal: 57px (referanstan ölçüldü) */
+.gallery__seasonal {
+  @apply max-md:mt-[57px];
+}
+
+/* ---------- Seasonal Arrangements ---------- */
+/* Figma: dikey, gap 40; etiket üstte tek satır, kartlar alt alta (gap 20) */
+.seasonal {
+  @apply max-md:flex-col max-md:items-stretch max-md:gap-10;
+}
+.seasonal__label {
+  @apply max-md:w-auto;
+}
+.seasonal__label-break {
+  @apply max-md:hidden;
+}
+.seasonal__grid {
+  @apply max-md:grid-cols-1 max-md:gap-y-5;
+}
+/* Kart: 343 x 358.33 (başlık 25 + 15 + görsel 318.33); görsel yüksekliği desktop'taki min-h ile aynı, ezme yok */
+
+/* ---------- Services ---------- */
+/* Figma: dikey, gap 40; Seasonal'ın alt 100px boşluğundan hemen sonra etiket başlar */
+.services {
+  @apply max-md:flex-col max-md:items-stretch max-md:gap-10 max-md:pt-0;
+}
+.services__label {
+  @apply max-md:w-auto;
+}
+/* Satır: dikey, gap 20, padding 30 dikey (desktop ile aynı); metin üstte, görsel altta */
+.services__item {
+  @apply max-md:flex-col max-md:gap-5;
+}
+.services__text {
+  @apply max-md:max-w-none max-md:flex-none;
+}
+/* Görsel tam genişlik, 488.11/421 oranı korunur (343 x 296) */
+.services__image {
+  @apply max-md:flex-none;
+}
+
+/* ---------- Work With Us (CtaBlock) ---------- */
+/* Figma: 343 x 489, padding 40 yatay / 150 dikey; içerik 263 Fill */
+.cta--gallery-work {
+  @apply max-md:px-10;
+}
+
+/* ---------- Footer ---------- */
+/* Gallery mobil referansında kart kenarlardan 32px içeride (311px); ana sayfada 56px */
+body:has(.gallery) .footer {
+  @apply max-md:px-8;
+}

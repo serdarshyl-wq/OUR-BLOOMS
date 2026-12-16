@@ -26,8 +26,9 @@ export default function SeasonalArrangements() {
         id="seasonal-title"
         className="seasonal__label w-[170px] shrink-0 text-eyebrow font-bold tracking-[0.01em] text-caption uppercase"
       >
-        Seasonal
-        <br />
+        Seasonal{" "}
+        {/* Mobilde tek satır: br gizlenir */}
+        <br className="seasonal__label-break" />
         Arrangements
       </h2>
 
@@ -39,7 +40,7 @@ export default function SeasonalArrangements() {
               <h3 className="seasonal__card-title text-[18px] font-bold text-logo uppercase">
                 {title}
               </h3>
-              <p className="seasonal__card-price text-[15px] font-bold tracking-[-0.02em] text-body-2">
+              <p className="seasonal__card-price text-price font-bold tracking-[-0.02em] text-body-2">
                 {price}
               </p>
             </div>
@@ -53,7 +54,7 @@ export default function SeasonalArrangements() {
                 src={src}
                 alt={alt}
                 fill
-                sizes="(min-width: 1920px) calc((100vw - 630px) / 3), (min-width: 1280px) 430px, 330px"
+                sizes="(min-width: 1920px) calc((100vw - 630px) / 3), (min-width: 1280px) 430px, (max-width: 767px) calc(100vw - 32px), 330px"
                 className="object-cover"
               />
             </div>

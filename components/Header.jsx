@@ -9,7 +9,7 @@ const NAV_LINKS = [
 // Responsive stiller: styles/responsive/*.css (header__*)
 export default function Header() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-background px-10">
+    <header className="header fixed inset-x-0 top-0 z-50 bg-background px-10">
       <div className="header__row flex h-[83px] items-center justify-between border-b-2 border-line">
         <Link
           href="/"
