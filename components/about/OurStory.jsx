@@ -70,7 +70,7 @@ export default function OurStory() {
         <div className={`story__text flex w-full max-w-[600px] flex-col gap-[34px] min-[1281px]:max-w-none ${PARAGRAPH}`}>
           <p>
             Lily’s journey with flowers began in the heart of Oregon, amidst the flourishing
-            fields of her aunts' flower farm. It was there, surrounded by the abundance of
+            fields of her aunts&apos; flower farm. It was there, surrounded by the abundance of
             nature, that she discovered her passion for floral design. From learning the names
             of each bloom to understanding the delicate balance of a bouquet, she absorbed the
             artistry of flowers like the rich Oregon soil.
