@@ -21,7 +21,7 @@ export default function Footer() {
           OB.
         </p>
 
-        <div className="footer__row relative flex w-full items-center justify-between text-[24px] leading-[34px] font-medium tracking-[-0.01em]">
+        <div className="footer__row relative flex w-full items-center justify-between text-footer font-medium tracking-[-0.01em]">
           <p>Miami, FL</p>
           <p>Contact</p>
         </div>

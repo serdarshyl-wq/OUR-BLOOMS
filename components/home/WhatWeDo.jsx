@@ -32,7 +32,7 @@ const SERVICES = [
 
 // Ortak metin stilleri (Figma: Heading 1, Florist/Body)
 // Responsive stiller: styles/responsive/*.css (wwd__*)
-const HEADING = "wwd__heading text-[50px] leading-13.75 font-bold tracking-[-0.02em] text-heading";
+const HEADING = "wwd__heading text-h1 font-bold tracking-[-0.02em] text-heading";
 const BODY = "text-[16px] leading-5.5 font-normal tracking-tight text-logo";
 
 export default function WhatWeDo() {
@@ -73,7 +73,7 @@ export default function WhatWeDo() {
         <h2 id="what-we-do-title" className={`${HEADING} uppercase`}>
           What we do
         </h2>
-        <p className="wwd__subtitle text-[17px] leading-5.75 font-normal tracking-tight text-logo">
+        <p className="wwd__subtitle text-subtitle font-normal tracking-tight text-logo">
           We bring a touch of that simple magic into your world.
         </p>
         <div aria-hidden="true" className="h-px w-full bg-divider" />

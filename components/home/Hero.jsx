@@ -46,8 +46,8 @@ export default function Hero() {
             <path d={STAR_PATH} />
           </svg>
           <p className="hero__badge-text relative flex w-[130.58px] flex-col items-center gap-[8.42px] text-center text-foreground">
-            <span className="hero__badge-new text-[14px] leading-[1.26] font-bold">NEW</span>
-            <span className="hero__badge-offer text-[24px] leading-8.5 font-medium tracking-[-0.01em] whitespace-nowrap">
+            <span className="hero__badge-new text-badge-new leading-[1.26] font-bold">NEW</span>
+            <span className="hero__badge-offer text-badge-offer font-medium tracking-[-0.01em] whitespace-nowrap">
               10% Off Your
               <br />
               First Order

@@ -11,10 +11,10 @@ export default function CtaBlock({ eyebrow, title, className = "" }) {
       className={`cta flex w-full flex-col items-center gap-10 px-[174px] ${className}`}
     >
       <div className="cta__inner flex w-[740px] flex-col items-center gap-5 text-center">
-        <p className="cta__eyebrow text-[14px] leading-5 font-bold tracking-[0.01em] text-caption uppercase">
+        <p className="cta__eyebrow text-eyebrow font-bold tracking-[0.01em] text-caption uppercase">
           {eyebrow}
         </p>
-        <h2 className="cta__title text-[40px] leading-11 font-bold tracking-[-0.025em] text-heading">
+        <h2 className="cta__title text-h2 font-bold tracking-[-0.025em] text-heading">
           {title}
         </h2>
       </div>
@@ -22,7 +22,7 @@ export default function CtaBlock({ eyebrow, title, className = "" }) {
       {/* Figma: Button bileşeni, 110x34, padding 12 / 8-6, gap 10, radius 4, Accent 5 */}
       <Link
         href="/about"
-        className="cta__button flex items-center gap-2.5 rounded-[4px] bg-button px-3 pt-2 pb-1.5 text-[15px] leading-5 font-semibold tracking-[-0.02em] text-logo uppercase"
+        className="cta__button flex items-center gap-2.5 rounded-[4px] bg-button px-3 pt-2 pb-1.5 text-btn font-semibold tracking-[-0.02em] text-logo uppercase"
       >
         <span
           aria-hidden="true"

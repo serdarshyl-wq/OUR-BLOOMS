@@ -2,15 +2,13 @@
   MOBILE (< 768px): referans public/referanslar/sweet-flower-home/home-mobile.png (375px)
   Bileşenlerdeki Tailwind sınıfları desktop (1280px) içindir; burada sadece
   mobilde değişen değerler @apply + max-md: ile ezilir.
+  Font boyutları burada değil: app/globals.css içindeki clamp token'ları (text-h1 vb.) ile akışkan.
   Katmansız (unlayered) yazıldığı için utilities katmanındaki sınıfların önüne geçer.
 */
 
 /* ---------- Header ---------- */
 .header__row {
   @apply max-md:h-[71px] max-md:px-4;
-}
-.header__logo {
-  @apply max-md:text-[20px];
 }
 .header__logo-full,
 .header__nav {
@@ -44,12 +42,6 @@
 .hero__badge-text {
   @apply max-md:w-auto max-md:gap-[7px];
 }
-.hero__badge-new {
-  @apply max-md:text-[12px];
-}
-.hero__badge-offer {
-  @apply max-md:text-[18px] max-md:leading-[25px];
-}
 
 /* ---------- Who We Are / Work With Us (CtaBlock) ---------- */
 .cta {
@@ -58,14 +50,8 @@
 .cta__inner {
   @apply max-md:w-full;
 }
-.cta__eyebrow {
-  @apply max-md:text-[12px] max-md:leading-4;
-}
-.cta__title {
-  @apply max-md:text-[24px] max-md:leading-6.5;
-}
 .cta__button {
-  @apply max-md:text-[12px] max-md:leading-4 max-md:font-bold max-md:tracking-normal;
+  @apply max-md:font-bold max-md:tracking-normal;
 }
 .cta--work {
   @apply max-md:py-37.5;
@@ -84,18 +70,12 @@
 .wwd__list {
   @apply max-md:px-5;
 }
-.wwd__heading {
-  @apply max-md:text-[36px] max-md:leading-10;
-}
 /* Referansta uzun kelimeler satıra sığmayınca bölünüyor (INSTALLATI-ONS) */
 .wwd__service-title {
   @apply max-md:wrap-anywhere;
 }
 .wwd__text {
   @apply max-md:w-full;
-}
-.wwd__subtitle {
-  @apply max-md:text-[16px] max-md:leading-5.5;
 }
 
 /* ---------- Büyük görsel (sümbül) ---------- */
@@ -111,5 +91,5 @@
   @apply max-md:h-[573px] max-md:gap-[21px] max-md:pb-[19px];
 }
 .footer__row {
-  @apply max-md:text-[18px] max-md:leading-[25px] max-md:font-normal;
+  @apply max-md:font-normal;
 }

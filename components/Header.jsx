@@ -14,7 +14,7 @@ export default function Header() {
         <Link
           href="/"
           aria-label="Our Blooms"
-          className="header__logo font-logo text-[30px] leading-none tracking-[-0.03em] text-logo"
+          className="header__logo font-logo text-brand leading-none tracking-[-0.03em] text-logo"
         >
           <span className="header__logo-full">Our Blooms®</span>
           <span className="header__logo-short hidden">O.B.</span>

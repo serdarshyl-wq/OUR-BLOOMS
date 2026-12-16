@@ -13,6 +13,7 @@ Bu bir **Figma to Code** projesidir. Tasarım hazırdır; görev tasarımı bire
 - Next.js (App Router), **JavaScript / JSX** (TypeScript yok). Sayfa ve bileşen dosyaları `.jsx`.
 - **Tailwind CSS v4**: tüm stiller Tailwind ile yazılır. Inline style yazılmaz. Gerekli global değerler (font, renk vb.) `app/globals.css` içindeki `@theme` ile tanımlanır.
 - **Responsive**: bileşenlerdeki Tailwind sınıfları desktop (1280px) içindir. Mobile ve tablet stilleri `styles/responsive/` klasöründe ayrı CSS dosyalarında, Tailwind `@apply` ile yazılır ve `app/globals.css` içine import edilir. Bileşenler bu dosyalarda semantik sınıf adlarıyla (örn. `hero__title`) hedeflenir. Mobile: `max-md:` (< 768px), dosya `styles/responsive/mobile.css`.
+- **Font boyutları clamp ile** yazılır: cihazlar arasında farklı olan her boyut `app/globals.css` `@theme` içinde `--text-*` token'ı olarak tanımlanır (375px'te mobil değer, 1280px'te desktop değer, arada doğrusal). Satır yüksekliği de `--text-*--line-height` ile birlikte verilir. Bileşenlerde `text-h1`, `text-h2` gibi kullanılır; responsive CSS dosyalarında font boyutu ezilmez.
 - Animasyon kütüphaneleri: `gsap` (+ ScrollTrigger), `motion`, `lenis`.
 - Yumuşak kaydırma: `components/LenisProvider.jsx`. Bu bileşen `app/layout.jsx` içinde tüm sayfayı sarar ve GSAP ticker'ı ile senkron çalışır.
 
