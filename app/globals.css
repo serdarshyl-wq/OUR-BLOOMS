@@ -17,6 +17,7 @@
   --line: #acacac;
   --heading: #171615;
   --caption: #575757;
+  --divider: #595959;
 }
 
 @theme inline {
@@ -36,6 +37,7 @@
   --color-line: var(--line); /* border-line: ayırıcı çizgi rengi (Divider/Divider) */
   --color-heading: var(--heading); /* text-heading: başlık metni (Text/Heading) */
   --color-caption: var(--caption); /* text-caption: üst etiket metni (Text/Caption) */
+  --color-divider: var(--divider); /* bg-divider: What We Do 1px ayırıcı çizgileri (referanstan) */
 
   /* Fontlar */
   --font-sans: var(--font-outfit);
