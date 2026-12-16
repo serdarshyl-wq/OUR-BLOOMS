@@ -48,9 +48,9 @@ body:has(.about) .header {
 .story__gallery-item {
   @apply max-md:flex-none max-md:aspect-auto;
 }
-/* Paragraflar arası bir boş satır: satır yüksekliği (25px) */
+/* Paragraflar arası bir boş satır = satır yüksekliği (375'te 25px; clamp token'ı ile aynı değer) */
 .story__text {
-  @apply max-md:gap-[25px];
+  @apply max-md:gap-(--text-paragraph--line-height);
 }
 /* Geniş görsel: 343 x 400 (desktop min-h ile aynı), ezme yok */
 

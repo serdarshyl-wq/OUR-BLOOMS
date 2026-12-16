@@ -1,0 +1,68 @@
+/*
+  ABOUT — TABLET
+  Bileşenlerdeki Tailwind sınıfları desktop (1280px) içindir; tablette değişen değerler
+  burada @apply ile ezilir. Font boyutları globals.css içindeki clamp token'larıyla akışkan.
+  homepage-*.css dosyalarından sonra import edilir; ortak bloklarda (Header, Footer) About değerleri öne geçer.
+
+  - Dikey tablet (768px – 1023px, md:max-lg:): referans public/referanslar/sweet-flower-about/about-tablet.png (800px)
+  - Yatay tablet (1024px – 1279px, lg:max-xl:): Figma tablet önizlemesi (1272px); aynı tablet düzeni genişler.
+  - İki tablette ortak kurallar md:max-xl: ile yazılır.
+*/
+
+/* ===================== ORTAK (md:max-xl:) — 768px – 1279px ===================== */
+
+/* ---------- Header ---------- */
+/* Desktop header, kenarlardan 20px (ana sayfada 40px) */
+body:has(.about) .header {
+  @apply md:max-xl:px-5;
+}
+
+/* ---------- Sayfa ---------- */
+/* İçerik kenarlardan 20px */
+.about {
+  @apply md:max-xl:px-5;
+}
+
+/* ---------- Our Story ---------- */
+/* Düzen desktop ile aynı: etiket sütunu 152.32, içerik kalan genişlik, gap 70 */
+
+/* Portre sabit 315.93 x 354.17 (446.01/500 oranı korunur) */
+.story__portrait {
+  @apply md:max-xl:w-[315.93px];
+}
+/* 3 görsel yan yana (gap 20), yükseklik sabit 225.29 (800'de 189.23 x 225.29) */
+.story__gallery-item {
+  @apply md:max-xl:aspect-auto md:max-xl:min-h-[225.29px];
+}
+/*
+  Paragraflar içerik genişliğini doldurur (800'de ~600, 1272'de ~1065);
+  paragraflar arası bir boş satır = satır yüksekliği (clamp token'ı ile aynı değer).
+*/
+.story__text {
+  @apply md:max-xl:max-w-none md:max-xl:gap-(--text-paragraph--line-height);
+}
+/* Geniş görsel: yükseklik 400 (desktop min-h ile aynı), ezme yok */
+
+/* ---------- Footer ---------- */
+/* About tablet tasarımında kart kenarlardan 60px içeride; ana sayfada 80px */
+body:has(.about) .footer {
+  @apply md:max-xl:px-15;
+}
+
+/* ===================== DİKEY TABLET (md:max-lg:) ===================== */
+
+/* ---------- Header ---------- */
+/* Ana sayfa dikey tablette mobil header (O.B. + menü ikonu) kullanır; About'ta desktop header (83px, tam logo + menü) */
+body:has(.about) .header__row {
+  @apply md:max-lg:h-[83px] md:max-lg:px-0;
+}
+body:has(.about) .header__logo-full {
+  @apply md:max-lg:inline;
+}
+body:has(.about) .header__nav {
+  @apply md:max-lg:block;
+}
+body:has(.about) .header__logo-short,
+body:has(.about) .header__menu-btn {
+  @apply md:max-lg:hidden;
+}
