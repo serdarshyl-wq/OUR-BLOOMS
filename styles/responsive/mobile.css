@@ -22,8 +22,12 @@
 }
 
 /* ---------- Hero ---------- */
+/* Hero ekranı tam doldurur (100svh); görsel çerçevesi başlıktan sonra kalan alanı alır */
 .hero {
-  @apply max-md:px-4 max-md:pt-34;
+  @apply max-md:h-svh max-md:px-4 max-md:pt-34;
+}
+.hero__frame {
+  @apply max-md:h-auto max-md:min-h-0 max-md:flex-1;
 }
 /* Başlık 263px kutuyu doldurur: "Our Blooms" (5.183em) + 7px + ® (0.4847em) */
 .hero__title {
@@ -62,6 +66,10 @@
 .carousel {
   @apply max-md:h-[211px] max-md:items-end max-md:justify-start max-md:gap-3.5 max-md:overflow-x-auto max-md:overflow-y-hidden max-md:px-0 max-md:pb-12;
 }
+/* Kaydırma çalışır, kaydırma çubuğu gizlenir (Firefox + Chrome/Safari) */
+.carousel {
+  @apply max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden;
+}
 .carousel__card {
   @apply max-md:size-[200px];
 }
@@ -70,9 +78,15 @@
 .wwd__list {
   @apply max-md:px-5;
 }
-/* Referansta uzun kelimeler satıra sığmayınca bölünüyor (INSTALLATI-ONS) */
+/*
+  Servis başlıkları: kelimeler bölünmez, en uzun kelime (ARRANGEMENTS ≈ 7.99em) satıra sığar.
+  Font, clamp token'ı (text-h1) ile kutu genişliğinin 1/8.05'inden küçük olanıdır.
+*/
+.wwd__text-block {
+  @apply max-md:@container;
+}
 .wwd__service-title {
-  @apply max-md:wrap-anywhere;
+  @apply max-md:text-[length:min(var(--text-h1),100cqi/8.05)] max-md:leading-[1.11];
 }
 .wwd__text {
   @apply max-md:w-full;

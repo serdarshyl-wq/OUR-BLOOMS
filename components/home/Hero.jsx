@@ -22,7 +22,7 @@ export default function Hero() {
       </div>
 
       {/* Fotoğraf çerçevesi */}
-      <div className="relative h-142.5 w-full overflow-hidden rounded-[30px]">
+      <div className="hero__frame relative h-142.5 w-full overflow-hidden rounded-[30px]">
         {/* Parallax için çerçeveden uzun kuruldu */}
         <div className="absolute inset-x-0 top-[-10%] h-[120%]">
           <Image

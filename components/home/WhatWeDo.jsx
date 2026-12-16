@@ -58,7 +58,7 @@ export default function WhatWeDo() {
               />
             </div>
 
-            <div className="flex w-full flex-col items-center gap-7.5 text-center">
+            <div className="wwd__text-block flex w-full flex-col items-center gap-7.5 text-center">
               <h3 className={`wwd__service-title ${HEADING} uppercase`}>{title}</h3>
               <p className={`wwd__text w-[540px] ${BODY}`}>{text}</p>
             </div>
