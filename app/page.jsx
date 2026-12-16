@@ -2,6 +2,7 @@ import Hero from "@/components/home/Hero";
 import WhoWeAre from "@/components/home/WhoWeAre";
 import Carousel from "@/components/home/Carousel";
 import WhatWeDo from "@/components/home/WhatWeDo";
+import FeatureImage from "@/components/home/FeatureImage";
 
 export default function Home() {
   return (
@@ -9,9 +10,8 @@ export default function Home() {
       <Hero />
       <WhoWeAre />
       <Carousel />
-      {/* TODO: "What we do" başlık bloğu (1731–1890 arası) buraya gelecek */}
-      <div className="h-[159px]" aria-hidden="true" />
       <WhatWeDo />
+      <FeatureImage />
     </main>
   );
 }
