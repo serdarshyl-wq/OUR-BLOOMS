@@ -31,11 +31,20 @@ Dosya adları `<sayfa>-desktop.png`, `<sayfa>-tablet.png` ve `<sayfa>-mobile.png
   - **Outfit** → tüm metinler. Varsayılan font budur (`font-sans`, body'de tanımlı). Dosyası `public/fonts/Outfit_Complete/.../WEB/fonts/Outfit-Variable.woff2` (variable, 100–900).
   - **Caprasimo** → **sadece logo**. Kullanımı: `font-logo`. Dosyası `public/fonts/Caprasimo/Caprasimo-Regular.woff2`. Logo dışında hiçbir yerde kullanılmaz.
 - **Renk paleti** (`app/globals.css` içinde tanımlı). Palet dışında renk kullanılmaz:
-  - Arka plan: `#FFFFFF` (pure beyaz) → `bg-background`
-  - Metin: `#000000` (pure siyah) → `text-foreground`. Body'de varsayılan.
-  - Buton: `#FFC800` → `bg-button`
-  - Logo / menü link metni: `#2C2825` → `text-logo`. Logo ve header menü linklerinde kullanılır.
+  - Figma paleti (9 renk):
+    - `#FFFFFF` (pure beyaz) → `bg-background`. Arka plan.
+    - `#000000` (pure siyah) → `text-foreground`. Metin, body'de varsayılan.
+    - `#000000` %30 → `black-30` (örn. `bg-black-30`)
+    - `#000000` %10 → `black-10` (örn. `bg-black-10`)
+    - `#496D4A` → `green`
+    - `#0248AA` → `blue`
+    - `#772E9B` → `purple`
+    - `#D3712C` → `orange`
+    - `#FFC800` → `bg-button`. Buton ve rozet rengi.
+  - Logo / menü / buton yazısı: `#2C2825` → `text-logo`.
   - Ayırıcı çizgi: `#ACACAC` → `border-line` (header alt çizgisi).
+  - Başlık metni (Figma: Text/Heading): `#171615` → `text-heading`
+  - Üst etiket metni (Figma: Text/Caption): `#575757` → `text-caption`
 - Global bilgiler (fontlar, renkler, tipografi ölçüleri) ve layout yerleşimleri **referanstaki gibi** olacak.
 - Her breakpoint ilgili referans görseline göre yapılır: mobile, tablet ve desktop ayrı ayrı kontrol edilir.
 - Referansta olmayan hiçbir şey eklenmez.

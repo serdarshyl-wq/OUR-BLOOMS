@@ -1,20 +1,41 @@
 @import "tailwindcss";
 
 :root {
+  /* Figma renk paleti */
   --background: #ffffff;
   --foreground: #000000;
+  --black-30: rgb(0 0 0 / 0.3);
+  --black-10: rgb(0 0 0 / 0.1);
+  --green: #496d4a;
+  --blue: #0248aa;
+  --purple: #772e9b;
+  --orange: #d3712c;
   --button: #ffc800;
+
+  /* Referanstan okunan metin / çizgi renkleri */
   --logo: #2c2825;
   --line: #acacac;
+  --heading: #171615;
+  --caption: #575757;
 }
 
 @theme inline {
-  /* Renk paleti */
-  --color-background: var(--background); /* bg-background: arka plan, pure beyaz */
-  --color-foreground: var(--foreground); /* text-foreground: metin, pure siyah */
-  --color-button: var(--button); /* bg-button: buton rengi */
-  --color-logo: var(--logo); /* text-logo: logo ve menü linkleri metin rengi */
+  /* Renk paleti (Figma) */
+  --color-background: var(--background); /* bg-background: arka plan, #FFFFFF */
+  --color-foreground: var(--foreground); /* text-foreground: metin, #000000 */
+  --color-black-30: var(--black-30); /* #000000 %30 */
+  --color-black-10: var(--black-10); /* #000000 %10 */
+  --color-green: var(--green); /* #496D4A */
+  --color-blue: var(--blue); /* #0248AA */
+  --color-purple: var(--purple); /* #772E9B */
+  --color-orange: var(--orange); /* #D3712C */
+  --color-button: var(--button); /* bg-button: buton / sarı, #FFC800 */
+
+  /* Metin ve çizgi renkleri */
+  --color-logo: var(--logo); /* text-logo: logo, menü ve buton yazıları */
   --color-line: var(--line); /* border-line: ayırıcı çizgi rengi */
+  --color-heading: var(--heading); /* text-heading: başlık metni (Text/Heading) */
+  --color-caption: var(--caption); /* text-caption: üst etiket metni (Text/Caption) */
 
   /* Fontlar */
   --font-sans: var(--font-outfit);
