@@ -2,14 +2,19 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #000000;
+  --button: #ffc800;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Renk paleti */
+  --color-background: var(--background); /* bg-background: arka plan, pure beyaz */
+  --color-foreground: var(--foreground); /* text-foreground: metin, pure siyah */
+  --color-button: var(--button); /* bg-button: buton rengi */
+
+  /* Fontlar */
+  --font-sans: var(--font-outfit);
+  --font-logo: var(--font-caprasimo);
 }
 
 body {

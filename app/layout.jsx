@@ -1,16 +1,22 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import LenisProvider from "@/components/LenisProvider";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+// Tüm metinler
+const outfit = localFont({
+  src: "../public/fonts/Outfit_Complete/Outfit_Complete/Fonts/WEB/fonts/Outfit-Variable.woff2",
+  weight: "100 900",
+  variable: "--font-outfit",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+// Sadece logo
+const caprasimo = localFont({
+  src: "../public/fonts/Caprasimo/Caprasimo-Regular.woff2",
+  weight: "400",
+  variable: "--font-caprasimo",
+  display: "swap",
 });
 
 export const metadata = {
@@ -22,9 +28,9 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${outfit.variable} ${caprasimo.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col font-sans">
         <LenisProvider>{children}</LenisProvider>
       </body>
     </html>
