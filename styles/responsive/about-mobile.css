@@ -1,0 +1,61 @@
+/*
+  ABOUT — MOBILE (< 768px): referans public/referanslar/sweet-flower-about/about-mobile.png (375px)
+  Bileşenlerdeki Tailwind sınıfları desktop (1280px) içindir; burada sadece
+  mobilde değişen değerler @apply + max-md: ile ezilir.
+  Font boyutları burada değil: app/globals.css içindeki clamp token'ları (text-paragraph, text-meta vb.) ile akışkan.
+  homepage-*.css dosyalarından sonra import edilir; ortak bloklarda (Header, Footer) About değerleri öne geçer.
+*/
+
+/* ---------- Header ---------- */
+/* About mobil referansında header kenarlardan 16px içeride (çizgi 16–359, logo 32px); ana sayfada 40px */
+body:has(.about) .header {
+  @apply max-md:px-4;
+}
+
+/* ---------- Sayfa ---------- */
+/* İçerik 343px: kenarlardan 16px */
+.about {
+  @apply max-md:px-4;
+}
+/* Figma: başlık kutusu padding 126 üst / 56 alt */
+.about__story {
+  @apply max-md:mt-14;
+}
+
+/* ---------- Our Story ---------- */
+/* Figma: dikey, gap 50 (etiket → içerik), alt padding 100 (desktop ile aynı) */
+.story {
+  @apply max-md:flex-col max-md:items-stretch max-md:gap-[50px];
+}
+.story__label {
+  @apply max-md:w-auto;
+}
+/* İçerik sütunu: dikey, gap 70, alt padding 80 (desktop ile aynı) */
+.story__content {
+  @apply max-md:flex-none;
+}
+/* Portre + isim alt alta (gap 20); portre tam genişlik, 446.01/500 oranı korunur (343 x 384) */
+.story__intro {
+  @apply max-md:flex-col;
+}
+.story__portrait {
+  @apply max-md:w-full;
+}
+/* 3 görsel alt alta (gap 20), her biri 343 x 400; yükseklik sabit, sadece genişlik büyür */
+.story__gallery {
+  @apply max-md:flex-col;
+}
+.story__gallery-item {
+  @apply max-md:flex-none max-md:aspect-auto;
+}
+/* Paragraflar arası bir boş satır: satır yüksekliği (25px) */
+.story__text {
+  @apply max-md:gap-[25px];
+}
+/* Geniş görsel: 343 x 400 (desktop min-h ile aynı), ezme yok */
+
+/* ---------- Footer ---------- */
+/* About mobil referansında kart kenarlardan 32px içeride (311px); ana sayfada 56px */
+body:has(.about) .footer {
+  @apply max-md:px-8;
+}

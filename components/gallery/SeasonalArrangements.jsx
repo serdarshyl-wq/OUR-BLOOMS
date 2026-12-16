@@ -40,7 +40,7 @@ export default function SeasonalArrangements() {
               <h3 className="seasonal__card-title text-[18px] font-bold text-logo uppercase">
                 {title}
               </h3>
-              <p className="seasonal__card-price text-price font-bold tracking-[-0.02em] text-body-2">
+              <p className="seasonal__card-price text-meta font-bold tracking-[-0.02em] text-body-2">
                 {price}
               </p>
             </div>

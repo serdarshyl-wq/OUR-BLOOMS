@@ -7,8 +7,8 @@ const GALLERY = [
   { src: "/imgs/gallery12.webp", alt: "White tulip in bloom" },
 ];
 
-// Figma: Paragraph 2, 24/34 (140%), Text/Body 1
-const PARAGRAPH = "text-[24px] leading-[34px] font-normal tracking-[-0.007em] text-logo";
+// Figma: Paragraph 2, 24/34 (140%), Text/Body 1 — mobilde 18/25 (clamp token)
+const PARAGRAPH = "text-paragraph font-normal tracking-[-0.007em] text-logo";
 
 /**
  * Figma: frame 1200 Fill, yatay; alt padding 100.
@@ -43,7 +43,7 @@ export default function OurStory() {
           </div>
           <div className="story__person flex flex-col">
             <p className="text-[18px] leading-[25px] font-bold text-logo uppercase">Lily Smith</p>
-            <p className="text-[15px] leading-[21px] font-bold tracking-[-0.02em] text-body-2">
+            <p className="text-meta font-bold tracking-[-0.02em] text-body-2">
               Owner
             </p>
           </div>
