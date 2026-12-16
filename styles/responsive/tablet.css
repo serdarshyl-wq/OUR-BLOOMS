@@ -1,0 +1,121 @@
+/*
+  TABLET
+  Bileşenlerdeki Tailwind sınıfları desktop (1280px) içindir; tablette değişen değerler
+  burada @apply ile ezilir. Font boyutları globals.css içindeki clamp token'larıyla akışkan.
+  Katmansız (unlayered) yazıldığı için utilities katmanındaki sınıfların önüne geçer.
+
+  - Dikey tablet (768px – 1023px, md:max-lg:): mobil düzen (mobile.css) temel alınır.
+  - Yatay tablet (1024px – 1279px, lg:max-xl:): desktop düzeni temel alınır.
+*/
+
+/* ===================== DİKEY TABLET (md:max-lg:) — mobil düzen ===================== */
+
+/* ---------- Header ---------- */
+.header__row {
+  @apply md:max-lg:h-[71px] md:max-lg:px-4;
+}
+.header__logo-full,
+.header__nav {
+  @apply md:max-lg:hidden;
+}
+.header__logo-short {
+  @apply md:max-lg:inline;
+}
+.header__menu-btn {
+  @apply md:max-lg:flex;
+}
+
+/* ---------- Hero ---------- */
+/* Hero ekranı tam doldurur (100svh); görsel çerçevesi başlıktan sonra kalan alanı alır */
+.hero {
+  @apply md:max-lg:h-svh md:max-lg:px-4 md:max-lg:pt-34;
+}
+.hero__frame {
+  @apply md:max-lg:h-auto md:max-lg:min-h-0 md:max-lg:flex-1;
+}
+/* Başlık 263px kutuyu doldurur: "Our Blooms" (5.183em) + 7px + ® (0.4847em) */
+.hero__title {
+  @apply md:max-lg:gap-[7px] md:max-lg:text-[calc((100cqi-7px)/5.668)] md:max-lg:tracking-[-0.0785em];
+}
+.hero__reg {
+  @apply md:max-lg:text-[0.623em];
+}
+/* Rozet: yıldız 150px, çerçeve kenarından 20px */
+.hero__badge {
+  @apply md:max-lg:bottom-5 md:max-lg:left-5 md:max-lg:size-[150px];
+}
+.hero__star {
+  @apply md:max-lg:size-[150px];
+}
+.hero__badge-text {
+  @apply md:max-lg:w-auto md:max-lg:gap-[7px];
+}
+
+/* ---------- Who We Are / Work With Us (CtaBlock) ---------- */
+.cta {
+  @apply md:max-lg:px-11;
+}
+.cta__inner {
+  @apply md:max-lg:w-full;
+}
+.cta__button {
+  @apply md:max-lg:font-bold md:max-lg:tracking-normal;
+}
+.cta--work {
+  @apply md:max-lg:py-37.5;
+}
+
+/* ---------- Carousel ---------- */
+/* Yatay kaydırılır; kartların üstü referanstaki gibi 163px yükseklikte kırpılır */
+.carousel {
+  @apply md:max-lg:h-[211px] md:max-lg:items-end md:max-lg:justify-start md:max-lg:gap-3.5 md:max-lg:overflow-x-auto md:max-lg:overflow-y-hidden md:max-lg:px-0 md:max-lg:pb-12;
+}
+/* Kaydırma çalışır, kaydırma çubuğu gizlenir (Firefox + Chrome/Safari) */
+.carousel {
+  @apply md:max-lg:[scrollbar-width:none] md:max-lg:[&::-webkit-scrollbar]:hidden;
+}
+.carousel__card {
+  @apply md:max-lg:size-[200px];
+}
+
+/* ---------- What We Do ---------- */
+.wwd__list {
+  @apply md:max-lg:px-5;
+}
+/*
+  Servis başlıkları: kelimeler bölünmez, en uzun kelime (ARRANGEMENTS ≈ 7.99em) satıra sığar.
+  Font, clamp token'ı (text-h1) ile kutu genişliğinin 1/8.05'inden küçük olanıdır.
+*/
+.wwd__text-block {
+  @apply md:max-lg:@container;
+}
+.wwd__service-title {
+  @apply md:max-lg:text-[length:min(var(--text-h1),100cqi/8.05)] md:max-lg:leading-[1.11];
+}
+.wwd__text {
+  @apply md:max-lg:w-full;
+}
+
+/* ---------- Büyük görsel (sümbül) ---------- */
+.feature-image {
+  @apply md:max-lg:h-[400px];
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  @apply md:max-lg:px-14;
+}
+.footer__card {
+  @apply md:max-lg:h-[573px] md:max-lg:gap-[21px] md:max-lg:pb-[19px];
+}
+.footer__row {
+  @apply md:max-lg:font-normal;
+}
+
+/* ===================== YATAY TABLET (lg:max-xl:) — desktop düzeni ===================== */
+
+/* ---------- Who We Are / Work With Us (CtaBlock) ---------- */
+/* Desktop'taki 174px yan boşluk + 740px içerik 1024px'e sığmaz; içerik 740px kalır, boşluk kalkar */
+.cta {
+  @apply lg:max-xl:px-0;
+}

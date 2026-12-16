@@ -2,6 +2,7 @@
 
 /* Responsive stiller (Tailwind @apply ile) */
 @import "../styles/responsive/mobile.css";
+@import "../styles/responsive/tablet.css";
 
 :root {
   /* Figma renk paleti */
