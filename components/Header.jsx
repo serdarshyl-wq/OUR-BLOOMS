@@ -8,7 +8,7 @@ const NAV_LINKS = [
 
 export default function Header() {
   return (
-    <header className="absolute inset-x-0 top-0 z-10 px-10">
+    <header className="fixed inset-x-0 top-0 z-50 bg-background px-10">
       <div className="flex h-[83px] items-center justify-between border-b-2 border-line">
         <Link
           href="/"
