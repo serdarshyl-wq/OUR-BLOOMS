@@ -34,6 +34,7 @@ Dosya adları `<sayfa>-desktop.png`, `<sayfa>-tablet.png` ve `<sayfa>-mobile.png
   - Arka plan: `#FFFFFF` (pure beyaz) → `bg-background`
   - Metin: `#000000` (pure siyah) → `text-foreground`. Body'de varsayılan.
   - Buton: `#FFC800` → `bg-button`
+  - Logo metni: `#2C2825` → `text-logo`. Sadece logo yazılarında kullanılır.
 - Global bilgiler (fontlar, renkler, tipografi ölçüleri) ve layout yerleşimleri **referanstaki gibi** olacak.
 - Her breakpoint ilgili referans görseline göre yapılır: mobile, tablet ve desktop ayrı ayrı kontrol edilir.
 - Referansta olmayan hiçbir şey eklenmez.

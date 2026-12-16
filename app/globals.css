@@ -4,6 +4,7 @@
   --background: #ffffff;
   --foreground: #000000;
   --button: #ffc800;
+  --logo: #2c2825;
 }
 
 @theme inline {
@@ -11,6 +12,7 @@
   --color-background: var(--background); /* bg-background: arka plan, pure beyaz */
   --color-foreground: var(--foreground); /* text-foreground: metin, pure siyah */
   --color-button: var(--button); /* bg-button: buton rengi */
+  --color-logo: var(--logo); /* text-logo: logo metin rengi */
 
   /* Fontlar */
   --font-sans: var(--font-outfit);
