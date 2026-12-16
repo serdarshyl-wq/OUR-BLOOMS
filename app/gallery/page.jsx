@@ -1,5 +1,6 @@
 import SeasonalArrangements from "@/components/gallery/SeasonalArrangements";
 import Services from "@/components/gallery/Services";
+import WorkWithUs from "@/components/gallery/WorkWithUs";
 
 export const metadata = {
   title: "Gallery | Our Blooms",
@@ -22,6 +23,8 @@ export default function Gallery() {
       <div className="gallery__services mt-25">
         <Services />
       </div>
+
+      <WorkWithUs />
     </main>
   );
 }

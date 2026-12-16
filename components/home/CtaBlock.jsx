@@ -3,9 +3,10 @@ import Link from "next/link";
 /**
  * Üst etiket + başlık + "About us" butonu.
  * Who We Are ve Work With Us bölümleri bu bloğu kullanır; tek fark dikey padding.
+ * titleClassName: başlık kutusuna ek sınıf (örn. Gallery'de dar başlık genişliği).
  * Figma: frame 1200 Fill, gap 40, padding 174 yatay; içerik 740 genişlik, gap 20.
  */
-export default function CtaBlock({ eyebrow, title, className = "" }) {
+export default function CtaBlock({ eyebrow, title, className = "", titleClassName = "" }) {
   return (
     <section
       className={`cta flex w-full flex-col items-center gap-10 px-[174px] ${className}`}
@@ -14,7 +15,7 @@ export default function CtaBlock({ eyebrow, title, className = "" }) {
         <p className="cta__eyebrow text-eyebrow font-bold tracking-[0.01em] text-caption uppercase">
           {eyebrow}
         </p>
-        <h2 className="cta__title text-h2 font-bold tracking-[-0.025em] text-heading">
+        <h2 className={`cta__title text-h2 font-bold tracking-[-0.025em] text-heading ${titleClassName}`}>
           {title}
         </h2>
       </div>
