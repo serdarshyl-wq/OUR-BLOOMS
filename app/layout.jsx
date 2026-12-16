@@ -2,6 +2,7 @@ import localFont from "next/font/local";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import LenisProvider from "@/components/LenisProvider";
+import Header from "@/components/Header";
 
 // Tüm metinler
 const outfit = localFont({
@@ -31,7 +32,10 @@ export default function RootLayout({ children }) {
       className={`${outfit.variable} ${caprasimo.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
-        <LenisProvider>{children}</LenisProvider>
+        <LenisProvider>
+          <Header />
+          {children}
+        </LenisProvider>
       </body>
     </html>
   );
