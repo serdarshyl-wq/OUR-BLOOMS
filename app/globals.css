@@ -22,6 +22,7 @@
   --heading: #171615;
   --caption: #575757;
   --divider: #595959;
+  --body-2: #666666;
 }
 
 @theme inline {
@@ -42,6 +43,7 @@
   --color-heading: var(--heading); /* text-heading: başlık metni (Text/Heading) */
   --color-caption: var(--caption); /* text-caption: üst etiket metni (Text/Caption) */
   --color-divider: var(--divider); /* bg-divider: What We Do 1px ayırıcı çizgileri (referanstan) */
+  --color-body-2: var(--body-2); /* text-body-2: Gallery fiyat metni (referanstan, Figma: Text/Body 2?) */
 
   /* Fontlar */
   --font-sans: var(--font-outfit);

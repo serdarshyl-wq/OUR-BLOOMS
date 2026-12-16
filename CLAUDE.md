@@ -47,6 +47,8 @@ Dosya adları `<sayfa>-desktop.png`, `<sayfa>-tablet.png` ve `<sayfa>-mobile.png
   - Ayırıcı çizgi (Figma: Divider/Divider): `#ACACAC` → `border-line` (header alt çizgisi).
   - Başlık metni (Figma: Text/Heading): `#171615` → `text-heading`
   - Üst etiket metni (Figma: Text/Caption): `#575757` → `text-caption`
+  - What We Do ayırıcı çizgileri (referanstan): `#595959` → `bg-divider`
+  - Gallery fiyat metni (referanstan, Figma adı muhtemelen Text/Body 2): `#666666` → `text-body-2`
 - Global bilgiler (fontlar, renkler, tipografi ölçüleri) ve layout yerleşimleri **referanstaki gibi** olacak.
 - Her breakpoint ilgili referans görseline göre yapılır: mobile, tablet ve desktop ayrı ayrı kontrol edilir.
 - Referansta olmayan hiçbir şey eklenmez.
