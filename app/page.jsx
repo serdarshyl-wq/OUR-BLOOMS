@@ -3,6 +3,7 @@ import WhoWeAre from "@/components/home/WhoWeAre";
 import Carousel from "@/components/home/Carousel";
 import WhatWeDo from "@/components/home/WhatWeDo";
 import FeatureImage from "@/components/home/FeatureImage";
+import WorkWithUs from "@/components/home/WorkWithUs";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <Carousel />
       <WhatWeDo />
       <FeatureImage />
+      <WorkWithUs />
     </main>
   );
 }
