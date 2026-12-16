@@ -42,7 +42,7 @@ Dosya adları `<sayfa>-desktop.png`, `<sayfa>-tablet.png` ve `<sayfa>-mobile.png
     - `#D3712C` → `orange`
     - `#FFC800` → `bg-button`. Buton ve rozet rengi.
   - Logo / menü / buton yazısı: `#2C2825` → `text-logo`.
-  - Ayırıcı çizgi: `#ACACAC` → `border-line` (header alt çizgisi).
+  - Ayırıcı çizgi (Figma: Divider/Divider): `#ACACAC` → `border-line` (header alt çizgisi).
   - Başlık metni (Figma: Text/Heading): `#171615` → `text-heading`
   - Üst etiket metni (Figma: Text/Caption): `#575757` → `text-caption`
 - Global bilgiler (fontlar, renkler, tipografi ölçüleri) ve layout yerleşimleri **referanstaki gibi** olacak.
