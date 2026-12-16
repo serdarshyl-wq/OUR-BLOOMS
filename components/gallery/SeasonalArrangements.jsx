@@ -34,7 +34,7 @@ export default function SeasonalArrangements() {
 
       {/* Etiket + ızgara en fazla 1500px, sola yaslı (Figma). 3 sütun ızgara: 1280'de 330px kart, 20px sütun / 60px satır boşluğu */}
       <ul className="seasonal__grid grid flex-1 grid-cols-3 gap-x-5 gap-y-15">
-        {ARRANGEMENTS.map(({ title, price, src, alt }) => (
+        {ARRANGEMENTS.map(({ title, price, src, alt }, i) => (
           <li key={title} className="seasonal__card flex flex-col gap-[15px]">
             <div className="seasonal__card-head flex items-center gap-1.5 leading-[25px]">
               <h3 className="seasonal__card-title text-[18px] font-bold text-logo uppercase">
@@ -54,7 +54,10 @@ export default function SeasonalArrangements() {
                 src={src}
                 alt={alt}
                 fill
-                sizes="(min-width: 1920px) calc((100vw - 630px) / 3), (min-width: 1280px) 430px, (max-width: 767px) calc(100vw - 32px), 330px"
+                // Dikey tablette 2 sütun; son kart tam genişlik
+                sizes={`(min-width: 1920px) calc((100vw - 630px) / 3), (min-width: 1280px) 430px, (min-width: 1024px) 330px, (min-width: 768px) ${
+                  i === ARRANGEMENTS.length - 1 ? "calc(100vw - 40px)" : "calc((100vw - 60px) / 2)"
+                }, calc(100vw - 32px)`}
                 className="object-cover"
               />
             </div>

@@ -36,7 +36,10 @@ body:has(.gallery) .header {
 .seasonal__grid {
   @apply max-md:grid-cols-1 max-md:gap-y-5;
 }
-/* Kart: 343 x 358.33 (başlık 25 + 15 + görsel 318.33); görsel yüksekliği desktop'taki min-h ile aynı, ezme yok */
+/* Kart: 343 x 358.33 (başlık 25 + 15 + görsel 318.33); geniş telefonda da görsel yüksekliği sabit, sadece genişlik büyür */
+.seasonal__image {
+  @apply max-md:aspect-auto;
+}
 
 /* ---------- Services ---------- */
 /* Figma: dikey, gap 40; Seasonal'ın alt 100px boşluğundan hemen sonra etiket başlar */

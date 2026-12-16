@@ -4,6 +4,7 @@
 @import "../styles/responsive/homepage-mobile.css";
 @import "../styles/responsive/homepage-tablet.css";
 @import "../styles/responsive/gallery-mobile.css";
+@import "../styles/responsive/gallery-tablet.css";
 
 :root {
   /* Figma renk paleti */
