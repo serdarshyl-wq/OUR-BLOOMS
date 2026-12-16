@@ -1,4 +1,5 @@
 import SeasonalArrangements from "@/components/gallery/SeasonalArrangements";
+import Services from "@/components/gallery/Services";
 
 export const metadata = {
   title: "Gallery | Our Blooms",
@@ -15,6 +16,11 @@ export default function Gallery() {
 
       <div className="gallery__seasonal mt-[79.67px]">
         <SeasonalArrangements />
+      </div>
+
+      {/* Seasonal ile Services arası 100px */}
+      <div className="gallery__services mt-25">
+        <Services />
       </div>
     </main>
   );

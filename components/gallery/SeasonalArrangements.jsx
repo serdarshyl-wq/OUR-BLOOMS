@@ -14,8 +14,13 @@ const ARRANGEMENTS = [
 
 // Responsive stiller: styles/responsive/*.css (seasonal__*)
 export default function SeasonalArrangements() {
+  // Genişlik: 1920px'e kadar en fazla 1500px (Figma). Daha geniş ekranda sağ boşluk
+  // 1920'deki gibi sabit kalır: viewport kenarından 380px = main padding'i (40) düşünce 340px.
   return (
-    <section aria-labelledby="seasonal-title" className="seasonal flex w-full max-w-[1500px] items-start">
+    <section
+      aria-labelledby="seasonal-title"
+      className="seasonal flex w-full max-w-[max(1500px,calc(100%-340px))] items-start"
+    >
       {/* Sol etiket sütunu (Figma: Caption 1, 170px) */}
       <h2
         id="seasonal-title"
@@ -39,8 +44,18 @@ export default function SeasonalArrangements() {
               </p>
             </div>
 
-            <div className="seasonal__image relative h-[318.33px] w-full overflow-hidden rounded-[30px]">
-              <Image src={src} alt={alt} fill sizes="330px" className="object-cover" />
+            {/*
+              Yükseklik: 430px karta kadar 318.33 sabit (Figma, sadece yatay büyür);
+              kart 430'u geçince (1920+) 430/318.33 oranıyla eni ve boyu birlikte büyür.
+            */}
+            <div className="seasonal__image relative aspect-[430/318.33] min-h-[318.33px] w-full overflow-hidden rounded-[30px]">
+              <Image
+                src={src}
+                alt={alt}
+                fill
+                sizes="(min-width: 1920px) calc((100vw - 630px) / 3), (min-width: 1280px) 430px, 330px"
+                className="object-cover"
+              />
             </div>
           </li>
         ))}
