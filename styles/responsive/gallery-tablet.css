@@ -12,6 +12,12 @@
 
 /* ===================== ORTAK (md:max-xl:) — 768px – 1279px ===================== */
 
+/* ---------- Header ---------- */
+/* Desktop header, kenarlardan 20px (ana sayfada 40px) */
+body:has(.gallery) .header {
+  @apply md:max-xl:px-5;
+}
+
 /* ---------- Sayfa ---------- */
 /* İçerik kenarlardan 20px */
 .gallery {
@@ -61,6 +67,22 @@ body:has(.gallery) .footer {
 
 /* ===================== DİKEY TABLET (md:max-lg:) ===================== */
 
+/* ---------- Header ---------- */
+/* Ana sayfa dikey tablette mobil header (O.B. + menü ikonu) kullanır; Gallery'de desktop header (83px, tam logo + menü) */
+body:has(.gallery) .header__row {
+  @apply md:max-lg:h-[83px] md:max-lg:px-0;
+}
+body:has(.gallery) .header__logo-full {
+  @apply md:max-lg:inline;
+}
+body:has(.gallery) .header__nav {
+  @apply md:max-lg:block;
+}
+body:has(.gallery) .header__logo-short,
+body:has(.gallery) .header__menu-btn {
+  @apply md:max-lg:hidden;
+}
+
 /* ---------- Seasonal Arrangements ---------- */
 /* 2 sütun; tek kalan son kart (Still Waters) satırı doldurur */
 .seasonal__grid {
@@ -80,12 +102,6 @@ body:has(.gallery) .footer {
 }
 
 /* ===================== YATAY TABLET (lg:max-xl:) ===================== */
-
-/* ---------- Header ---------- */
-/* Desktop header, kenarlardan 20px (ana sayfada 40px) */
-body:has(.gallery) .header {
-  @apply lg:max-xl:px-5;
-}
 
 /* ---------- Seasonal Arrangements ---------- */
 /* Izgara desktop'taki gibi 3 sütun (1264'te 390px kartlar) — ezme yok */
