@@ -7,7 +7,7 @@ export default function FeatureImage() {
         src="/imgs/gallery16.webp"
         alt="Purple hyacinth flowers"
         fill
-        sizes="(min-width: 1280px) 1200px, calc(100vw - 80px)"
+        unoptimized // orijinal çözünürlük, Next.js yeniden sıkıştırmaz
         className="object-cover"
       />
     </div>

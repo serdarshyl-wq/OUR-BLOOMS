@@ -3,6 +3,7 @@ import "lenis/dist/lenis.css";
 import "./globals.css";
 import LenisProvider from "@/components/LenisProvider";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
 // Tüm metinler
 const outfit = localFont({
@@ -35,6 +36,7 @@ export default function RootLayout({ children }) {
         <LenisProvider>
           <Header />
           {children}
+          <Footer />
         </LenisProvider>
       </body>
     </html>
