@@ -40,16 +40,7 @@
 .hero__reg {
   @apply md:max-lg:text-[0.623em];
 }
-/* Rozet: yıldız 150px, çerçeve kenarından 20px */
-.hero__badge {
-  @apply md:max-lg:bottom-5 md:max-lg:left-5 md:max-lg:size-[150px];
-}
-.hero__star {
-  @apply md:max-lg:size-[150px];
-}
-.hero__badge-text {
-  @apply md:max-lg:w-auto md:max-lg:gap-[7px];
-}
+/* Rozet: tablet referansında desktop ile aynı ölçü (188px yıldız) — ezme yok */
 
 /* ---------- Who We Are / Work With Us (CtaBlock) ---------- */
 .cta {
@@ -66,17 +57,15 @@
 }
 
 /* ---------- Carousel ---------- */
-/* Yatay kaydırılır; kartların üstü referanstaki gibi 163px yükseklikte kırpılır */
+/* Yatay kaydırılır; tablet referansı: 300px kartlar tam görünür, aralık 20px, soldan 20px içeride */
 .carousel {
-  @apply md:max-lg:h-[211px] md:max-lg:items-end md:max-lg:justify-start md:max-lg:gap-3.5 md:max-lg:overflow-x-auto md:max-lg:overflow-y-hidden md:max-lg:px-0 md:max-lg:pb-12;
+  @apply md:max-lg:justify-start md:max-lg:overflow-x-auto md:max-lg:overflow-y-hidden md:max-lg:pr-0 md:max-lg:pb-12 md:max-lg:pl-5;
 }
 /* Kaydırma çalışır, kaydırma çubuğu gizlenir (Firefox + Chrome/Safari) */
 .carousel {
   @apply md:max-lg:[scrollbar-width:none] md:max-lg:[&::-webkit-scrollbar]:hidden;
 }
-.carousel__card {
-  @apply md:max-lg:size-[200px];
-}
+/* Kartlar desktop ile aynı (300px) — ezme yok */
 
 /* ---------- What We Do ---------- */
 .wwd__list {
@@ -97,19 +86,15 @@
 }
 
 /* ---------- Büyük görsel (sümbül) ---------- */
+/* Tablet referansı: 720 x 452 */
 .feature-image {
-  @apply md:max-lg:h-[400px];
+  @apply md:max-lg:h-[452px];
 }
 
 /* ---------- Footer ---------- */
-.footer {
-  @apply md:max-lg:px-14;
-}
+/* Tablet referansı: kart 640 x 580; yazı yerleşimi ve kalınlığı desktop ile aynı */
 .footer__card {
-  @apply md:max-lg:h-[573px] md:max-lg:gap-[21px] md:max-lg:pb-[19px];
-}
-.footer__row {
-  @apply md:max-lg:font-normal;
+  @apply md:max-lg:h-[580px];
 }
 
 /* ===================== YATAY TABLET (lg:max-xl:) — desktop düzeni ===================== */
