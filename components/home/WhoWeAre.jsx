@@ -6,6 +6,7 @@ export default function WhoWeAre() {
       eyebrow="Who we are"
       title="We're Our Blooms® and we're here to help you find your floral story."
       className="py-30"
+      reveal
     />
   );
 }
