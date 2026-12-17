@@ -12,8 +12,19 @@ export default function Header() {
   return (
     <MobileMenuProvider>
       <header className="header fixed inset-x-0 top-0 z-50 bg-background px-10">
-        {/* Mobil menü açıkken alt çizgi gizlenir (Figma) */}
-        <div className="header__row flex h-20.75 items-center justify-between border-b-2 border-line has-aria-expanded:border-transparent">
+        {/*
+          Alt çizgi (2px): intro geçişinde sağdan ve soldan açılabilmesi için iki yarım eleman
+          (border yerine; alt boşluk pb-0.5 ile korunur). Mobil menü açıkken gizlenir (Figma).
+        */}
+        <div className="header__row group relative flex h-20.75 items-center justify-between pb-0.5">
+          <span
+            aria-hidden="true"
+            className="header__line header__line--left absolute bottom-0 left-0 h-0.5 w-1/2 origin-left bg-line group-has-aria-expanded:bg-transparent"
+          />
+          <span
+            aria-hidden="true"
+            className="header__line header__line--right absolute right-0 bottom-0 h-0.5 w-1/2 origin-right bg-line group-has-aria-expanded:bg-transparent"
+          />
           <Link
             href="/"
             aria-label="Our Blooms"

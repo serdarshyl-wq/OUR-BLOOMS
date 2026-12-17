@@ -23,39 +23,47 @@ export default function Hero() {
 
       {/* Fotoğraf çerçevesi */}
       <div className="hero__frame relative h-142.5 w-full overflow-hidden rounded-[1.875rem]">
-        {/* Parallax için çerçeveden uzun kuruldu */}
-        <div className="absolute inset-x-0 top-[-10%] h-[120%]">
-          <Image
-            src="/imgs/home-hero.webp"
-            alt="Pink peony in a silver bottle"
-            fill
-            preload
-            fetchPriority="high"
-            unoptimized // orijinal çözünürlük (2400x4264 webp), Next.js yeniden sıkıştırmaz
-            className="object-cover object-[50%_26%]"
-          />
-        </div>
+        {/*
+          Intro geçişi: dış katman alttan yukarı kayarken iç katman ters yönde kayar;
+          böylece içerik yerinde durur ve çerçeve alttan açılır.
+        */}
+        <div className="hero__reveal absolute inset-0 overflow-hidden">
+          <div className="hero__reveal-inner absolute inset-0">
+            {/* Parallax için çerçeveden uzun kuruldu */}
+            <div className="hero__media absolute inset-x-0 top-[-10%] h-[120%]">
+              <Image
+                src="/imgs/home-hero.webp"
+                alt="Pink peony in a silver bottle"
+                fill
+                preload
+                fetchPriority="high"
+                unoptimized // orijinal çözünürlük (2400x4264 webp), Next.js yeniden sıkıştırmaz
+                className="object-cover object-[50%_26%]"
+              />
+            </div>
 
-        {/* Rozet */}
-        <div className="hero__badge absolute bottom-2.5 left-2.5 flex size-[13.33125rem] items-center justify-center">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 188.31 188.31"
-            className="hero__star absolute size-[11.769375rem] fill-button drop-shadow-[0_0.0625rem_0.125rem_rgba(0,0,0,0.25)]"
-          >
-            <path d={STAR_PATH} />
-          </svg>
-          <p className="hero__badge-text relative flex w-[8.16125rem] flex-col items-center gap-[0.52625rem] text-center text-foreground">
-            <span className="hero__badge-new text-badge-new leading-[1.26] font-bold">NEW</span>
-            <span className="hero__badge-offer text-badge-offer font-medium tracking-[-0.01em] whitespace-nowrap">
-              10% Off Your
-              <br />
-              First Order
-            </span>
-            <span className="text-[0.75rem] leading-[1.26] font-bold">
-              SPECIAL
-            </span>
-          </p>
+            {/* Rozet */}
+            <div className="hero__badge absolute bottom-2.5 left-2.5 flex size-[13.33125rem] items-center justify-center">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 188.31 188.31"
+                className="hero__star absolute size-[11.769375rem] fill-button drop-shadow-[0_0.0625rem_0.125rem_rgba(0,0,0,0.25)]"
+              >
+                <path d={STAR_PATH} />
+              </svg>
+              <p className="hero__badge-text relative flex w-[8.16125rem] flex-col items-center gap-[0.52625rem] text-center text-foreground">
+                <span className="hero__badge-new text-badge-new leading-[1.26] font-bold">NEW</span>
+                <span className="hero__badge-offer text-badge-offer font-medium tracking-[-0.01em] whitespace-nowrap">
+                  10% Off Your
+                  <br />
+                  First Order
+                </span>
+                <span className="text-[0.75rem] leading-[1.26] font-bold">
+                  SPECIAL
+                </span>
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>

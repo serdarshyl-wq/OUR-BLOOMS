@@ -75,15 +75,29 @@ const DIGIT_START = [
   "transform-[translateY(-100%)]",
 ];
 
+// ---------- Hero'ya geçiş ----------
+
+const OUTRO_DELAY = 0.25; // dolum bittikten sonra kısa bekleme
+const OUTRO_DURATION = 1.4;
+const OUTRO_EASE = "power4.inOut";
+
 export default function Intro() {
+  const overlayRef = useRef(null);
+  const backgroundRef = useRef(null);
+  const logoRef = useRef(null);
   const liquidRef = useRef(null);
   const waveRef = useRef(null);
+  const counterRef = useRef(null);
   const columnRefs = useRef([]);
+  const doneRef = useRef(false);
   const lenis = useLenis();
+  const lenisRef = useRef(null);
 
-  // Intro sürerken sayfa kaydırılmaz
+  // Intro sürerken sayfa en üstte durur ve kaydırılmaz
   useEffect(() => {
-    if (!lenis || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    lenisRef.current = lenis;
+    if (!lenis || doneRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    lenis.scrollTo(0, { immediate: true, force: true });
     lenis.stop();
     return () => lenis.start();
   }, [lenis]);
@@ -92,6 +106,68 @@ export default function Intro() {
     const mm = gsap.matchMedia();
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // Sayfa yenilenince tarayıcı eski kaydırma konumuna dönmesin: geçiş hero'ya iner
+      const previousRestoration = history.scrollRestoration;
+      history.scrollRestoration = "manual";
+      window.scrollTo(0, 0);
+
+      // Geçişte gelecek öğeler intro'nun arkasında başlangıç konumlarına alınır
+      const header = document.querySelector(".header");
+      const headerLines = document.querySelectorAll(".header__line");
+      const heroTitle = document.querySelector(".hero__title");
+      const heroReveal = document.querySelector(".hero__reveal");
+      const heroRevealInner = document.querySelector(".hero__reveal-inner");
+      const heroMedia = document.querySelector(".hero__media");
+      const pageElements = [header, ...headerLines, heroTitle, heroReveal, heroRevealInner, heroMedia];
+
+      gsap.set(header, { yPercent: -100 });
+      gsap.set(headerLines, { scaleX: 0 });
+      gsap.set(heroTitle, { opacity: 0 });
+      gsap.set(heroReveal, { yPercent: 100 });
+      gsap.set(heroRevealInner, { yPercent: -100 });
+      gsap.set(heroMedia, { scale: 1.15 });
+
+      const finish = () => {
+        doneRef.current = true;
+        gsap.set(overlayRef.current, { display: "none" });
+        gsap.set(pageElements, { clearProps: "transform,opacity" });
+        lenisRef.current?.start();
+      };
+
+      /*
+        Geçiş (hepsi aynı anda başlar):
+        - Logo hero başlığının yerine uçar ve oturur (konum + ölçek, ölçüm o anki yerleşimden)
+        - Hero görseli alttan açılarak gelir, görsel hafif büyükten yerine oturur
+        - Navbar üstten iner, alt çizgisi sağdan ve soldan aynı anda açılır
+        - Sayaç kendi kutusunun altına iner; beyaz zemin söner
+        - Sonda logo ile hero başlığı yer değiştirir (desktop'ta birebir aynı çizim)
+      */
+      const playOutro = () => {
+        const from = logoRef.current.getBoundingClientRect();
+        const to = heroTitle.getBoundingClientRect();
+
+        gsap
+          .timeline({ defaults: { duration: OUTRO_DURATION, ease: OUTRO_EASE }, onComplete: finish })
+          .to(counterRef.current, { yPercent: 100, duration: 0.7, ease: "power3.in" }, 0)
+          .to(backgroundRef.current, { opacity: 0, duration: 0.6, ease: "power2.out" }, 0)
+          .to(
+            logoRef.current,
+            {
+              x: to.left - from.left,
+              y: to.top - from.top,
+              scale: to.width / from.width,
+              transformOrigin: "0 0",
+            },
+            0,
+          )
+          .to(heroReveal, { yPercent: 0 }, 0)
+          .to(heroRevealInner, { yPercent: 0 }, 0)
+          .to(heroMedia, { scale: 1 }, 0)
+          .to(header, { yPercent: 0, duration: 1.2, ease: "power3.out" }, 0.3)
+          .to(headerLines, { scaleX: 1, duration: 1, ease: "power3.inOut" }, 0.6)
+          .to(heroTitle, { opacity: 1, duration: 0.3, ease: "none" }, OUTRO_DURATION - 0.2)
+          .to(logoRef.current, { opacity: 0, duration: 0.3, ease: "none" }, OUTRO_DURATION - 0.2);
+      };
       // Dalgalanma: yüzey yatayda sürekli akar
       const flow = gsap.to(waveRef.current, {
         x: -WAVE_LENGTH,
@@ -158,7 +234,10 @@ export default function Intro() {
             }
           });
         },
-        onComplete: () => flow.kill(),
+        onComplete: () => {
+          flow.kill();
+          gsap.delayedCall(OUTRO_DELAY, playOutro);
+        },
       });
 
       /*
@@ -178,7 +257,10 @@ export default function Intro() {
       };
       gsap.ticker.add(waitForSmoothFrames);
 
-      return () => gsap.ticker.remove(waitForSmoothFrames);
+      return () => {
+        gsap.ticker.remove(waitForSmoothFrames);
+        history.scrollRestoration = previousRestoration;
+      };
     });
 
     return () => mm.revert();
@@ -186,12 +268,17 @@ export default function Intro() {
 
   return (
     <div
+      ref={overlayRef}
       aria-hidden="true"
-      className="intro fixed inset-0 z-60 flex items-center justify-center bg-background px-5 motion-reduce:hidden"
+      className="intro fixed inset-0 z-60 flex items-center justify-center px-5 motion-reduce:hidden"
     >
+      {/* Beyaz zemin: geçişte söner, arkadaki sayfa görünür */}
+      <div ref={backgroundRef} className="intro__bg absolute inset-0 bg-background" />
+
       <svg
+        ref={logoRef}
         viewBox={`0 0 ${INTRO_VIEWBOX.width} ${INTRO_VIEWBOX.height}`}
-        className="intro__logo w-full overflow-visible"
+        className="intro__logo relative w-full overflow-visible"
       >
         <defs>
           <clipPath id="intro-text">
@@ -214,23 +301,25 @@ export default function Intro() {
         />
       </svg>
 
-      {/* Sayaç (sağ alt) */}
-      <p className="intro__counter absolute right-5 bottom-5 flex text-counter font-bold text-logo">
-        {PLACES.map((place, index) => (
-          <span
-            key={place}
-            ref={(element) => {
-              columnRefs.current[index] = element;
-            }}
-            className={`inline-grid overflow-hidden ${place > 1 ? "opacity-0" : ""}`}
-          >
-            {DIGITS.map((digit) => (
-              <span key={digit} className={`col-start-1 row-start-1 text-center ${DIGIT_START[digit]}`}>
-                {digit}
-              </span>
-            ))}
-          </span>
-        ))}
+      {/* Sayaç (sağ alt): kutusu taşanı gizler, geçişte rakamlar kutunun altına iner */}
+      <p className="intro__counter absolute right-5 bottom-5 overflow-hidden text-counter font-bold text-logo">
+        <span ref={counterRef} className="flex">
+          {PLACES.map((place, index) => (
+            <span
+              key={place}
+              ref={(element) => {
+                columnRefs.current[index] = element;
+              }}
+              className={`inline-grid overflow-hidden ${place > 1 ? "opacity-0" : ""}`}
+            >
+              {DIGITS.map((digit) => (
+                <span key={digit} className={`col-start-1 row-start-1 text-center ${DIGIT_START[digit]}`}>
+                  {digit}
+                </span>
+              ))}
+            </span>
+          ))}
+        </span>
       </p>
     </div>
   );
