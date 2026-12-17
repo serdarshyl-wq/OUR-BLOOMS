@@ -33,7 +33,7 @@ const LIQUID_FULL = INTRO_INK_TOP - WAVE_AMPLITUDE;
 
 // ---------- Dolum zamanlaması ----------
 
-const FILL_DURATION = 1.4;
+const FILL_DURATION = 2;
 
 /*
   Loading eğrisi: hız profili integre edilerek kurulur.
@@ -215,7 +215,7 @@ export default function Intro() {
       </svg>
 
       {/* Sayaç (sağ alt) */}
-      <p className="intro__counter absolute right-5 bottom-5 flex text-h2 font-bold text-logo">
+      <p className="intro__counter absolute right-5 bottom-5 flex text-counter font-bold text-logo">
         {PLACES.map((place, index) => (
           <span
             key={place}
