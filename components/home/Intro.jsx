@@ -151,15 +151,18 @@ export default function Intro() {
 
       // Geçişte gelecek öğeler intro'nun arkasında başlangıç konumlarına alınır
       const header = document.querySelector(".header");
-      const headerLines = document.querySelectorAll(".header__line");
+      const headerLineLeft = document.querySelector(".header__line-fill--left");
+      const headerLineRight = document.querySelector(".header__line-fill--right");
       const heroTitle = document.querySelector(".hero__title");
       const heroReveal = document.querySelector(".hero__reveal");
       const heroRevealInner = document.querySelector(".hero__reveal-inner");
       const heroMedia = document.querySelector(".hero__media");
-      const pageElements = [header, ...headerLines, heroTitle, heroReveal, heroRevealInner, heroMedia];
+      const pageElements = [header, headerLineLeft, headerLineRight, heroTitle, heroReveal, heroRevealInner, heroMedia];
 
-      gsap.set(header, { yPercent: -100 });
-      gsap.set(headerLines, { scaleX: 0 });
+      gsap.set(header, { y: -header.offsetHeight });
+      // Çizgi ortadan iki yana açılır: yarımlar ölçeklenmez (ince çizgi kesikli çizilir), kutularına merkez tarafından kayarak girer
+      gsap.set(headerLineLeft, { xPercent: 100 });
+      gsap.set(headerLineRight, { xPercent: -100 });
       gsap.set(heroTitle, { opacity: 0 });
       gsap.set(heroReveal, { yPercent: 100 });
       gsap.set(heroRevealInner, { yPercent: -100 });
@@ -177,7 +180,7 @@ export default function Intro() {
         Geçiş (hepsi aynı anda başlar):
         - Logo hero başlığının yerine uçar ve oturur (konum + ölçek, ölçüm o anki yerleşimden)
         - Hero görseli alttan açılarak gelir, görsel hafif büyükten yerine oturur
-        - Navbar üstten iner, alt çizgisi sağdan ve soldan aynı anda açılır
+        - Navbar üstten iner, alt çizgisi ortadan sağa ve sola eşit uzayarak açılır
         - Sayaç kendi kutusunun altına iner; beyaz zemin söner
         - Sonda logo ile hero başlığı yer değiştirir (desktop'ta birebir aynı çizim)
       */
@@ -232,8 +235,8 @@ export default function Intro() {
           .to(heroReveal, { yPercent: 0 }, 0)
           .to(heroRevealInner, { yPercent: 0 }, 0)
           .to(heroMedia, { scale: 1 }, 0)
-          .to(header, { yPercent: 0, duration: 1.2, ease: "power3.out" }, 0.3)
-          .to(headerLines, { scaleX: 1, duration: 1, ease: "power3.inOut" }, 0.6);
+          .to(header, { y: 0, snap: "y", duration: 1.2, ease: "power3.out" }, 0.3)
+          .to([headerLineLeft, headerLineRight], { xPercent: 0, duration: 1, ease: "power3.inOut" }, 0.6);
 
         INTRO_GLYPHS.forEach((glyph, index) => {
           const target = targets[index];

@@ -57,6 +57,8 @@ Dosya adları `<sayfa>-desktop.png`, `<sayfa>-tablet.png` ve `<sayfa>-mobile.png
 
 - Animasyonlar referansta yoktur; **animasyonları biz tasarlayıp biz yapacağız**.
 - Kullanıcı tarif etmeden hiçbir animasyon ekleme. Ne yapılacağını kullanıcı söyler.
+- Statik sayfayı animasyona çekerken elemanların yapısı değiştirilebilir. Örneğin border yerine ayrı bir çizgi elemanı, maske/sarmalayıcı katmanı veya harflere bölünmüş başlık kullanılabilir. Şart, görünürde hiçbir şeyin değişmemesidir: animasyon öncesi ve sonrası statik görünüm piksel piksel aynı kalır. Bu, ekran görüntüsü karşılaştırmasıyla doğrulanır.
+- Yapı, animasyonun her karesinde de temiz görünecek şekilde kurulur: kesikli/parçalı çizgi, bulanık ya da düşük çözünürlüklü kare olmamalı. Örneğin ince çizgiler `scale` ile açılmaz, kutusu içinde kaydırılarak açılır.
 
 ## Erişilebilirlik: Reduced Motion
 
