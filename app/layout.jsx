@@ -30,7 +30,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${caprasimo.variable} h-full antialiased`}
+      className={`${outfit.variable} ${caprasimo.variable} h-full antialiased scrollbar-none [&::-webkit-scrollbar]:hidden`}
     >
       <body className="min-h-full flex flex-col font-sans">
         <LenisProvider>
