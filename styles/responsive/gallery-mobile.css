@@ -19,7 +19,7 @@ body:has(.gallery) .header {
 }
 /* Başlık → Seasonal: 57px (referanstan ölçüldü) */
 .gallery__seasonal {
-  @apply max-md:mt-[57px];
+  @apply max-md:mt-14.25;
 }
 
 /* ---------- Seasonal Arrangements ---------- */

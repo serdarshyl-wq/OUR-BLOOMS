@@ -9,9 +9,9 @@ export default function Button({ href, children, className = "" }) {
   return (
     <Link
       href={href}
-      className={`button flex items-center gap-2.5 rounded-[4px] bg-button px-3 pt-2 pb-1.5 text-btn font-semibold tracking-[-0.02em] text-logo uppercase ${className}`}
+      className={`button flex items-center gap-2.5 rounded-sm bg-button px-3 pt-2 pb-1.5 text-btn font-semibold tracking-[-0.02em] text-logo uppercase ${className}`}
     >
-      <span aria-hidden="true" className="size-1 -translate-y-[1.5px] rounded-full bg-current" />
+      <span aria-hidden="true" className="size-1 translate-y-[-1.5px] rounded-full bg-current" />
       {children}
     </Link>
   );

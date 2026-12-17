@@ -12,8 +12,8 @@ export default function CtaBlock({
   eyebrow,
   title,
   className = "",
-  paddingX = "px-[174px]",
-  innerWidth = "w-[740px]",
+  paddingX = "px-43.5",
+  innerWidth = "w-185",
   eyebrowSize = "text-eyebrow",
 }) {
   return (
@@ -24,7 +24,7 @@ export default function CtaBlock({
         <p className={`cta__eyebrow ${eyebrowSize} font-bold tracking-[0.01em] text-caption uppercase`}>
           {eyebrow}
         </p>
-        <h2 className="cta__title text-h2 font-bold tracking-[-0.025em] text-heading">
+        <h2 className="cta__title text-h2 font-bold tracking-tight text-heading">
           {title}
         </h2>
       </div>

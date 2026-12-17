@@ -9,7 +9,7 @@ export default function WorkWithUs() {
       title="Discover how we can add a touch of natural beauty to your next event."
       className="cta--gallery-work py-37.5"
       paddingX="px-10"
-      innerWidth="w-[400px]"
+      innerWidth="w-100"
       eyebrowSize="text-[14px] leading-5"
     />
   );

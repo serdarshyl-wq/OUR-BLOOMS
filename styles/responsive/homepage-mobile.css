@@ -8,7 +8,7 @@
 
 /* ---------- Header ---------- */
 .header__row {
-  @apply max-md:h-[71px] max-md:px-4;
+  @apply max-md:h-17.75 max-md:px-4;
 }
 .header__logo-full,
 .header__nav {
@@ -17,7 +17,7 @@
 .header__logo-short {
   @apply max-md:inline;
 }
-.header__menu-btn {
+.header__menu {
   @apply max-md:flex;
 }
 
@@ -31,20 +31,20 @@
 }
 /* Başlık 263px kutuyu doldurur: "Our Blooms" (5.183em) + 7px + ® (0.4847em) */
 .hero__title {
-  @apply max-md:gap-[7px] max-md:text-[calc((100cqi-7px)/5.668)] max-md:tracking-[-0.0785em];
+  @apply max-md:gap-1.75 max-md:text-[calc((100cqi-7px)/5.668)] max-md:tracking-[-0.0785em];
 }
 .hero__reg {
   @apply max-md:text-[0.623em];
 }
 /* Rozet: yıldız 150px, çerçeve kenarından 20px */
 .hero__badge {
-  @apply max-md:bottom-5 max-md:left-5 max-md:size-[150px];
+  @apply max-md:bottom-5 max-md:left-5 max-md:size-37.5;
 }
 .hero__star {
-  @apply max-md:size-[150px];
+  @apply max-md:size-37.5;
 }
 .hero__badge-text {
-  @apply max-md:w-auto max-md:gap-[7px];
+  @apply max-md:w-auto max-md:gap-1.75;
 }
 
 /* ---------- Who We Are / Work With Us (CtaBlock) ---------- */
@@ -64,14 +64,14 @@
 /* ---------- Carousel ---------- */
 /* Yatay kaydırılır; kartların üstü referanstaki gibi 163px yükseklikte kırpılır */
 .carousel {
-  @apply max-md:h-[211px] max-md:items-end max-md:justify-start max-md:gap-3.5 max-md:overflow-x-auto max-md:overflow-y-hidden max-md:px-0 max-md:pb-12;
+  @apply max-md:h-52.75 max-md:items-end max-md:justify-start max-md:gap-3.5 max-md:overflow-x-auto max-md:overflow-y-hidden max-md:px-0 max-md:pb-12;
 }
 /* Kaydırma çalışır, kaydırma çubuğu gizlenir (Firefox + Chrome/Safari) */
 .carousel {
-  @apply max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden;
+  @apply max-md:scrollbar-none max-md:[&::-webkit-scrollbar]:hidden;
 }
 .carousel__card {
-  @apply max-md:size-[200px];
+  @apply max-md:size-50;
 }
 
 /* ---------- What We Do ---------- */
@@ -86,7 +86,7 @@
   @apply max-md:@container;
 }
 .wwd__service-title {
-  @apply max-md:text-[length:min(var(--text-h1),100cqi/8.05)] max-md:leading-[1.11];
+  @apply max-md:text-[min(var(--text-h1),100cqi/8.05)] max-md:leading-[1.11];
 }
 .wwd__text {
   @apply max-md:w-full;
@@ -94,7 +94,7 @@
 
 /* ---------- Büyük görsel (sümbül) ---------- */
 .feature-image {
-  @apply max-md:h-[400px];
+  @apply max-md:h-100;
 }
 
 /* ---------- Footer ---------- */
@@ -102,7 +102,7 @@
   @apply max-md:px-14;
 }
 .footer__card {
-  @apply max-md:h-[573px] max-md:gap-[21px] max-md:pb-[19px];
+  @apply max-md:h-143.25 max-md:gap-5.25 max-md:pb-4.75;
 }
 .footer__row {
   @apply max-md:font-normal;

@@ -53,10 +53,10 @@ body:has(.gallery) .header {
   (800'de 370 + 20 + 370, 1264'te 400 + 20 + 789). Görsel 370/619 oranında.
 */
 .services__text {
-  @apply md:max-xl:max-w-[400px];
+  @apply md:max-xl:max-w-100;
 }
 .services__image {
-  @apply md:max-xl:aspect-[370/619];
+  @apply md:max-xl:aspect-370/619;
 }
 
 /* ---------- Footer ---------- */
@@ -70,7 +70,7 @@ body:has(.gallery) .footer {
 /* ---------- Header ---------- */
 /* Ana sayfa dikey tablette mobil header (O.B. + menü ikonu) kullanır; Gallery'de desktop header (83px, tam logo + menü) */
 body:has(.gallery) .header__row {
-  @apply md:max-lg:h-[83px] md:max-lg:px-0;
+  @apply md:max-lg:h-20.75 md:max-lg:px-0;
 }
 body:has(.gallery) .header__logo-full {
   @apply md:max-lg:inline;
@@ -79,7 +79,7 @@ body:has(.gallery) .header__nav {
   @apply md:max-lg:block;
 }
 body:has(.gallery) .header__logo-short,
-body:has(.gallery) .header__menu-btn {
+body:has(.gallery) .header__menu {
   @apply md:max-lg:hidden;
 }
 
@@ -98,7 +98,7 @@ body:has(.gallery) .header__menu-btn {
   @apply md:max-lg:px-10;
 }
 .cta--gallery-work .cta__inner {
-  @apply md:max-lg:w-[400px];
+  @apply md:max-lg:w-100;
 }
 
 /* ===================== YATAY TABLET (lg:max-xl:) ===================== */
@@ -115,5 +115,5 @@ body:has(.gallery) .header__menu-btn {
   @apply lg:max-xl:@container;
 }
 .services__title {
-  @apply lg:max-xl:text-[length:min(var(--text-h1),100cqi/8.05)];
+  @apply lg:max-xl:text-[min(var(--text-h1),100cqi/8.05)];
 }

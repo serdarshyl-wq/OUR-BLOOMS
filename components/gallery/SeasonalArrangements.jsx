@@ -24,7 +24,7 @@ export default function SeasonalArrangements() {
       {/* Sol etiket sütunu (Figma: Caption 1, 170px) */}
       <h2
         id="seasonal-title"
-        className="seasonal__label w-[170px] shrink-0 text-eyebrow font-bold tracking-[0.01em] text-caption uppercase"
+        className="seasonal__label w-42.5 shrink-0 text-eyebrow font-bold tracking-[0.01em] text-caption uppercase"
       >
         Seasonal{" "}
         {/* Mobilde tek satır: br gizlenir */}
@@ -35,8 +35,8 @@ export default function SeasonalArrangements() {
       {/* Etiket + ızgara en fazla 1500px, sola yaslı (Figma). 3 sütun ızgara: 1280'de 330px kart, 20px sütun / 60px satır boşluğu */}
       <ul className="seasonal__grid grid flex-1 grid-cols-3 gap-x-5 gap-y-15">
         {ARRANGEMENTS.map(({ title, price, src, alt }, i) => (
-          <li key={title} className="seasonal__card flex flex-col gap-[15px]">
-            <div className="seasonal__card-head flex items-center gap-1.5 leading-[25px]">
+          <li key={title} className="seasonal__card flex flex-col gap-3.75">
+            <div className="seasonal__card-head flex items-center gap-1.5 leading-6.25">
               <h3 className="seasonal__card-title text-[18px] font-bold text-logo uppercase">
                 {title}
               </h3>

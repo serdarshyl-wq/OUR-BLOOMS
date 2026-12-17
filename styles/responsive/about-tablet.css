@@ -54,7 +54,7 @@ body:has(.about) .footer {
 /* ---------- Header ---------- */
 /* Ana sayfa dikey tablette mobil header (O.B. + menü ikonu) kullanır; About'ta desktop header (83px, tam logo + menü) */
 body:has(.about) .header__row {
-  @apply md:max-lg:h-[83px] md:max-lg:px-0;
+  @apply md:max-lg:h-20.75 md:max-lg:px-0;
 }
 body:has(.about) .header__logo-full {
   @apply md:max-lg:inline;
@@ -63,6 +63,6 @@ body:has(.about) .header__nav {
   @apply md:max-lg:block;
 }
 body:has(.about) .header__logo-short,
-body:has(.about) .header__menu-btn {
+body:has(.about) .header__menu {
   @apply md:max-lg:hidden;
 }

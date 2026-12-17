@@ -11,7 +11,7 @@ export default function Gallery() {
   return (
     <main className="gallery px-10 pt-31.5">
       {/* Figma: Heading 1, 50/55 (kutu üstü 126px); geniş ekranda 1500px kutuda ortalı */}
-      <h1 className="gallery__title mx-auto max-w-[1500px] text-h1 font-bold tracking-[-0.02em] text-heading uppercase">
+      <h1 className="gallery__title mx-auto max-w-375 text-h1 font-bold tracking-[-0.02em] text-heading uppercase">
         Gallery
       </h1>
 

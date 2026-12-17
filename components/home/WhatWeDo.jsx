@@ -7,7 +7,7 @@ const SERVICES = [
     image: {
       src: "/imgs/home-img1.webp",
       alt: "Florist building a hanging floral installation",
-      height: "h-[145px]",
+      height: "h-36.25",
     },
   },
   {
@@ -16,7 +16,7 @@ const SERVICES = [
     image: {
       src: "/imgs/gallery7.webp",
       alt: "Native flower arrangement in a dark vase",
-      height: "h-[145px]",
+      height: "h-36.25",
     },
   },
   {
@@ -25,7 +25,7 @@ const SERVICES = [
     image: {
       src: "/imgs/gallery15.webp",
       alt: "Bouquet of pink tulips",
-      height: "h-[140px]",
+      height: "h-35",
     },
   },
 ];
@@ -47,7 +47,7 @@ export default function WhatWeDo() {
             </span>
 
             <div
-              className={`relative ${image.height} w-[146px] overflow-hidden rounded-[30px]`}
+              className={`relative ${image.height} w-36.5 overflow-hidden rounded-[30px]`}
             >
               <Image
                 src={image.src}
@@ -60,7 +60,7 @@ export default function WhatWeDo() {
 
             <div className="wwd__text-block flex w-full flex-col items-center gap-7.5 text-center">
               <h3 className={`wwd__service-title ${HEADING} uppercase`}>{title}</h3>
-              <p className={`wwd__text w-[540px] ${BODY}`}>{text}</p>
+              <p className={`wwd__text w-135 ${BODY}`}>{text}</p>
             </div>
 
             <div aria-hidden="true" className="h-px w-full bg-divider" />

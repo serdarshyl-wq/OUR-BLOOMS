@@ -50,7 +50,7 @@ export default function Services() {
             key={title}
             className="services__item relative flex gap-5 py-7.5 before:absolute before:inset-x-0 before:-top-px before:h-0.5 before:bg-line"
           >
-            <div className="services__text flex max-w-[500px] flex-1 flex-col gap-6">
+            <div className="services__text flex max-w-125 flex-1 flex-col gap-6">
               <h3 className="services__title text-h1 font-bold tracking-[-0.02em] text-heading uppercase">
                 {title}
               </h3>

@@ -11,11 +11,11 @@ const SLIDES = [
 export default function Carousel() {
   return (
     // Kartlar ortalanır; taşan kısım iki yandan kırpılır (Figma: clip content)
-    <section className="carousel flex w-full justify-center gap-5 overflow-hidden pr-[50px] pb-[75px] pl-10">
+    <section className="carousel flex w-full justify-center gap-5 overflow-hidden pr-12.5 pb-18.75 pl-10">
       {SLIDES.map(({ src, alt, position = "object-center" }) => (
         <div
           key={src}
-          className="carousel__card relative size-[300px] shrink-0 overflow-hidden rounded-[30px]"
+          className="carousel__card relative size-75 shrink-0 overflow-hidden rounded-[30px]"
         >
           <Image src={src} alt={alt} fill sizes="(max-width: 767px) 200px, 300px" className={`object-cover ${position}`} />
         </div>

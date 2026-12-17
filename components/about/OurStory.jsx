@@ -29,7 +29,7 @@ export default function OurStory() {
         Our story
       </h2>
 
-      <div className="story__content @container flex flex-1 flex-col gap-[70px] pb-20">
+      <div className="story__content @container flex flex-1 flex-col gap-17.5 pb-20">
         {/* Portre + isim (Figma: 561.01 Hug x 500, gap 20); portre 1920 sonrası 446.01/1347.68 oranında büyür */}
         <div className="story__intro flex items-start gap-5">
           <div className="story__portrait relative aspect-[446.01/500] w-[max(446.01px,33.095cqi)] shrink-0 overflow-hidden rounded-[30px]">
@@ -42,7 +42,7 @@ export default function OurStory() {
             />
           </div>
           <div className="story__person flex flex-col">
-            <p className="text-[18px] leading-[25px] font-bold text-logo uppercase">Lily Smith</p>
+            <p className="text-[18px] leading-6.25 font-bold text-logo uppercase">Lily Smith</p>
             <p className="text-meta font-bold tracking-[-0.02em] text-body-2">
               Owner
             </p>
@@ -50,7 +50,7 @@ export default function OurStory() {
         </div>
 
         {/* Figma: Heading 2, 40/44 */}
-        <p className="story__heading text-h2 font-bold tracking-[-0.025em] text-heading">
+        <p className="story__heading text-h2 font-bold tracking-tight text-heading">
           Our Blooms was founded in honor of Lily Smith’s loving aunts, Teresa and Beth.
         </p>
 
@@ -59,7 +59,7 @@ export default function OurStory() {
           {GALLERY.map(({ src, alt }) => (
             <div
               key={src}
-              className="story__gallery-item relative aspect-[435.89/400] min-h-[400px] flex-1 overflow-hidden rounded-[30px]"
+              className="story__gallery-item relative aspect-[435.89/400] min-h-100 flex-1 overflow-hidden rounded-[30px]"
             >
               <Image src={src} alt={alt} fill unoptimized className="object-cover" />
             </div>
@@ -67,7 +67,7 @@ export default function OurStory() {
         </div>
 
         {/* 1280'de 600px (referans), üstünde içerik genişliği (Figma önizlemesi); paragraflar arası bir boş satır (34px) */}
-        <div className={`story__text flex w-full max-w-[600px] flex-col gap-[34px] min-[1281px]:max-w-none ${PARAGRAPH}`}>
+        <div className={`story__text flex w-full max-w-150 flex-col gap-8.5 min-[1281px]:max-w-none ${PARAGRAPH}`}>
           <p>
             Lily’s journey with flowers began in the heart of Oregon, amidst the flourishing
             fields of her aunts&apos; flower farm. It was there, surrounded by the abundance of
@@ -83,7 +83,7 @@ export default function OurStory() {
         </div>
 
         {/* Geniş görsel: 400 yükseklik, radius 30, üstünde %10 siyah katman (Figma fill); 1920 sonrası 1347.68/400 oranıyla büyür */}
-        <div className="story__wide relative aspect-[1347.68/400] min-h-[400px] w-full overflow-hidden rounded-[30px]">
+        <div className="story__wide relative aspect-[1347.68/400] min-h-100 w-full overflow-hidden rounded-[30px]">
           <Image
             src="/imgs/gallery15.webp"
             alt="Bouquet of pink tulips"
@@ -94,7 +94,7 @@ export default function OurStory() {
           <div aria-hidden="true" className="absolute inset-0 bg-black-10" />
         </div>
 
-        <div className={`story__text flex w-full max-w-[600px] flex-col gap-[34px] min-[1281px]:max-w-none ${PARAGRAPH}`}>
+        <div className={`story__text flex w-full max-w-150 flex-col gap-8.5 min-[1281px]:max-w-none ${PARAGRAPH}`}>
           <p>
             From humble beginnings, Bloom&amp;Co has grown into a beloved local destination,
             known for its artistic arrangements, personal service, and commitment to quality.

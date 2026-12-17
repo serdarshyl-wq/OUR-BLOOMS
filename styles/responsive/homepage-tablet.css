@@ -12,7 +12,7 @@
 
 /* ---------- Header ---------- */
 .header__row {
-  @apply md:max-lg:h-[71px] md:max-lg:px-4;
+  @apply md:max-lg:h-17.75 md:max-lg:px-4;
 }
 .header__logo-full,
 .header__nav {
@@ -21,7 +21,7 @@
 .header__logo-short {
   @apply md:max-lg:inline;
 }
-.header__menu-btn {
+.header__menu {
   @apply md:max-lg:flex;
 }
 
@@ -35,7 +35,7 @@
 }
 /* Başlık 263px kutuyu doldurur: "Our Blooms" (5.183em) + 7px + ® (0.4847em) */
 .hero__title {
-  @apply md:max-lg:gap-[7px] md:max-lg:text-[calc((100cqi-7px)/5.668)] md:max-lg:tracking-[-0.0785em];
+  @apply md:max-lg:gap-1.75 md:max-lg:text-[calc((100cqi-7px)/5.668)] md:max-lg:tracking-[-0.0785em];
 }
 .hero__reg {
   @apply md:max-lg:text-[0.623em];
@@ -63,7 +63,7 @@
 }
 /* Kaydırma çalışır, kaydırma çubuğu gizlenir (Firefox + Chrome/Safari) */
 .carousel {
-  @apply md:max-lg:[scrollbar-width:none] md:max-lg:[&::-webkit-scrollbar]:hidden;
+  @apply md:max-lg:scrollbar-none md:max-lg:[&::-webkit-scrollbar]:hidden;
 }
 /* Kartlar desktop ile aynı (300px) — ezme yok */
 
@@ -79,7 +79,7 @@
   @apply md:max-lg:@container;
 }
 .wwd__service-title {
-  @apply md:max-lg:text-[length:min(var(--text-h1),100cqi/8.05)] md:max-lg:leading-[1.11];
+  @apply md:max-lg:text-[min(var(--text-h1),100cqi/8.05)] md:max-lg:leading-[1.11];
 }
 .wwd__text {
   @apply md:max-lg:w-full;
@@ -88,13 +88,13 @@
 /* ---------- Büyük görsel (sümbül) ---------- */
 /* Tablet referansı: 720 x 452 */
 .feature-image {
-  @apply md:max-lg:h-[452px];
+  @apply md:max-lg:h-113;
 }
 
 /* ---------- Footer ---------- */
 /* Tablet referansı: kart 640 x 580; yazı yerleşimi ve kalınlığı desktop ile aynı */
 .footer__card {
-  @apply md:max-lg:h-[580px];
+  @apply md:max-lg:h-145;
 }
 
 /* ===================== YATAY TABLET (lg:max-xl:) — desktop düzeni ===================== */
