@@ -44,7 +44,10 @@
   @apply max-md:size-37.5;
 }
 .hero__badge-text {
-  @apply max-md:w-auto max-md:gap-1.75;
+  @apply max-md:w-auto;
+}
+.hero__badge-inner {
+  @apply max-md:gap-1.75;
 }
 
 /* ---------- Who We Are / Work With Us (CtaBlock) ---------- */

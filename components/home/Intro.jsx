@@ -4,6 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useLenis } from "lenis/react";
 import {
+  shouldPlayIntro,
+  isIntroFinished,
+  setIntroRunning,
+  markIntroFinished,
+  emitIntroHeroReveal,
+} from "./introState";
+import {
   INTRO_VIEWBOX,
   INTRO_INK_TOP,
   INTRO_INK_BOTTOM,
@@ -82,22 +89,10 @@ const OUTRO_DELAY = 0.25; // dolum bittikten sonra kısa bekleme
 const OUTRO_DURATION = 1.4;
 const OUTRO_EASE = "power4.inOut";
 
-// ---------- Ne zaman oynar ----------
+// Rozet girişi, geçiş başladıktan bu kadar sonra başlar (görsel açılırken)
+const BADGE_REVEAL_AT = 0.7;
 
-/*
-  Intro sadece ana sayfa tarayıcıda doğrudan açıldığında (ilk giriş / yenileme) oynar.
-  Site içi geçişle ana sayfaya gelince oynamaz. Ölçüt: tarayıcının yüklediği belgenin adresi
-  (navigation kaydı); site içi geçişler bu adresi değiştirmez.
-*/
-let introFinished = false; // bu belgede intro bir kez bittiyse site içi dönüşte tekrar oynamaz
-
-function shouldPlayIntro() {
-  if (typeof window === "undefined") return true; // sunucu: intro HTML'de gelir, ilk karede örter
-  if (introFinished) return false;
-  const [navigation] = performance.getEntriesByType("navigation");
-  const documentUrl = navigation ? navigation.name : window.location.href;
-  return new URL(documentUrl).pathname === "/";
-}
+// Ne zaman oynar: introState.js
 
 export default function Intro() {
   // Karar bileşen ömrü boyunca sabit kalır (hydration'da sunucuyla aynı: ana sayfa yüklemesi)
@@ -132,7 +127,7 @@ export default function Intro() {
       Next.js site içi geçişte sayfayı gizleyip saklar; ana sayfaya dönünce bu efekt yeniden çalışır.
       Intro bu belgede zaten bittiyse tekrar oynamaz, katman gizli kalır.
     */
-    if (introFinished) {
+    if (isIntroFinished()) {
       gsap.set(overlayRef.current, { display: "none" });
       return;
     }
@@ -146,6 +141,7 @@ export default function Intro() {
       window.scrollTo(0, 0);
 
       runningRef.current = true;
+      setIntroRunning(true);
       lenisRef.current?.scrollTo(0, { immediate: true, force: true });
       lenisRef.current?.stop();
 
@@ -169,7 +165,7 @@ export default function Intro() {
       gsap.set(heroMedia, { scale: 1.15 });
 
       const finish = () => {
-        introFinished = true;
+        markIntroFinished();
         runningRef.current = false;
         gsap.set(overlayRef.current, { display: "none" });
         gsap.set(pageElements, { clearProps: "transform,opacity" });
@@ -182,6 +178,7 @@ export default function Intro() {
         - Hero görseli alttan açılarak gelir, görsel hafif büyükten yerine oturur
         - Navbar üstten iner, alt çizgisi ortadan sağa ve sola eşit uzayarak açılır
         - Sayaç kendi kutusunun altına iner; beyaz zemin söner
+        - Görsel açılırken rozet girişi başlar (HeroMotion)
         - Sonda logo ile hero başlığı yer değiştirir (desktop'ta birebir aynı çizim)
       */
       const playOutro = () => {
@@ -236,7 +233,8 @@ export default function Intro() {
           .to(heroRevealInner, { yPercent: 0 }, 0)
           .to(heroMedia, { scale: 1 }, 0)
           .to(header, { y: 0, snap: "y", duration: 1.2, ease: "power3.out" }, 0.3)
-          .to([headerLineLeft, headerLineRight], { xPercent: 0, duration: 1, ease: "power3.inOut" }, 0.6);
+          .to([headerLineLeft, headerLineRight], { xPercent: 0, duration: 1, ease: "power3.inOut" }, 0.6)
+          .call(emitIntroHeroReveal, null, BADGE_REVEAL_AT);
 
         INTRO_GLYPHS.forEach((glyph, index) => {
           const target = targets[index];
@@ -347,6 +345,7 @@ export default function Intro() {
         // Intro yarıda kesilirse (sayfadan ayrılma) kaydırma kilidi kalmasın
         if (runningRef.current) {
           runningRef.current = false;
+          setIntroRunning(false);
           lenisRef.current?.start();
         }
       };
