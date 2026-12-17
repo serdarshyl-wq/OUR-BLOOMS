@@ -36,6 +36,15 @@
 .hero__reg {
   @apply max-md:text-[0.623em];
 }
+/*
+  Görsel: mobilde görsel çerçeveye yüksekliğiyle oturur; parallax'ta yukarı kayabilmesi için
+  altında pay olsun diye %12.5 büyütüldü (kutu çerçevenin 1.2 katı yerine 1.35 katı).
+  Görünen kısmın üst kenarı aynı satırda kalır; büyüme alta ve yanlara doğrudur.
+  75.985cqh = 135cqh x 2400 / 4264 (görsel oranı)
+*/
+.hero__media {
+  @apply max-md:top-[calc(-11.25cqh+0.26*(135cqh-max(177.6667cqw,135cqh)))] max-md:left-[calc((100cqw-max(100cqw,75.985cqh))/2)] max-md:h-[max(177.6667cqw,135cqh)] max-md:w-[max(100cqw,75.985cqh)];
+}
 /* Rozet: yıldız 150px, çerçeve kenarından 20px */
 .hero__badge {
   @apply max-md:bottom-5 max-md:left-5 max-md:size-37.5;
