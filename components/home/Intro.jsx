@@ -8,6 +8,7 @@ import {
   INTRO_INK_TOP,
   INTRO_INK_BOTTOM,
   INTRO_TEXT_PATH,
+  INTRO_GLYPHS,
 } from "./introPath";
 
 // ---------- Sıvı ----------
@@ -107,6 +108,10 @@ export default function Intro() {
   const liquidRef = useRef(null);
   const waveRef = useRef(null);
   const counterRef = useRef(null);
+  const liquidLayerRef = useRef(null);
+  const outlineRef = useRef(null);
+  const solidRef = useRef(null);
+  const glyphRefs = useRef([]);
   const columnRefs = useRef([]);
   const runningRef = useRef(false); // intro şu an oynuyor mu (kaydırma kilidi)
   const lenis = useLenis();
@@ -180,8 +185,38 @@ export default function Intro() {
         const from = logoRef.current.getBoundingClientRect();
         const to = heroTitle.getBoundingClientRect();
 
-        gsap
-          .timeline({ defaults: { duration: OUTRO_DURATION, ease: OUTRO_EASE }, onComplete: finish })
+        /*
+          Hero başlığındaki her harfin gerçek yeri ölçülür (yatay başlangıç, taban çizgisi, font boyutu).
+          Mobil / tablette harf aralığı, ® boyutu ve aradaki boşluk farklı olduğundan harfler
+          uçuş sırasında bu yerlere gider; logo, başlıkla birebir aynı çizime oturur.
+        */
+        const targets = [];
+        let unit = 0; // varışta 1 viewBox biriminin piksel karşılığı (1em = 1000)
+        [...heroTitle.children].forEach((span) => {
+          const text = span.firstChild;
+          const fontSize = parseFloat(getComputedStyle(span).fontSize);
+          if (!unit) unit = fontSize / 1000;
+          const probe = document.createElement("span");
+          probe.className = "inline-block size-0";
+          span.appendChild(probe);
+          const baseline = probe.getBoundingClientRect().top;
+          probe.remove();
+          for (let i = 0; i < text.length; i++) {
+            if (!text.data[i].trim()) continue;
+            const range = document.createRange();
+            range.setStart(text, i);
+            range.setEnd(text, i + 1);
+            targets.push({ left: range.getBoundingClientRect().left, baseline, fontSize });
+          }
+        });
+
+        // Sıvı harfleri tamamen doldurmuş durumda: aynı görünümdeki düz harflere geçilir (görsel değişiklik yok)
+        gsap.set(solidRef.current, { opacity: 1 });
+        gsap.set([liquidLayerRef.current, outlineRef.current], { opacity: 0 });
+
+        // Varışta logo ile hero başlığı aynı karede yer değiştirir (finish)
+        const tl = gsap.timeline({ defaults: { duration: OUTRO_DURATION, ease: OUTRO_EASE }, onComplete: finish });
+        tl
           .to(counterRef.current, { yPercent: 100, duration: 0.7, ease: "power3.in" }, 0)
           .to(backgroundRef.current, { opacity: 0, duration: 0.6, ease: "power2.out" }, 0)
           .to(
@@ -189,7 +224,7 @@ export default function Intro() {
             {
               x: to.left - from.left,
               y: to.top - from.top,
-              scale: to.width / from.width,
+              scale: unit / (from.width / INTRO_VIEWBOX.width),
               transformOrigin: "0 0",
             },
             0,
@@ -198,9 +233,21 @@ export default function Intro() {
           .to(heroRevealInner, { yPercent: 0 }, 0)
           .to(heroMedia, { scale: 1 }, 0)
           .to(header, { yPercent: 0, duration: 1.2, ease: "power3.out" }, 0.3)
-          .to(headerLines, { scaleX: 1, duration: 1, ease: "power3.inOut" }, 0.6)
-          .to(heroTitle, { opacity: 1, duration: 0.3, ease: "none" }, OUTRO_DURATION - 0.2)
-          .to(logoRef.current, { opacity: 0, duration: 0.3, ease: "none" }, OUTRO_DURATION - 0.2);
+          .to(headerLines, { scaleX: 1, duration: 1, ease: "power3.inOut" }, 0.6);
+
+        INTRO_GLYPHS.forEach((glyph, index) => {
+          const target = targets[index];
+          tl.to(
+            glyphRefs.current[index],
+            {
+              x: (target.left - to.left) / unit - glyph.x,
+              y: (target.baseline - to.top) / unit - glyph.b,
+              scale: target.fontSize / unit / glyph.s,
+              svgOrigin: `${glyph.x} ${glyph.b}`,
+            },
+            0,
+          );
+        });
       };
       // Dalgalanma: yüzey yatayda sürekli akar
       const flow = gsap.to(waveRef.current, {
@@ -329,7 +376,7 @@ export default function Intro() {
         </defs>
 
         {/* Sıvı: sadece harflerin içinde görünür */}
-        <g clipPath="url(#intro-text)" className="fill-logo">
+        <g ref={liquidLayerRef} clipPath="url(#intro-text)" className="fill-logo">
           <g ref={liquidRef} transform={`translate(0 ${LIQUID_EMPTY})`}>
             <path ref={waveRef} d={WAVE_PATH} />
           </g>
@@ -337,10 +384,24 @@ export default function Intro() {
 
         {/* İnce kontur */}
         <path
+          ref={outlineRef}
           d={INTRO_TEXT_PATH}
           vectorEffect="non-scaling-stroke"
           className="fill-none stroke-logo stroke-1"
         />
+
+        {/* Dolu harfler (geçişte): her harf hero başlığındaki yerine ayrı ayrı oturur */}
+        <g ref={solidRef} className="fill-logo opacity-0">
+          {INTRO_GLYPHS.map((glyph, index) => (
+            <path
+              key={index}
+              ref={(element) => {
+                glyphRefs.current[index] = element;
+              }}
+              d={glyph.d}
+            />
+          ))}
+        </g>
       </svg>
 
       {/* Sayaç (sağ alt): kutusu taşanı gizler, geçişte rakamlar kutunun altına iner */}
