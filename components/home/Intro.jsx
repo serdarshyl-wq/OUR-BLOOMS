@@ -162,13 +162,17 @@ export default function Intro() {
       gsap.set(heroTitle, { opacity: 0 });
       gsap.set(heroReveal, { yPercent: 100 });
       gsap.set(heroRevealInner, { yPercent: -100 });
-      gsap.set(heroMedia, { scale: 1.15 });
+      // Görsel kutusu çerçeveden uzun (parallax): hafif büyüklük çerçevenin ortasından verilir
+      gsap.set(heroMedia, {
+        scale: 1.15,
+        transformOrigin: `50% ${heroReveal.offsetHeight / 2 - heroMedia.offsetTop}px`,
+      });
 
       const finish = () => {
         markIntroFinished();
         runningRef.current = false;
         gsap.set(overlayRef.current, { display: "none" });
-        gsap.set(pageElements, { clearProps: "transform,opacity" });
+        gsap.set(pageElements, { clearProps: "transform,transformOrigin,opacity" });
         lenisRef.current?.start();
       };
 

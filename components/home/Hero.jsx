@@ -1,6 +1,6 @@
 import Image from "next/image";
 import HeroMotion from "./HeroMotion";
-import { STAR_SIZE, STAR_CENTER, STAR_PATH } from "./heroStar";
+import { STAR_SIZE, STAR_PATH, STAR_CIRCLE_PATH } from "./heroStar";
 
 export default function Hero() {
   return (
@@ -26,9 +26,14 @@ export default function Hero() {
           böylece içerik yerinde durur ve çerçeve alttan açılır.
         */}
         <div className="hero__reveal absolute inset-0 overflow-hidden">
-          <div className="hero__reveal-inner absolute inset-0">
-            {/* Parallax için çerçeveden uzun kuruldu */}
-            <div className="hero__media absolute inset-x-0 top-[-10%] h-[120%]">
+          <div className="hero__reveal-inner absolute inset-0 @container-size">
+            {/*
+              Parallax için kutu görselin tamamını taşır (2400x4264), görünen kısım şu kurulumla aynıdır:
+              çerçeveden %10 yukarı taşan, %120 yüksek kutuda object-cover + object-position 50% 26%.
+              Görsel = max(genişliğe göre, 1.2 x çerçeve yüksekliğine göre); yatayda ortalı,
+              dikeyde -%10 + 0.26 x (1.2 x çerçeve - görsel yüksekliği). Altında kalan pay parallax'ta kayar.
+            */}
+            <div className="hero__media absolute top-[calc(-10cqh+0.26*(120cqh-max(177.6667cqw,120cqh)))] left-[calc((100cqw-max(100cqw,67.5422cqh))/2)] h-[max(177.6667cqw,120cqh)] w-[max(100cqw,67.5422cqh)]">
               <Image
                 src="/imgs/home-hero.webp"
                 alt="Pink peony in a silver bottle"
@@ -36,7 +41,7 @@ export default function Hero() {
                 preload
                 fetchPriority="high"
                 unoptimized // orijinal çözünürlük (2400x4264 webp), Next.js yeniden sıkıştırmaz
-                className="object-cover object-[50%_26%]"
+                className="object-cover"
               />
             </div>
 
@@ -47,54 +52,17 @@ export default function Hero() {
                 viewBox={`0 0 ${STAR_SIZE} ${STAR_SIZE}`}
                 className="hero__star absolute size-[11.769375rem] fill-button drop-shadow-[0_0.0625rem_0.125rem_rgba(0,0,0,0.25)]"
               >
-                {/*
-                  Giriş: yıldız tepeden başlayıp saat yönünde süpürülerek çizilir.
-                  İki yarım ayrı kırpılır: her yarımın içinde merkezden geçen bir düzlem döner
-                  (sadece transform). Sol yarım sağ yarımın üstüne 1 birim taşar, birleşim çizgisi görünmez.
-                */}
-                <defs>
-                  <clipPath id="hero-star-right">
-                    <rect x={STAR_CENTER} width={STAR_CENTER} height={STAR_SIZE} />
-                  </clipPath>
-                  <clipPath id="hero-star-left">
-                    <rect width={STAR_CENTER + 1} height={STAR_SIZE} />
-                  </clipPath>
-                  <clipPath id="hero-star-sweep-right">
-                    <rect
-                      className="hero__star-sweep hero__star-sweep--right"
-                      x={-STAR_SIZE}
-                      y={-STAR_SIZE}
-                      width={STAR_SIZE + STAR_CENTER}
-                      height={STAR_SIZE * 3}
-                    />
-                  </clipPath>
-                  <clipPath id="hero-star-sweep-left">
-                    <rect
-                      className="hero__star-sweep hero__star-sweep--left"
-                      x={STAR_CENTER}
-                      y={-STAR_SIZE}
-                      width={STAR_SIZE * 2}
-                      height={STAR_SIZE * 3}
-                    />
-                    {/* Orta çizgi boyunca sabit şerit: sol yarım sağ yarımın üstüne hep 1 birim taşar (birleşim izi kalmaz) */}
-                    <rect x={STAR_CENTER} width="1" height={STAR_SIZE} />
-                  </clipPath>
-                </defs>
-
-                {/* Statik görünüm */}
+                {/* Statik görünüm (girişte daireden tırtıklı yıldıza dönüşür) */}
                 <path className="hero__star-shape" d={STAR_PATH} />
 
-                {/* Giriş sırasında görünen iki yarım */}
-                <g className="hero__star-half hero__star-half--right opacity-0" clipPath="url(#hero-star-right)">
-                  <g clipPath="url(#hero-star-sweep-right)">
-                    <path d={STAR_PATH} />
-                  </g>
-                </g>
-                <g className="hero__star-half hero__star-half--left opacity-0" clipPath="url(#hero-star-left)">
-                  <g clipPath="url(#hero-star-sweep-left)">
-                    <path d={STAR_PATH} />
-                  </g>
-                </g>
+                {/* Giriş: önce ince daire çizgisi tepeden saat yönünde kendini çizer */}
+                <path
+                  className="hero__star-line fill-none stroke-button stroke-2 opacity-0"
+                  d={STAR_CIRCLE_PATH}
+                  pathLength="1"
+                  strokeDasharray="1"
+                  strokeDashoffset="1"
+                />
               </svg>
 
               {/*

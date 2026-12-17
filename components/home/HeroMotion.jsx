@@ -4,20 +4,26 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { isIntroRunning, onIntroHeroReveal } from "./introState";
-import { STAR_CENTER } from "./heroStar";
+import { STAR_PATH, STAR_CIRCLE_PATH, starMorphPath } from "./heroStar";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Parallax: görsel çerçevenin üstünde ve altında çerçeve yüksekliğinin %10'u kadar uzun; bu kadar kayar
-const PARALLAX = 0.1;
+/*
+  Parallax: sayfa kaydıkça görsel çerçevesinin içinde yukarı kayar.
+  Kayma, sayfanın kaydığı mesafenin bu oranı kadardır; görselin çerçeve altında kalan payını aşmaz
+  (mobilde görsel yüksekliğe göre oturduğu için pay çerçevenin %10'u kadardır).
+*/
+const PARALLAX_SPEED = 0.3;
 
 // Scroll'da yıldızın dönüşü: hero'nun başından rozet ekrandan çıkana kadar toplam açı
 const STAR_SPIN = 90;
 
 // Rozet girişi
-const SWEEP_DURATION = 1.1; // yıldız tepeden saat yönünde çizilir
-const SWEEP_EASE = "power2.inOut"; // simetrik: yarı sürede yarım tur
-const TEXT_AT = 0.8; // yazı, yıldız büyük ölçüde çizilince kutusunun altından gelir (çizilmemiş alanda görünmez)
+const LINE_DURATION = 0.8; // ince daire çizgisi tepeden saat yönünde kendini çizer
+const SHAPE_AT = 0.75; // çizgi kapanırken daire dolar ve tırtıklar oluşur
+const SHAPE_DURATION = 0.6;
+const FILL_DURATION = 0.3; // dolgu belirir, çizgi dolgunun içinde kaybolur
+const TEXT_AT = 1; // yazı, yıldız dolarken kutusunun altından gelir
 const TEXT_DURATION = 0.8;
 
 /*
@@ -36,24 +42,17 @@ export default function HeroMotion() {
     const badge = hero.querySelector(".hero__badge");
     const star = hero.querySelector(".hero__star");
     const shape = hero.querySelector(".hero__star-shape");
-    const rightHalf = hero.querySelector(".hero__star-half--right");
-    const leftHalf = hero.querySelector(".hero__star-half--left");
-    const rightPlane = hero.querySelector(".hero__star-sweep--right");
-    const leftPlane = hero.querySelector(".hero__star-sweep--left");
+    const line = hero.querySelector(".hero__star-line");
     const badgeInner = hero.querySelector(".hero__badge-inner");
 
-    // Çizim açısı (0-360): ilk yarıda sağ yarımın, ikinci yarıda sol yarımın düzlemi döner
-    const sweep = { angle: 0 };
-    const renderSweep = () => {
-      rightPlane.setAttribute("transform", `rotate(${Math.min(sweep.angle, 180)} ${STAR_CENTER} ${STAR_CENTER})`);
-      leftPlane.setAttribute("transform", `rotate(${Math.max(sweep.angle - 180, 0)} ${STAR_CENTER} ${STAR_CENTER})`);
-    };
-    renderSweep();
-
     const ctx = gsap.context(() => {
-      // Parallax: sayfa kaydıkça görsel çerçevesinin içinde daha yavaş kayar (aşağı doğru telafi eder)
+      // Parallax: görsel sayfadan hızlı, çerçevesinin içinde yukarı kayar
       gsap.to(media, {
-        y: () => frame.offsetHeight * PARALLAX,
+        y: () => {
+          const scrollDistance = frame.getBoundingClientRect().bottom + window.scrollY; // çerçeve ekranın üstünden çıkana kadar
+          const room = media.offsetTop + media.offsetHeight - frame.offsetHeight; // görselin çerçeve altında kalan payı
+          return -Math.min(scrollDistance * PARALLAX_SPEED, room);
+        },
         ease: "none",
         scrollTrigger: {
           trigger: frame,
@@ -76,21 +75,31 @@ export default function HeroMotion() {
         },
       });
 
-      // Giriş öncesi: yıldız ve yazı gizli
-      gsap.set(shape, { opacity: 0 });
+      // Giriş öncesi: yıldız daire halinde ve gizli, yazı kutusunun altında
+      gsap.set(shape, { opacity: 0, attr: { d: STAR_CIRCLE_PATH } });
       gsap.set(badgeInner, { yPercent: 100 });
 
       /*
-        Giriş: yıldız tepeden başlayıp saat yönünde çizilir, yazı kutusunun altından gelir.
-        Çizim bitince iki yarım, statik yıldızla aynı karede yer değiştirir.
+        Giriş:
+        1. İnce daire çizgisi tepeden saat yönünde kendini çizer
+        2. Daire dolar, kenarından tırtıklar çıkarak yıldız oluşur (çizgi de aynı şekli alıp dolguda kaybolur)
+        3. Yazı kutusunun altından gelir
       */
+      const morph = { progress: 0 };
+      const renderMorph = () => {
+        const d = starMorphPath(morph.progress);
+        shape.setAttribute("d", d);
+        line.setAttribute("d", d);
+      };
+
       entranceRef.current = gsap
         .timeline({ paused: true })
-        .set(rightHalf, { opacity: 1, immediateRender: false }, 0)
-        .to(sweep, { angle: 360, duration: SWEEP_DURATION, ease: SWEEP_EASE, onUpdate: renderSweep }, 0)
-        .set(leftHalf, { opacity: 1, immediateRender: false }, SWEEP_DURATION / 2)
-        .set(shape, { opacity: 1, immediateRender: false }, SWEEP_DURATION)
-        .set([rightHalf, leftHalf], { opacity: 0, immediateRender: false }, SWEEP_DURATION)
+        .set(line, { opacity: 1, immediateRender: false }, 0)
+        .to(line, { attr: { "stroke-dashoffset": 0 }, duration: LINE_DURATION, ease: "power2.inOut" }, 0)
+        .to(shape, { opacity: 1, duration: FILL_DURATION, ease: "power1.out" }, SHAPE_AT)
+        .to(line, { opacity: 0, duration: FILL_DURATION, ease: "power1.in" }, SHAPE_AT)
+        .to(morph, { progress: 1, duration: SHAPE_DURATION, ease: "power3.out", onUpdate: renderMorph }, SHAPE_AT)
+        .set(shape, { attr: { d: STAR_PATH } }, SHAPE_AT + SHAPE_DURATION) // statik yıldızın birebir çizimi
         .to(badgeInner, { yPercent: 0, duration: TEXT_DURATION, ease: "power3.out" }, TEXT_AT)
         .set(badgeInner, { clearProps: "transform" });
     });
@@ -98,8 +107,8 @@ export default function HeroMotion() {
     return () => {
       ctx.revert();
       entranceRef.current = null;
-      rightPlane.removeAttribute("transform");
-      leftPlane.removeAttribute("transform");
+      shape.setAttribute("d", STAR_PATH);
+      line.setAttribute("d", STAR_CIRCLE_PATH);
     };
   }, []);
 
