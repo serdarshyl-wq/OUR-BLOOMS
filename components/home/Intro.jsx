@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useLenis } from "lenis/react";
 import {
@@ -81,7 +81,26 @@ const OUTRO_DELAY = 0.25; // dolum bittikten sonra kısa bekleme
 const OUTRO_DURATION = 1.4;
 const OUTRO_EASE = "power4.inOut";
 
+// ---------- Ne zaman oynar ----------
+
+/*
+  Intro sadece ana sayfa tarayıcıda doğrudan açıldığında (ilk giriş / yenileme) oynar.
+  Site içi geçişle ana sayfaya gelince oynamaz. Ölçüt: tarayıcının yüklediği belgenin adresi
+  (navigation kaydı); site içi geçişler bu adresi değiştirmez.
+*/
+let introFinished = false; // bu belgede intro bir kez bittiyse site içi dönüşte tekrar oynamaz
+
+function shouldPlayIntro() {
+  if (typeof window === "undefined") return true; // sunucu: intro HTML'de gelir, ilk karede örter
+  if (introFinished) return false;
+  const [navigation] = performance.getEntriesByType("navigation");
+  const documentUrl = navigation ? navigation.name : window.location.href;
+  return new URL(documentUrl).pathname === "/";
+}
+
 export default function Intro() {
+  // Karar bileşen ömrü boyunca sabit kalır (hydration'da sunucuyla aynı: ana sayfa yüklemesi)
+  const [play] = useState(shouldPlayIntro);
   const overlayRef = useRef(null);
   const backgroundRef = useRef(null);
   const logoRef = useRef(null);
@@ -89,20 +108,30 @@ export default function Intro() {
   const waveRef = useRef(null);
   const counterRef = useRef(null);
   const columnRefs = useRef([]);
-  const doneRef = useRef(false);
+  const runningRef = useRef(false); // intro şu an oynuyor mu (kaydırma kilidi)
   const lenis = useLenis();
   const lenisRef = useRef(null);
 
-  // Intro sürerken sayfa en üstte durur ve kaydırılmaz
+  // Intro sürerken sayfa en üstte durur ve kaydırılmaz (Lenis intro başladıktan sonra hazır olabilir)
   useEffect(() => {
     lenisRef.current = lenis;
-    if (!lenis || doneRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!lenis || !runningRef.current) return;
     lenis.scrollTo(0, { immediate: true, force: true });
     lenis.stop();
-    return () => lenis.start();
   }, [lenis]);
 
   useEffect(() => {
+    if (!play) return;
+
+    /*
+      Next.js site içi geçişte sayfayı gizleyip saklar; ana sayfaya dönünce bu efekt yeniden çalışır.
+      Intro bu belgede zaten bittiyse tekrar oynamaz, katman gizli kalır.
+    */
+    if (introFinished) {
+      gsap.set(overlayRef.current, { display: "none" });
+      return;
+    }
+
     const mm = gsap.matchMedia();
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -110,6 +139,10 @@ export default function Intro() {
       const previousRestoration = history.scrollRestoration;
       history.scrollRestoration = "manual";
       window.scrollTo(0, 0);
+
+      runningRef.current = true;
+      lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+      lenisRef.current?.stop();
 
       // Geçişte gelecek öğeler intro'nun arkasında başlangıç konumlarına alınır
       const header = document.querySelector(".header");
@@ -128,7 +161,8 @@ export default function Intro() {
       gsap.set(heroMedia, { scale: 1.15 });
 
       const finish = () => {
-        doneRef.current = true;
+        introFinished = true;
+        runningRef.current = false;
         gsap.set(overlayRef.current, { display: "none" });
         gsap.set(pageElements, { clearProps: "transform,opacity" });
         lenisRef.current?.start();
@@ -260,11 +294,19 @@ export default function Intro() {
       return () => {
         gsap.ticker.remove(waitForSmoothFrames);
         history.scrollRestoration = previousRestoration;
+        // Intro yarıda kesilirse (sayfadan ayrılma) kaydırma kilidi kalmasın
+        if (runningRef.current) {
+          runningRef.current = false;
+          lenisRef.current?.start();
+        }
       };
     });
 
     return () => mm.revert();
-  }, []);
+  }, [play]);
+
+  // Site içi geçişle ana sayfaya gelindi: intro yok, sayfa doğrudan görünür
+  if (!play) return null;
 
   return (
     <div
