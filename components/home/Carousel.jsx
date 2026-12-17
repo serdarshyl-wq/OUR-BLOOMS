@@ -15,7 +15,7 @@ export default function Carousel() {
       {SLIDES.map(({ src, alt, position = "object-center" }) => (
         <div
           key={src}
-          className="carousel__card relative size-75 shrink-0 overflow-hidden rounded-[30px]"
+          className="carousel__card relative size-75 shrink-0 overflow-hidden rounded-[1.875rem]"
         >
           <Image src={src} alt={alt} fill sizes="(max-width: 767px) 200px, 300px" className={`object-cover ${position}`} />
         </div>

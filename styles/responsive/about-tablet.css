@@ -28,11 +28,11 @@ body:has(.about) .header {
 
 /* Portre sabit 315.93 x 354.17 (446.01/500 oranı korunur) */
 .story__portrait {
-  @apply md:max-xl:w-[315.93px];
+  @apply md:max-xl:w-[19.745625rem];
 }
 /* 3 görsel yan yana (gap 20), yükseklik sabit 225.29 (800'de 189.23 x 225.29) */
 .story__gallery-item {
-  @apply md:max-xl:aspect-auto md:max-xl:min-h-[225.29px];
+  @apply md:max-xl:aspect-auto md:max-xl:min-h-[14.080625rem];
 }
 /*
   Paragraflar içerik genişliğini doldurur (800'de ~600, 1272'de ~1065);

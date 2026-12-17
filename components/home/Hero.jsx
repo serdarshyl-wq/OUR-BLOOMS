@@ -13,7 +13,7 @@ export default function Hero() {
           Toplam genişlik = "Our Blooms" (5.328em) + 12px gap + ® (0.4645em)
           → font-size = (100cqi - 12px) / 5.7925
         */}
-        <h1 className="hero__title flex items-start gap-3 font-logo text-[calc((100cqi-12px)/5.7925)] leading-[0.784] tracking-[-0.064em] text-logo">
+        <h1 className="hero__title flex items-start gap-3 font-logo text-[calc((100cqi-0.75rem)/5.7925)] leading-[0.784] tracking-[-0.064em] text-logo">
           <span className="relative top-[0.021em] whitespace-nowrap">Our Blooms</span>
           <span className="hero__reg text-[0.597em] leading-[0.6725] tracking-normal">
             ®
@@ -22,7 +22,7 @@ export default function Hero() {
       </div>
 
       {/* Fotoğraf çerçevesi */}
-      <div className="hero__frame relative h-142.5 w-full overflow-hidden rounded-[30px]">
+      <div className="hero__frame relative h-142.5 w-full overflow-hidden rounded-[1.875rem]">
         {/* Parallax için çerçeveden uzun kuruldu */}
         <div className="absolute inset-x-0 top-[-10%] h-[120%]">
           <Image
@@ -37,22 +37,22 @@ export default function Hero() {
         </div>
 
         {/* Rozet */}
-        <div className="hero__badge absolute bottom-2.5 left-2.5 flex size-[213.3px] items-center justify-center">
+        <div className="hero__badge absolute bottom-2.5 left-2.5 flex size-[13.33125rem] items-center justify-center">
           <svg
             aria-hidden="true"
             viewBox="0 0 188.31 188.31"
-            className="hero__star absolute size-[188.31px] fill-button drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)]"
+            className="hero__star absolute size-[11.769375rem] fill-button drop-shadow-[0_0.0625rem_0.125rem_rgba(0,0,0,0.25)]"
           >
             <path d={STAR_PATH} />
           </svg>
-          <p className="hero__badge-text relative flex w-[130.58px] flex-col items-center gap-[8.42px] text-center text-foreground">
+          <p className="hero__badge-text relative flex w-[8.16125rem] flex-col items-center gap-[0.52625rem] text-center text-foreground">
             <span className="hero__badge-new text-badge-new leading-[1.26] font-bold">NEW</span>
             <span className="hero__badge-offer text-badge-offer font-medium tracking-[-0.01em] whitespace-nowrap">
               10% Off Your
               <br />
               First Order
             </span>
-            <span className="text-[12px] leading-[1.26] font-bold">
+            <span className="text-[0.75rem] leading-[1.26] font-bold">
               SPECIAL
             </span>
           </p>

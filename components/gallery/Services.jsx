@@ -28,12 +28,12 @@ export default function Services() {
   return (
     <section
       aria-labelledby="services-title"
-      className="services flex w-full max-w-[max(1500px,calc(100%-340px))] items-start pt-25"
+      className="services flex w-full max-w-[max(93.75rem,calc(100%-21.25rem))] items-start pt-25"
     >
       {/* Sol etiket sütunu (liste 243.78px'ten başlar) */}
       <h2
         id="services-title"
-        className="services__label w-[203.78px] shrink-0 text-eyebrow font-bold tracking-[0.01em] text-logo uppercase"
+        className="services__label w-[12.73625rem] shrink-0 text-eyebrow font-bold tracking-[0.01em] text-logo uppercase"
       >
         Services
       </h2>
@@ -59,7 +59,7 @@ export default function Services() {
               </p>
             </div>
 
-            <div className="services__image relative aspect-[488.11/421] flex-1 overflow-hidden rounded-[30px]">
+            <div className="services__image relative aspect-[488.11/421] flex-1 overflow-hidden rounded-[1.875rem]">
               {/* Orijinal çözünürlük: Next.js yeniden sıkıştırmaz */}
               <Image src={src} alt={alt} fill unoptimized className="object-cover" />
             </div>

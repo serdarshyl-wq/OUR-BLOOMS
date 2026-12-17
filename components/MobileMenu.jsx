@@ -74,7 +74,7 @@ export function MobileMenuPanel({ links }) {
     <nav
       id="mobile-menu"
       aria-label="Mobile"
-      className="header__menu hidden h-[calc(50svh-71px)] flex-col overflow-y-auto px-4 pt-10"
+      className="header__menu hidden h-[calc(50svh-4.4375rem)] flex-col overflow-y-auto px-4 pt-10"
     >
       <ul className="flex flex-col items-start gap-6 text-h1 font-semibold text-logo uppercase">
         {links.map(({ href, label }) => (

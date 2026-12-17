@@ -24,7 +24,7 @@ export default function Header() {
           </Link>
 
           <nav aria-label="Main" className="header__nav">
-            <ul className="flex gap-10 text-[15px] leading-none font-semibold text-logo uppercase">
+            <ul className="flex gap-10 text-[0.9375rem] leading-none font-semibold text-logo uppercase">
               {NAV_LINKS.map(({ href, label }) => (
                 <li key={href}>
                   <Link href={href}>{label}</Link>

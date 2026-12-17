@@ -19,7 +19,7 @@ export default function SeasonalArrangements() {
   return (
     <section
       aria-labelledby="seasonal-title"
-      className="seasonal flex w-full max-w-[max(1500px,calc(100%-340px))] items-start"
+      className="seasonal flex w-full max-w-[max(93.75rem,calc(100%-21.25rem))] items-start"
     >
       {/* Sol etiket sütunu (Figma: Caption 1, 170px) */}
       <h2
@@ -37,7 +37,7 @@ export default function SeasonalArrangements() {
         {ARRANGEMENTS.map(({ title, price, src, alt }, i) => (
           <li key={title} className="seasonal__card flex flex-col gap-3.75">
             <div className="seasonal__card-head flex items-center gap-1.5 leading-6.25">
-              <h3 className="seasonal__card-title text-[18px] font-bold text-logo uppercase">
+              <h3 className="seasonal__card-title text-[1.125rem] font-bold text-logo uppercase">
                 {title}
               </h3>
               <p className="seasonal__card-price text-meta font-bold tracking-[-0.02em] text-body-2">
@@ -49,7 +49,7 @@ export default function SeasonalArrangements() {
               Yükseklik: 430px karta kadar 318.33 sabit (Figma, sadece yatay büyür);
               kart 430'u geçince (1920+) 430/318.33 oranıyla eni ve boyu birlikte büyür.
             */}
-            <div className="seasonal__image relative aspect-[430/318.33] min-h-[318.33px] w-full overflow-hidden rounded-[30px]">
+            <div className="seasonal__image relative aspect-[430/318.33] min-h-[19.895625rem] w-full overflow-hidden rounded-[1.875rem]">
               <Image
                 src={src}
                 alt={alt}

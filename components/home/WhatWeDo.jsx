@@ -33,7 +33,7 @@ const SERVICES = [
 // Ortak metin stilleri (Figma: Heading 1, Florist/Body)
 // Responsive stiller: styles/responsive/*.css (wwd__*)
 const HEADING = "wwd__heading text-h1 font-bold tracking-[-0.02em] text-heading";
-const BODY = "text-[16px] leading-5.5 font-normal tracking-tight text-logo";
+const BODY = "text-[1rem] leading-5.5 font-normal tracking-tight text-logo";
 
 export default function WhatWeDo() {
   return (
@@ -47,7 +47,7 @@ export default function WhatWeDo() {
             </span>
 
             <div
-              className={`relative ${image.height} w-36.5 overflow-hidden rounded-[30px]`}
+              className={`relative ${image.height} w-36.5 overflow-hidden rounded-[1.875rem]`}
             >
               <Image
                 src={image.src}

@@ -35,7 +35,7 @@
 }
 /* Başlık 263px kutuyu doldurur: "Our Blooms" (5.183em) + 7px + ® (0.4847em) */
 .hero__title {
-  @apply md:max-lg:gap-1.75 md:max-lg:text-[calc((100cqi-7px)/5.668)] md:max-lg:tracking-[-0.0785em];
+  @apply md:max-lg:gap-1.75 md:max-lg:text-[calc((100cqi-0.4375rem)/5.668)] md:max-lg:tracking-[-0.0785em];
 }
 .hero__reg {
   @apply md:max-lg:text-[0.623em];

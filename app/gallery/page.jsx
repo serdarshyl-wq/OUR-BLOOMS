@@ -15,7 +15,7 @@ export default function Gallery() {
         Gallery
       </h1>
 
-      <div className="gallery__seasonal mt-[79.67px]">
+      <div className="gallery__seasonal mt-[4.979375rem]">
         <SeasonalArrangements />
       </div>
 

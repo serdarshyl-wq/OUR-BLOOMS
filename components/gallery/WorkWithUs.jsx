@@ -10,7 +10,7 @@ export default function WorkWithUs() {
       className="cta--gallery-work py-37.5"
       paddingX="px-10"
       innerWidth="w-100"
-      eyebrowSize="text-[14px] leading-5"
+      eyebrowSize="text-[0.875rem] leading-5"
     />
   );
 }

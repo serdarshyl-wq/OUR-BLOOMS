@@ -1,3 +1,4 @@
+import Intro from "@/components/home/Intro";
 import Hero from "@/components/home/Hero";
 import WhoWeAre from "@/components/home/WhoWeAre";
 import Carousel from "@/components/home/Carousel";
@@ -7,13 +8,16 @@ import WorkWithUs from "@/components/home/WorkWithUs";
 
 export default function Home() {
   return (
-    <main className="px-10">
-      <Hero />
-      <WhoWeAre />
-      <Carousel />
-      <WhatWeDo />
-      <FeatureImage />
-      <WorkWithUs />
-    </main>
+    <>
+      <Intro />
+      <main className="px-10">
+        <Hero />
+        <WhoWeAre />
+        <Carousel />
+        <WhatWeDo />
+        <FeatureImage />
+        <WorkWithUs />
+      </main>
+    </>
   );
 }

@@ -3,7 +3,7 @@ import Image from "next/image";
 export default function Footer() {
   return (
     <footer className="footer w-full px-20">
-      <div className="footer__card relative flex h-145.5 w-full flex-col items-center justify-end gap-4.75 overflow-hidden rounded-t-[30px] px-7.5 pb-5.25 text-white">
+      <div className="footer__card relative flex h-145.5 w-full flex-col items-center justify-end gap-4.75 overflow-hidden rounded-t-[1.875rem] px-7.5 pb-5.25 text-white">
         <Image
           src="/imgs/footer.webp"
           alt=""
@@ -17,7 +17,7 @@ export default function Footer() {
           className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(56_52_4/0)_0%,rgb(56_52_4/0.4)_33%,rgb(56_52_4/0.69)_66%,rgb(56_52_4/0.88)_100%)]"
         />
 
-        <p className="relative mr-[0.03em] font-logo text-[117.03px] leading-[0.92] tracking-[-0.03em]">
+        <p className="relative mr-[0.03em] font-logo text-[7.314375rem] leading-[0.92] tracking-[-0.03em]">
           OB.
         </p>
 

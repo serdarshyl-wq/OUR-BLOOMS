@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function FeatureImage() {
   return (
-    <div className="feature-image relative h-[751.64px] w-full overflow-hidden rounded-[30px]">
+    <div className="feature-image relative h-[46.9775rem] w-full overflow-hidden rounded-[1.875rem]">
       <Image
         src="/imgs/gallery16.webp"
         alt="Purple hyacinth flowers"
