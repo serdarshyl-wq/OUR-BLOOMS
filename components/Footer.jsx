@@ -1,4 +1,5 @@
 import Image from "next/image";
+import FooterPetals from "./FooterPetals";
 import FooterPollen from "./FooterPollen";
 
 export default function Footer() {
@@ -12,6 +13,8 @@ export default function Footer() {
           unoptimized // orijinal çözünürlük, Next.js yeniden sıkıştırmaz
           className="object-cover object-[50%_40%]"
         />
+        {/* Rüzgarda kıpırdayan yapraklar: aynı fotoğraf, aynı kadraj (WebGL; ilk kareye kadar görünmez) */}
+        <FooterPetals />
         {/* Alttan koyulaşan zeytin tonlu katman (referanstan ölçüldü) */}
         <div
           aria-hidden="true"

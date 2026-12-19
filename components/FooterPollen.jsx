@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { CALM, footerWind } from "./footerWind";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,8 +29,7 @@ const CALM_SHARE = 0.4; // sakin rüzgarda ekrandaki polenlerin en fazla sayıya
 const SPEED_FAR = 0.035;
 const SPEED_NEAR = 0.11;
 
-// Rüzgar gücü: sakin 1. Giriş esintisi ve ara esintiler bu değeri geçici olarak yükseltir.
-const CALM = 1;
+// Rüzgar gücü (footerWind, yapraklarla ortak): sakin 1. Giriş esintisi ve ara esintiler geçici olarak yükseltir.
 const ENTRY_GUST = 4.5;
 const ENTRY_RISE = 0.7;
 const ENTRY_FALL = 2.6;
@@ -105,7 +105,7 @@ export default function FooterPollen() {
     let spawnDebt = 0;
     let running = false;
     let gustCall = null;
-    const wind = { strength: CALM };
+    const wind = footerWind;
 
     // Polen havuzu bir kez oluşturulur; döngüde yeni nesne yaratılmaz
     const makePollen = () => ({ active: false });
@@ -286,6 +286,7 @@ export default function FooterPollen() {
       entry.kill();
       resizeObserver.disconnect();
       gsap.killTweensOf(wind);
+      wind.strength = CALM; // ortak rüzgar sakin haline döner
       context.clearRect(0, 0, canvas.width, canvas.height);
     };
   }, []);
