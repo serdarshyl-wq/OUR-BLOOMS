@@ -92,7 +92,7 @@
 }
 
 /* ---------- Footer ---------- */
-/* Tablet referansı: kart 640 x 580; yazı yerleşimi ve kalınlığı desktop ile aynı */
+/* Tablet referansı: kart 640 x 580 (sabit yükseklik; desktopun 60vh yüksekliği uygulanmaz); yazı yerleşimi ve kalınlığı desktop ile aynı */
 .footer__card {
   @apply md:max-lg:h-145;
 }
