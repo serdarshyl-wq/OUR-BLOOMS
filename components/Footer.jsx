@@ -1,4 +1,5 @@
 import Image from "next/image";
+import FooterPollen from "./FooterPollen";
 
 export default function Footer() {
   return (
@@ -16,6 +17,9 @@ export default function Footer() {
           aria-hidden="true"
           className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(56_52_4/0)_0%,rgb(56_52_4/0.4)_33%,rgb(56_52_4/0.69)_66%,rgb(56_52_4/0.88)_100%)]"
         />
+
+        {/* Rüzgarda akan polenler: kartın üst %60'ı (yazı alanına girmez) */}
+        <FooterPollen />
 
         <p className="relative mr-[0.03em] font-logo text-[7.314375rem] leading-[0.92] tracking-[-0.03em]">
           OB.
