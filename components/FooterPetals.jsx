@@ -12,7 +12,8 @@ gsap.registerPlugin(ScrollTrigger);
   - Fotoğraf, footer görseliyle aynı kadrajda (object-cover, 50% 40%) bir WebGL canvas'ına çizilir.
   - Sadece çiçek bölgeleri (renkten çıkarılan yumuşak maske: turuncu/sarı, doygun) rüzgarla akan
     gürültüyle birkaç piksel kaydırılır; arka plan ve sap sabit kalır.
-  - Rüzgar değişimi kartı soldan sağa GUST_TRAVEL sürede geçer: esinti önce sol, sonra sağ yaprakları oynatır.
+  - Yapraklar sürekli hafif rüzgarla kıpırdar; ilk gelişteki hızlı rüzgar kartı soldan sağa GUST_TRAVEL
+    sürede geçer (önce sol, sonra sağ yapraklar).
   - Canvas ilk kare çizilene kadar görünmez (altında aynı fotoğraf durur); WebGL yoksa statik fotoğraf kalır.
   - Sadece footer ekrandayken çizer (gsap.ticker).
 */
@@ -21,12 +22,12 @@ const FOCUS_X = 0.5; // footer görselinin object-position'ı (object-[50%_40%])
 const FOCUS_Y = 0.4;
 const MAX_DPR = 2;
 
-// Kıpırdama (CSS px): sakin rüzgarda ve sakinin üstündeki her rüzgar birimi için
-const FLUTTER_CALM = 1.6;
+// Kıpırdama (CSS px): sürekli hafif rüzgarda ve ilk gelişteki fazla rüzgarın her birimi için
+const FLUTTER_CALM = 6;
 const FLUTTER_GUST = 2.4;
-const BEND = 2.2; // esintide çiçek bölgeleri rüzgar yönüne (sağa) bu kadar itilir (rüzgar birimi başına)
+const BEND = 2.2; // ilk gelişteki hızlı rüzgarda çiçek bölgeleri rüzgar yönüne (sağa) bu kadar itilir (rüzgar birimi başına)
 const NOISE_SCALE = 0.012; // gürültü ölçeği (1/px): ~80px'lik yaprak boyu dalgalar
-const FLOW = 0.25; // gürültünün sağa akış hızı (gürültü birimi / sn, rüzgar gücüyle çarpılır)
+const FLOW = 0.6; // gürültünün sağa akış hızı (gürültü birimi / sn, rüzgar gücüyle çarpılır)
 const GUST_TRAVEL = 0.9; // rüzgar değişiminin kartın solundan sağına ulaşma süresi (sn)
 
 // Maske: çiçek tonu (derece) ve doygunluk eşikleri (yumuşak geçişli); bulanıklık maske genişliğinin oranı
@@ -83,7 +84,7 @@ void main() {
   vec2 q = v_uv * u_size * u_noiseScale - vec2(u_phase, 0.0);
   vec2 sway = vec2(noise(q), noise(q + vec2(5.2, 1.3))) - 0.5;
   vec2 flutter = vec2(noise(q * 2.7 + 3.1), noise(q * 2.7 + vec2(8.3, 2.8))) - 0.5;
-  vec2 offset = (sway * 2.0 + flutter * gust * 0.8) * (u_flutterCalm + u_flutterGust * gust);
+  vec2 offset = (sway * 2.0 + flutter * (0.5 + gust * 0.8)) * (u_flutterCalm + u_flutterGust * gust);
   offset.x += u_bend * gust;
   gl_FragColor = texture2D(u_image, v_uv - offset * mask / u_size);
 }`;

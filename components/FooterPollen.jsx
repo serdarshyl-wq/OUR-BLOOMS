@@ -9,8 +9,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 /*
   Footer polenleri: kartın üst %60'ında, soldan sağa esen rüzgarla akan polenler (Canvas 2D).
-  - Girişte güçlü bir esinti bir polen bulutu getirir; footer ekranda kaldıkça hafif rüzgarla
-    seyrek polen akar, ara sıra küçük esintiler olur.
+  - Sürekli hafif ve sabit bir rüzgar eser. Footer'a ilk gelişte rüzgar normalden biraz hızlıdır
+    (bir polen bulutu getirir), sonra sabit hızına iner. Ara esinti yoktur.
   - Sadece footer ekrandayken çizer (gsap.ticker; Lenis ile aynı döngü). Ekran dışında hiçbir iş yapılmaz.
   - Canvas üst %60'tan büyük değildir: polenler yazı alanına (alt %40) hiçbir koşulda giremez.
 */
@@ -29,13 +29,12 @@ const CALM_SHARE = 0.4; // sakin rüzgarda ekrandaki polenlerin en fazla sayıya
 const SPEED_FAR = 0.035;
 const SPEED_NEAR = 0.11;
 
-// Rüzgar gücü (footerWind, yapraklarla ortak): sakin 1. Giriş esintisi ve ara esintiler geçici olarak yükseltir.
-const ENTRY_GUST = 4.5;
-const ENTRY_RISE = 0.7;
-const ENTRY_FALL = 2.6;
+// Rüzgar gücü (footerWind, yapraklarla ortak): sabit hafif rüzgar = 1.
+// İlk gelişte rüzgar ENTRY_GUST katına çıkar, sonra ENTRY_FALL sürede sabit hızına iner.
+const ENTRY_GUST = 2;
+const ENTRY_RISE = 0.5;
+const ENTRY_FALL = 3;
 const ENTRY_BURST = 0.45; // giriş bulutu: en fazla sayının bu oranı kadar polen alanın sol yarısında doğar
-const GUST_EVERY = [4, 8]; // ara esintiler arası süre (sn)
-const GUST_STRENGTH = [1.8, 2.6];
 
 const EDGE_FADE = 0.18; // üst ve alt kenarda (canvas yüksekliğinin oranı) polenler saydamlaşır
 const FADE_IN = 0.5; // alanın içinde doğan polenler bu sürede belirir (sn)
@@ -104,7 +103,6 @@ export default function FooterPollen() {
     let time = 0;
     let spawnDebt = 0;
     let running = false;
-    let gustCall = null;
     const wind = footerWind;
 
     // Polen havuzu bir kez oluşturulur; döngüde yeni nesne yaratılmaz
@@ -213,31 +211,26 @@ export default function FooterPollen() {
       context.globalAlpha = 1;
     };
 
-    // Ara esintiler: footer ekrandayken rastgele aralıklarla
-    const scheduleGust = () => {
-      gustCall = gsap.delayedCall(random(...GUST_EVERY), () => {
-        gsap.killTweensOf(wind);
-        gsap
-          .timeline()
-          .to(wind, { strength: random(...GUST_STRENGTH), duration: 0.8, ease: "sine.inOut" })
-          .to(wind, { strength: CALM, duration: 1.8, ease: "sine.inOut" });
-        scheduleGust();
-      });
+    // İlk geliş: polen bulutu + normalden hızlı rüzgar, sonra sabit hıza iniş (yapraklar da aynı rüzgarla oynar)
+    const playEntryGust = () => {
+      spawnMany(Math.round(maxPollen * ENTRY_BURST), -width * 0.15, width * 0.45);
+      gsap.killTweensOf(wind);
+      gsap
+        .timeline()
+        .to(wind, { strength: ENTRY_GUST, duration: ENTRY_RISE, ease: "power2.out" })
+        .to(wind, { strength: CALM, duration: ENTRY_FALL, ease: "sine.inOut" });
     };
 
     const start = () => {
       if (running) return;
       running = true;
       gsap.ticker.add(tick);
-      scheduleGust();
     };
 
     const stop = () => {
       if (!running) return;
       running = false;
       gsap.ticker.remove(tick);
-      gustCall?.kill();
-      gustCall = null;
     };
 
     // Kurulum footer'a yaklaşınca yapılır (ilk yüklemeye yük bindirmez)
@@ -271,12 +264,7 @@ export default function FooterPollen() {
       once: true,
       onEnter: () => {
         setup();
-        spawnMany(Math.round(maxPollen * ENTRY_BURST), -width * 0.15, width * 0.45);
-        gsap.killTweensOf(wind);
-        gsap
-          .timeline()
-          .to(wind, { strength: ENTRY_GUST, duration: ENTRY_RISE, ease: "power2.out" })
-          .to(wind, { strength: CALM, duration: ENTRY_FALL, ease: "sine.inOut" });
+        playEntryGust();
       },
     });
 
