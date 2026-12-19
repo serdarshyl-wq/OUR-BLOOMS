@@ -2,10 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CALM, footerWind } from "./footerWind";
-
-gsap.registerPlugin(ScrollTrigger);
 
 /*
   Footer çiçeği: yapraklar polenleri taşıyan rüzgarla (footerWind) kıpırdar (WebGL).
@@ -347,24 +344,22 @@ export default function FooterPetals() {
     };
     canvas.addEventListener("webglcontextlost", onContextLost);
 
-    const visibility = ScrollTrigger.create({
-      trigger: card,
-      start: "top bottom",
-      end: "bottom top",
-      onToggle: (self) => {
-        if (self.isActive) {
-          setup();
-          start();
-        } else {
-          stop();
-        }
-      },
+    // Yalnızca kart ekrandayken döner. Footer sayfalar arası geçişte kalıcı olduğu için konumu önceden
+    // hesaplanan ScrollTrigger yerine IntersectionObserver: her sayfada kartın güncel konumuna bakar.
+    const visibility = new IntersectionObserver((entries) => {
+      if (entries[entries.length - 1].isIntersecting) {
+        setup();
+        start();
+      } else {
+        stop();
+      }
     });
+    visibility.observe(card);
 
     return () => {
       disposed = true;
       stop();
-      visibility.kill();
+      visibility.disconnect();
       resizeObserver.disconnect();
       rebuildCall?.kill();
       canvas.removeEventListener("webglcontextlost", onContextLost);

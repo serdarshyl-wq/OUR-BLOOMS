@@ -2,10 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CALM, footerWind } from "./footerWind";
-
-gsap.registerPlugin(ScrollTrigger);
 
 /*
   Footer polenleri: kartın üst %60'ında, soldan sağa esen rüzgarla akan polenler (Canvas 2D).
@@ -243,35 +240,35 @@ export default function FooterPollen() {
     const resizeObserver = new ResizeObserver(() => sprites && resize());
     resizeObserver.observe(canvas);
 
-    const visibility = ScrollTrigger.create({
-      trigger: card,
-      start: "top bottom",
-      end: "bottom top",
-      onToggle: (self) => {
-        if (self.isActive) {
-          setup();
-          start();
-        } else {
-          stop();
-        }
-      },
+    // Footer sayfalar arası geçişte kalıcı olduğu için tetikler konumu önceden hesaplanan ScrollTrigger yerine
+    // IntersectionObserver ile: her sayfada kartın güncel konumuna bakar.
+    // Çizim yalnızca kart ekrandayken döner
+    const visibility = new IntersectionObserver((entries) => {
+      if (entries[entries.length - 1].isIntersecting) {
+        setup();
+        start();
+      } else {
+        stop();
+      }
     });
+    visibility.observe(card);
 
-    // Giriş esintisi: kartın üstü ekranın alt kısmına girince bir kez
-    const entry = ScrollTrigger.create({
-      trigger: card,
-      start: "top 85%",
-      once: true,
-      onEnter: () => {
+    // Giriş esintisi: kartın üstü ekranın %85'ine gelince bir kez
+    const entry = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((item) => item.isIntersecting)) return;
+        entry.disconnect();
         setup();
         playEntryGust();
       },
-    });
+      { rootMargin: "0px 0px -15% 0px" },
+    );
+    entry.observe(card);
 
     return () => {
       stop();
-      visibility.kill();
-      entry.kill();
+      visibility.disconnect();
+      entry.disconnect();
       resizeObserver.disconnect();
       gsap.killTweensOf(wind);
       wind.strength = CALM; // ortak rüzgar sakin haline döner
