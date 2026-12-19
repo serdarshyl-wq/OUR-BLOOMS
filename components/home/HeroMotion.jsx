@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { isIntroRunning, onIntroHeroReveal } from "./introState";
+import { isPageCovered, onPageReveal } from "../pageTransition";
 import { STAR_PATH, STAR_CIRCLE_PATH, starMorphPath } from "./heroStar";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -104,10 +105,12 @@ export default function HeroMotion() {
     };
   }, []);
 
-  // Intro oynuyorsa rozet girişi intro'nun işaretiyle (görsel açılırken) başlar, yoksa hemen
+  // Intro oynuyorsa rozet girişi intro'nun işaretiyle (görsel açılırken), sayfa geçişiyle gelindiyse
+  // perde açılırken başlar; yoksa hemen
   useEffect(() => {
     const play = () => entranceRef.current?.play();
     if (isIntroRunning()) return onIntroHeroReveal(play);
+    if (isPageCovered()) return onPageReveal(play);
     play();
   }, []);
 

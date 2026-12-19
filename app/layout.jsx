@@ -4,6 +4,7 @@ import "./globals.css";
 import LenisProvider from "@/components/LenisProvider";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PageTransition from "@/components/PageTransition";
 
 // Tüm metinler
 const outfit = localFont({
@@ -35,6 +36,8 @@ export default function RootLayout({ children }) {
       <body className="min-h-full flex flex-col font-sans">
         <LenisProvider>
           <Header />
+          {/* Sayfa geçişi (polen perdesi): efekti sayfanınkinden önce kurulur */}
+          <PageTransition />
           {children}
           <Footer />
         </LenisProvider>

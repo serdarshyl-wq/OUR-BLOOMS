@@ -1,4 +1,4 @@
-import Link from "next/link";
+import TransitionLink from "@/components/TransitionLink";
 import { MobileMenuButton, MobileMenuPanel, MobileMenuProvider } from "@/components/MobileMenu";
 
 const NAV_LINKS = [
@@ -24,20 +24,20 @@ export default function Header() {
           <span aria-hidden="true" className="header__line absolute right-0 bottom-0 h-0.5 w-1/2 overflow-hidden">
             <span className="header__line-fill header__line-fill--right block size-full bg-line group-has-aria-expanded:bg-transparent" />
           </span>
-          <Link
+          <TransitionLink
             href="/"
             aria-label="Our Blooms"
             className="header__logo font-logo text-brand leading-none tracking-[-0.03em] text-logo"
           >
             <span className="header__logo-full">Our Blooms®</span>
             <span className="header__logo-short hidden">O.B.</span>
-          </Link>
+          </TransitionLink>
 
           <nav aria-label="Main" className="header__nav">
             <ul className="flex gap-10 text-[0.9375rem] leading-none font-semibold text-logo uppercase">
               {NAV_LINKS.map(({ href, label }) => (
                 <li key={href}>
-                  <Link href={href}>{label}</Link>
+                  <TransitionLink href={href}>{label}</TransitionLink>
                 </li>
               ))}
             </ul>

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import TransitionLink from "@/components/TransitionLink";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useState } from "react";
 
@@ -79,9 +79,9 @@ export function MobileMenuPanel({ links }) {
       <ul className="flex flex-col items-start gap-6 text-h1 font-semibold text-logo uppercase">
         {links.map(({ href, label }) => (
           <li key={href}>
-            <Link href={href} onClick={close}>
+            <TransitionLink href={href} onClick={close}>
               {label}
-            </Link>
+            </TransitionLink>
           </li>
         ))}
       </ul>

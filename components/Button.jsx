@@ -1,4 +1,4 @@
-import Link from "next/link";
+import TransitionLink from "@/components/TransitionLink";
 
 /**
  * Figma: Button bileşeni. Yükseklik 34, padding 12 yatay / 8 üst / 6 alt, gap 10,
@@ -11,7 +11,7 @@ import Link from "next/link";
  */
 export default function Button({ href, children, className = "" }) {
   return (
-    <Link
+    <TransitionLink
       href={href}
       className={`button relative flex items-center rounded-sm px-3 pt-2 pb-1.5 text-btn font-semibold tracking-[-0.02em] text-logo uppercase ${className}`}
     >
@@ -22,6 +22,6 @@ export default function Button({ href, children, className = "" }) {
           {children}
         </span>
       </span>
-    </Link>
+    </TransitionLink>
   );
 }
