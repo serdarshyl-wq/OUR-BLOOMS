@@ -41,7 +41,7 @@ export default function Footer() {
         <FooterPollen />
 
         {/*
-          Logo harflere bölünür: animasyonda önce "Our Blooms." yazılır, sonra fazla harfler silinerek "OB." kalır.
+          Logo harflere bölünür: animasyonda fazla harfler "OB."nin arasında açılıp "Our Blooms." olur, sonra kapanıp "OB." kalır.
           Fazla harfler statik halde gizlidir (hidden): görünen metin "OB." ile aynıdır.
           footer__logo-char: animasyonda harfin maskesi (yatayda kırpar); footer__logo-glyph: harfin kendisi.
         */}

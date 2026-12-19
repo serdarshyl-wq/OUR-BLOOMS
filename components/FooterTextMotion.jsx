@@ -2,48 +2,49 @@
 
 import { useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
 
 /*
   Footer yazıları (footer'ın yazı satırı ekrana girince bir kez, hepsi birlikte):
   - Miami, FL / Contact kendi kutularının altından gelir.
-  - Logo merkezden açılır: "Our" ve "Blooms." aynı anda başlayıp aynı anda biter. Her kelime soldan sağa
-    kayan keskin kenarlı bir maskeyle açılır; O ile B ortada yan yana doğar, yazı iki yana genişler.
-    Sonra fazla harfler ("ur " ve "looms") aynı anda sağdan sola maskelenir; B ve "." maskenin kenarını
-    takip ederek kayar, yazı ortaya toplanır ve baş harfler "OB." kalır.
+  - Logo statik "OB." olarak görünür. Baş harfler (O, B) ve "." hiç maskelenmez. Fazla harfler ("ur",
+    "looms" ve aradaki boşluk) aynı anda başlayıp aynı anda biter. Açılışta harf kutuları açılır (yazı
+    ortada kalarak iki yana açılır), harfler biraz geriden, kendi kutularında soldan sağa açılır ve
+    "Our Blooms." olur. Bekledikten sonra tersi: harfler kendi kutularının soluna doğru kapanır, kutular
+    biraz geriden kapanır, yazı ortaya toplanır ve "OB." kalır.
   Maske: her harf kendi kutusunda yatayda kırpılır (kutu bir yöne, harf ters yöne kayar: sadece transform).
-  Bir kelimenin (silmede bir grubun) bütün harfleri aynı kenarla kırpılır: kenarın solu görünür, sağı
-  görünmez. Sonraki harfler kenara yapışık durur, harfler hiçbir karede üst üste binmez. Kelime arası
-  boşluk kelimelerle aynı oranda açılıp kapanır.
-  Yazı hep ortalı kalır; kart genişliğine sığmıyorsa sığacak kadar küçülür (açılışta sabit ölçek).
+  Harf kutusunun soluna sabit durur ve hep gerçek boyundadır: kırpma kenarı kutudan geride kalır, harf
+  hiçbir karede sıkışmaz, kesik kenarı yanındaki harfe değmez.
+  Yazı kart genişliğine sığmıyorsa sığacak kadar küçülür; "OB." hep tam ölçekte.
   Bitince statik "OB." ile birebir aynı yerleşime dönülür.
 */
 
 const RISE_DURATION = 0.8;
 
-const OPEN_DURATION = 1.4; // "Our Blooms." açılışı (iki kelime birlikte)
+// Açılış ("OB." → "Our Blooms."), toplam 1.4 sn
+const BOXES_OPEN = 1; // harf kutuları açılır
+const LETTERS_OPEN_AT = 0.3; // harfler kutulardan bu kadar geride başlar
+const LETTERS_OPEN = 1.1; // harfler kendi kutularında açılır
 const HOLD = 0.8; // "Our Blooms." tam haliyle bekler
-const DELETE_DURATION = 1.2; // "ur " ve "looms" birlikte silinir
-const SETTLE = 0.4; // son harfler statik "OB." yerleşimine oturur (harf aralığı farkı)
+// Silme ("Our Blooms." → "OB."), toplam 1.2 sn
+const LETTERS_CLOSE = 0.9; // harfler kendi kutularının soluna kapanır
+const BOXES_CLOSE_AT = 0.3; // kutular harflerden bu kadar geride kapanmaya başlar
+const BOXES_CLOSE = 0.9; // harf kutuları kapanır
+const SETTLE = 0.4; // baş harfler statik "OB." yerleşiminden ayrılır / yerine oturur (harf aralığı farkı)
 const EASE = "power3.inOut";
 
 // Maske payları (em). Harflerin mürekkebi kutusundan sola taşmaz, sağa en fazla ~0.03em taşar (ölçüldü).
 const MASK_PAD = 0.1; // harf kutusunun iki yanındaki kırpma payı: tam görünen harfin taşan ucu kesilmez
-const EDGE_REACH = 0.03; // bölüm tam açılırken kenar, son harfin taşan ucunu ("r", "s": ~0.025em) da açar
-
-const lerp = (a, b, t) => a + (b - a) * t;
+const EDGE_REACH = 0.03; // harf tam açılırken kenar, harfin taşan ucunu ("r", "s": ~0.025em) da açar
+const REACH_CURVE = 8; // bu pay açılışın sonunda devreye girer: harfin kesik kenarı sonraki harfe değmez
 
 export default function FooterTextMotion() {
   const markerRef = useRef(null);
   const contextRef = useRef(null);
 
-  // Başlangıç durumları ilk çizimden önce: logo görünmez, yan yazılar kutularının altında
+  // Başlangıç durumu ilk çizimden önce: yan yazılar kutularının altında (logo statik "OB." görünür)
   useLayoutEffect(() => {
     const card = markerRef.current.parentElement;
     const ctx = gsap.context(() => {
-      gsap.set(card.querySelectorAll(".footer__logo-char"), { opacity: 0 });
       gsap.set(card.querySelectorAll(".footer__rise-inner"), { yPercent: 100 });
     });
     contextRef.current = ctx;
@@ -74,21 +75,20 @@ export default function FooterTextMotion() {
         timeline.to(rises, { yPercent: 0, duration: RISE_DURATION, ease: "power3.out" }, 0);
         timeline.set(rises, { clearProps: "transform" }, RISE_DURATION);
 
-        // Maske için overflow-x: clip gerekir; desteklemeyen eski tarayıcıda logo statik "OB." görünür
-        if (!CSS.supports("overflow-x", "clip")) {
-          gsap.set(chars, { clearProps: "opacity" });
-          return;
-        }
+        // Maske için overflow-x: clip gerekir; desteklemeyen eski tarayıcıda logo statik "OB." kalır
+        if (!CSS.supports("overflow-x", "clip")) return;
 
         const cardLeft = card.getBoundingClientRect().left;
         const leftOf = (element) => element.getBoundingClientRect().left - cardLeft;
         const last = chars.length - 1;
 
-        // 1) Statik "OB." yerleşimi: kalan harflerin son konumları (kart koordinatı)
+        // 1) Statik "OB." yerleşimi: baş harflerin ve "."nın konumları (kart koordinatı)
         const finalLeft = glyphs.map((glyph, i) => (isExtra[i] ? 0 : leftOf(glyph)));
 
         // 2) "Our Blooms." yerleşimi: fazla harfler görünür. Kutu (maske) ve harf transform alabilsin diye
         //    inline-block; kutu yatayda kırpar. İç boşluk + eksi dış boşluk yerleşimi değiştirmez, kırpma payı açar.
+        //    Logo kutusu statik genişliğinde sabitlenir: harfler taşar ama kutu büyümez (layout shift olmaz).
+        gsap.set(logo, { width: logo.getBoundingClientRect().width });
         extras.forEach((char) => (char.hidden = false));
         gsap.set(chars, {
           display: "inline-block",
@@ -110,27 +110,22 @@ export default function FooterTextMotion() {
         const logoRect = logo.getBoundingClientRect();
         const style = getComputedStyle(card);
         const available = card.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+        const finalTotal = chars.reduce((sum, _, i) => sum + (isExtra[i] ? 0 : advance[i]), 0);
+        const extraTotal = chars.reduce((sum, _, i) => sum + (isExtra[i] ? advance[i] : 0), 0);
 
-        // Maske bölümleri: açılışta "Our", " ", "Blooms."; silmede sırayla O, "ur", " ", B, "looms", ".".
-        // Kelime arası boşluk ayrı bölümdür: kelimelerle aynı oranda açılıp kapanır, kelimeler hiç yapışmaz.
-        const isSpace = glyphs.map((glyph) => glyph.textContent === " ");
-        const segment = (indices) => ({
-          indices,
-          extra: isExtra[indices[0]],
-          width: indices.reduce((sum, i) => sum + advance[i], 0),
-          offset: indices.map((i) => fullLeft[i] - fullLeft[indices[0]]),
-          open: 1,
+        // Statik "OB." ile kutu yerleşimi arasındaki küçük fark (harf aralığı): her harf kendinden önceki baş
+        // harfin farkını taşır, baş harf ile arkasındaki fazla harfler birlikte durur. Fark açılışın başında
+        // yumuşakça kapanır, silmenin sonunda geri gelir.
+        const settleOffset = [];
+        let anchorOffset = 0;
+        let closedLeft = center - finalTotal / 2; // fazla harfler kapalıyken harfin kutu yerleşimindeki yeri
+        chars.forEach((_, i) => {
+          if (!isExtra[i]) {
+            anchorOffset = finalLeft[i] - closedLeft;
+            closedLeft += advance[i];
+          }
+          settleOffset.push(anchorOffset);
         });
-        const split = (startsNew) => {
-          const groups = [[]];
-          chars.forEach((_, i) => {
-            if (groups.at(-1).length && startsNew(i)) groups.push([]);
-            groups.at(-1).push(i);
-          });
-          return groups.map(segment);
-        };
-        const words = split((i) => isSpace[i] || isSpace[i - 1]);
-        const parts = split((i) => isSpace[i] || isSpace[i - 1] || isExtra[i] !== isExtra[i - 1]);
 
         gsap.set(logo, { transformOrigin: `${center - (logoRect.left - cardLeft)}px 50%` });
         const setBoxX = chars.map((char) => gsap.quickSetter(char, "x", "px"));
@@ -138,43 +133,35 @@ export default function FooterTextMotion() {
         const setScaleX = gsap.quickSetter(logo, "scaleX");
         const setScaleY = gsap.quickSetter(logo, "scaleY");
 
-        // Sığdırma: açılış boyunca yazı "Our Blooms."un sığdığı ölçekte durur (kelimeler sabit boyutta açılır).
-        // Silmede yazı daraldıkça ölçek 1'e döner; küçültme kart genişliğine yaklaşırken kademeli biter,
-        // harfler birden hızlanmaz. Geçiş bölgesi "OB."nin genişliğine inmez: "OB." hep tam ölçekte.
-        const fullTotal = advance.reduce((sum, width) => sum + width, 0);
-        const finalTotal = chars.reduce((sum, _, i) => sum + (isExtra[i] ? 0 : advance[i]), 0);
-        const knee = Math.max(0, Math.min(available * 0.25, 2 * (available - finalTotal)));
-        const fitWidth = (total) => {
-          const over = total - available;
-          if (over >= knee / 2) return total;
-          if (over <= -knee / 2) return available;
-          return available + (over + knee / 2) ** 2 / (2 * knee);
-        };
+        // Sığdırma: "Our Blooms." kart genişliğine sığmıyorsa sığacak kadar küçülür. Yazının ekrandaki genişliği
+        // kutuların açıklığıyla aynı eğride değişir: dış harfler (O ve ".") de aynı yumuşaklıkta kayar, hiçbir
+        // karede durup birden hızlanmaz. Kapalıyken ölçek 1: "OB." hep tam ölçekte (kartı taşsa bile).
+        const openWidth = Math.min(Math.max(available, finalTotal), finalTotal + extraTotal);
 
-        const state = { open: 0, delete: 0, settle: 0 };
+        // boxes: fazla harf kutularının açıklığı (yerleşim); letters: harflerin kutularında açıklığı (maske).
+        // Harfler hep kutulardan geride: letters ≤ boxes.
+        const state = { boxes: 0, letters: 0, settle: 1 };
 
-        // Her karede: bölümler açıklıkları kadar yer kaplar, yazı ortalı. Her bölümün harfleri bölümün
-        // başına sabit; kutu kenara kadar kayar, harf ters yöne kayar: kenarın sağı kırpılır.
+        // Her karede: fazla harflerin kutuları açıklıkları kadar yer kaplar, yazı ortalı. Fazla harf kutusunun
+        // soluna sabit; kutu kenara kadar kayar, harf ters yöne kayar: kenarın sağı kırpılır.
         const render = () => {
-          const deleting = state.open >= 1;
-          const segments = deleting ? parts : words;
-          let total = 0;
-          for (const s of segments) {
-            s.open = deleting ? (s.extra ? 1 - state.delete : 1) : state.open;
-            total += s.open * s.width;
-          }
+          const { boxes, letters, settle } = state;
+          const total = finalTotal + boxes * extraTotal;
           let x = center - total / 2;
-          for (const s of segments) {
-            const edge = s.open >= 1 ? Infinity : x + s.open * (s.width + reach);
-            s.indices.forEach((i, k) => {
-              const left = isExtra[i] ? x + s.offset[k] : lerp(x + s.offset[k], finalLeft[i], state.settle);
+          chars.forEach((_, i) => {
+            const left = x + settle * settleOffset[i];
+            if (isExtra[i]) {
+              const edge = letters >= 1 ? Infinity : left + letters * advance[i] + letters ** REACH_CURVE * reach;
               const shift = Math.max(0, left + advance[i] + pad - edge);
               setBoxX[i](left - fullLeft[i] - shift);
               setGlyphX[i](shift);
-            });
-            x += s.open * s.width;
-          }
-          const scale = available / fitWidth(deleting ? total : fullTotal);
+              x += boxes * advance[i];
+            } else {
+              setBoxX[i](left - fullLeft[i]);
+              x += advance[i];
+            }
+          });
+          const scale = (finalTotal + boxes * (openWidth - finalTotal)) / total;
           setScaleX(scale);
           setScaleY(scale);
         };
@@ -185,30 +172,40 @@ export default function FooterTextMotion() {
           gsap.set([...chars, ...glyphs, logo], { clearProps: "all" });
         };
 
-        const deleteStart = OPEN_DURATION + HOLD;
-        const deleteEnd = deleteStart + DELETE_DURATION;
-        timeline.to(state, { open: 1, duration: OPEN_DURATION, ease: EASE }, 0);
-        timeline.to(state, { delete: 1, duration: DELETE_DURATION, ease: EASE }, deleteStart);
+        const deleteStart = LETTERS_OPEN_AT + LETTERS_OPEN + HOLD;
+        const deleteEnd = deleteStart + BOXES_CLOSE_AT + BOXES_CLOSE;
+        timeline.to(state, { boxes: 1, duration: BOXES_OPEN, ease: EASE }, 0);
+        timeline.to(state, { letters: 1, duration: LETTERS_OPEN, ease: EASE }, LETTERS_OPEN_AT);
+        timeline.to(state, { settle: 0, duration: SETTLE, ease: "power2.inOut" }, 0);
+        timeline.to(state, { letters: 0, duration: LETTERS_CLOSE, ease: EASE }, deleteStart);
+        timeline.to(state, { boxes: 0, duration: BOXES_CLOSE, ease: EASE }, deleteStart + BOXES_CLOSE_AT);
         timeline.to(state, { settle: 1, duration: SETTLE, ease: "power2.inOut" }, deleteEnd - SETTLE / 2);
         timeline.eventCallback("onUpdate", render);
         timeline.eventCallback("onComplete", finish);
 
-        // İlk kare: her şey kenarda kırpılı (görünmez); harfler artık maskeyle açılır
+        // İlk kare statik "OB." ile aynı: fazla harfler kapalı kutularında görünmez
         render();
-        gsap.set(chars, { opacity: 1 });
+
+        // Yarıda kalırsa (bileşen kaldırılırsa) kare kare verilen transform'lar da temizlenir
+        return () => gsap.set([...chars, ...glyphs, logo], { clearProps: "transform" });
       });
     };
 
-    const trigger = ScrollTrigger.create({
-      trigger: row,
-      start: "top 92%",
-      once: true,
-      onEnter: play,
-    });
+    // Tetik: yazı satırının üstü ekranın %92'sine gelince. Footer sayfalar arası geçişte kalıcı olduğu için
+    // konumu önceden hesaplanan ScrollTrigger yerine IntersectionObserver: her sayfada güncel konuma bakar.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        play();
+      },
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    observer.observe(row);
 
     return () => {
       cancelled = true;
-      trigger.kill();
+      observer.disconnect();
       extras.forEach((char) => (char.hidden = true));
     };
   }, []);
