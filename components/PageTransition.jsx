@@ -8,21 +8,21 @@ import { emitPageReveal, registerPageTransition, setPageCovered } from "./pageTr
 
 /*
   Sayfa geçişi: polen perdesi ve polenlerle yazılan sayfa ismi.
-  1. Kapanış: üstten yoğun bir polen cephesi düşer, arkasından koyu perde inip tüm ekranı (header dahil) örter.
-     Perdenin kenarı yumuşaktır; polenler perdenin üstünde de parlayarak düşer.
-  2. Perde kapanırken polenler yukarıdan süzülüp ekranın ortasında gidilen sayfanın ismini yazar (HOME / ABOUT / GALLERY);
-     isim okunacak kadar durur. Bu sırada sayfa perdenin altında değişir ve kaydırma konumu verilir
-     (site içi linkte en üst, geri/ileride bırakılan yer). İsmi tanımlı olmayan sayfada isim yazılmaz.
-  3. Açılış: perde yukarı çekilir, yeni sayfa alttan üste açılır; isim dağılır, polenler aşağı düşerek söner.
+  1. Kapanış: alttan yoğun bir polen cephesi yükselir, arkasından koyu perde sayfanın altından çıkıp tüm ekranı (header dahil) örter.
+     Perdenin kenarı yumuşaktır; polenler perdenin üstünde de parlayarak yükselir.
+  2. Perde kapanırken polenler aşağıdan süzülüp ekranın ortasında gidilen sayfanın ismini yazar (HOME / ABOUT / GALLERY);
+     isim yerine oturunca rüzgarla dalgalanır, okunacak kadar durur. Bu sırada sayfa perdenin altında değişir ve kaydırma
+     konumu verilir (site içi linkte en üst, geri/ileride bırakılan yer). İsmi tanımlı olmayan sayfada isim yazılmaz.
+  3. Açılış: perde yükselmeye devam edip üstten çıkar, yeni sayfa alttan üste açılır; isim dağılır, polenler yükselerek söner.
   - Linkler TransitionLink ile (Link onNavigate), tarayıcının geri/ileri tuşları popstate yakalanarak geçişe girer.
-  - Polenler FooterPollen'in mantığının kopyasıdır (derinlik, sprite'lar, dalgalanma, salınım, parıldama); rüzgar yukarıdan aşağı eser.
+  - Polenler FooterPollen'in mantığının kopyasıdır (derinlik, sprite'lar, dalgalanma, salınım, parıldama); rüzgar alttan üste eser.
   - Boşta hiçbir iş yapılmaz: katman gizli, canvas boş (0x0), ticker'da fonksiyon yok.
 */
 
 // ---------- Perde ----------
 
 const BAND = 0.06; // perdenin üst ve alt yumuşak kenarı (ekran yüksekliğinin oranı); sınıflardaki top-[-6%] / h-[112%] ile aynı
-const OFFSCREEN = 1 + BAND; // perdenin tamamen ekranın üstünde olduğu kayma (ekran yüksekliği cinsinden)
+const OFFSCREEN = 1 + BAND; // perdenin tamamen ekranın altında (başta) / üstünde (sonda) olduğu kayma (ekran yüksekliği cinsinden)
 const COVER_DURATION = 0.75;
 const MIN_HOLD = 0.15; // isim yazılmayacaksa perde kapalıyken en az bekleme (sn)
 const REVEAL_DURATION = 0.85;
@@ -51,6 +51,15 @@ const MIN_LETTER_STEP = 2.5; // px
 const MAX_LETTER_POLLEN = 1100;
 const LETTER_SIZE_FONT = 160; // harf polenlerinin tam boyutta olduğu font boyutu (px); küçük ekranda polenler de küçülür
 const MIN_LETTER_SIZE_SCALE = 0.6;
+/*
+  İsmin rüzgarla dalgalanması: harflerin içinden alttan üste ilerleyen esinti dalgaları.
+  Polenler yana savrulur ve esintide hafifçe yukarı kalkar; esinti zamanla güçlenip zayıflar.
+  Ölçüler font boyutuna göredir (her ekranda aynı oranda dalgalanır, isim okunur kalır).
+*/
+const NAME_SWAY = 0.05; // yana savrulma, font boyutunun oranı
+const NAME_LIFT = 0.03; // yukarı kalkma, font boyutunun oranı
+const NAME_WAVE = 1.6; // esinti dalgasının boyu, font boyutu cinsinden
+const NAME_WAVE_SPEED = 4; // dalganın ilerleme hızı (rad/sn)
 
 // ---------- Polen (FooterPollen'den) ----------
 
@@ -63,19 +72,19 @@ const PIXELS_PER_POLLEN = 667;
 const MIN_POLLEN = 300;
 const MAX_POLLEN = 1350;
 
-// Sakin düşüş hızı: ekran yüksekliğinin saniyedeki oranı (uzak → yakın)
-const FALL_FAR = 0.05;
-const FALL_NEAR = 0.16;
+// Sakin yükseliş hızı: ekran yüksekliğinin saniyedeki oranı (uzak → yakın)
+const RISE_FAR = 0.05;
+const RISE_NEAR = 0.16;
 
 /*
   Perde kenarının rüzgarı (kapanış): kenarın arkasında ve önünde bu mesafelerde (ekran yüksekliğinin oranı)
-  polenleri kenarla birlikte taşır; kenardan uzaklaştıkça etkisi söner.
+  polenleri kenarla birlikte yukarı taşır; kenardan uzaklaştıkça etkisi söner.
   Her polenin taşınma payı (kenar hızına oranı) farklıdır:
   - öndekiler (> 1) kenarın önüne geçip polen cephesini oluşturur,
   - kenardakiler (~1) kenarla birlikte gider (tozlu kenar),
-  - geridekiler (< 1) geride kalıp perdenin üstüne düşer.
+  - geridekiler (< 1) geride kalıp perdenin üstünde yükselir.
 */
-const COVER_ZONE = [0.22, 0.35]; // [arka (perdenin üstü), ön (sayfanın üstü)]
+const COVER_ZONE = [0.22, 0.35]; // [arka (perdenin üstü, kenarın altı), ön (sayfanın üstü, kenarın üstü)]
 
 // Taşınma payı dağılımı: [oran, en az, en çok]
 const FRONT_CARRY = [
@@ -89,9 +98,9 @@ const LEADER_YELLOW_SHARE = 0.9;
 // Doğum: en fazla polen sayısının oranı olarak
 const FRONT_START = 0.35; // kapanış başında perde kenarında
 const FRONT_DENSITY = 0.6; // kapanışta kenar bir ekran boyu ilerledikçe
-const TRAIL_DENSITY = 0.45; // açılışta yukarı çekilen perdenin kenarından dökülen, kenar bir ekran boyu ilerledikçe
-const TRAIL_KICK = 0.35; // perdenin kenarından dökülen polenlerin ilk düşüş hızı (ekran yüksekliği / sn, en çok)
-const HOLD_RATE = 0.15; // perde kapalıyken üstten, saniyede
+const TRAIL_DENSITY = 0.45; // açılışta yükselen perdenin alt kenarından dökülen, kenar bir ekran boyu ilerledikçe
+const TRAIL_KICK = 0.5; // perdenin kenarından dökülen polenlerin ilk yükseliş hızı (ekran yüksekliği / sn, en çok)
+const HOLD_RATE = 0.15; // perde kapalıyken alttan, saniyede
 
 const FADE_IN = 0.15; // doğan polen bu sürede belirir (sn)
 const FADE_OUT_AT = 0.5; // açılışın bu oranında kalan polenler sönmeye başlar
@@ -110,7 +119,7 @@ const pickCarry = (distribution) => {
   return 1;
 };
 
-// Kenarın rüzgar etkisi (0-1): u = polenin kenara uzaklığı / ekran yüksekliği (+ hareket yönünde önde)
+// Kenarın rüzgar etkisi (0-1): u = polenin kenara uzaklığı / ekran yüksekliği (+ hareket yönünde, yani yukarıda önde)
 const influence = (u, zone) => {
   const s = u < 0 ? 1 - clamp01(-u / zone[0]) : 1 - clamp01(u / zone[1]);
   return s * s * (3 - 2 * s);
@@ -208,7 +217,8 @@ export default function PageTransition() {
     let formCall = null; // isim yazımının zamanlayıcısı
     const positions = new Map(); // sayfa yolu → bırakılan kaydırma konumu (geri/ileri için)
 
-    const state = { pos: -OFFSCREEN, fade: 1 }; // pos: perdenin kayması (ekran yüksekliği cinsinden)
+    // pos: perdenin kayması (ekran yüksekliği cinsinden): OFFSCREEN (altta) → 0 (kapalı) → -OFFSCREEN (üstte)
+    const state = { pos: OFFSCREEN, fade: 1 };
     const setCurtainY = gsap.quickSetter(curtain, "yPercent");
     const renderCurtain = () => setCurtainY((state.pos / (1 + 2 * BAND)) * 100);
 
@@ -241,7 +251,7 @@ export default function PageTransition() {
       pollen.carry = share * (0.92 + 0.16 * depth);
       pollen.color = Math.random() < (share > LEADER_CARRY ? LEADER_YELLOW_SHARE : YELLOW_SHARE) ? 0 : 1;
       pollen.alpha = Math.min(1, 0.55 + 0.45 * depth);
-      pollen.fall = FALL_FAR + (FALL_NEAR - FALL_FAR) * depth;
+      pollen.rise = RISE_FAR + (RISE_NEAR - RISE_FAR) * depth;
       pollen.phase = random(0, Math.PI * 2);
       pollen.frequency = random(0.6, 1.6);
       pollen.wobble = random(2, 6); // dönerek süzülme: küçük dairesel salınım
@@ -249,9 +259,9 @@ export default function PageTransition() {
       pollen.twinkleFrequency = random(1.5, 4);
       pollen.twinkleAmount = 0.25;
       pollen.age = 0;
-      // Doğduğu yerdeki rüzgar hızıyla başlar (kenarın gerisinde kalıp yığılmasın)
-      const k = zone ? influence((y - edge) / height, zone) : 0;
-      pollen.vy = pollen.fall * height + k * edgeSpeed * pollen.carry + random(0.3, 1) * kick * height;
+      // Doğduğu yerdeki rüzgar hızıyla başlar (kenarın gerisinde kalıp yığılmasın); yukarı yön eksi
+      const k = zone ? influence((edge - y) / height, zone) : 0;
+      pollen.vy = -pollen.rise * height + k * edgeSpeed * pollen.carry - random(0.3, 1) * kick * height;
     };
 
     const spawnMany = (count, minY, maxY, edge, edgeSpeed, zone, carry, kick) => {
@@ -282,6 +292,7 @@ export default function PageTransition() {
     const letters = []; // harf polenleri (havuz, yeniden kullanılır)
     let letterCount = 0;
     let formTime = 0;
+    let nameSize = 0; // ismin font boyutu (px)
     let textCanvas = null;
 
     // İsmi gizli bir canvas'a yazıp harflerin içinden polen noktaları seçer (ekranın ortasında)
@@ -328,11 +339,12 @@ export default function PageTransition() {
       return { points, size };
     };
 
-    // Polenler yukarıdan süzülüp harflerin yerine oturur
+    // Polenler aşağıdan süzülüp harflerin yerine oturur
     const formName = (name) => {
       releaseLetters();
       const { points, size } = sampleName(name);
       const sizeScale = Math.max(MIN_LETTER_SIZE_SCALE, Math.min(1, size / LETTER_SIZE_FONT));
+      nameSize = size;
       formTime = 0;
       letterCount = points.length;
       for (let i = 0; i < letterCount; i++) {
@@ -342,9 +354,12 @@ export default function PageTransition() {
         p.targetX = targetX;
         p.targetY = targetY;
         p.startX = Math.min(width, Math.max(0, targetX + random(-0.25, 0.25) * width));
-        p.startY = targetY - random(0.35, 0.8) * height;
+        p.startY = targetY + random(0.35, 0.8) * height;
         p.x = p.startX;
         p.y = p.startY;
+        p.windX = 0; // rüzgarın o anki savurması (dağılırken konuma katılır)
+        p.windY = 0;
+        p.gust = random(0.7, 1.3); // her polen rüzgara biraz farklı kapılır (harfler katı bir şekil gibi bükülmez)
         p.delay = random(0, FORM_STAGGER);
         p.curve = random(-1, 1) * 0.08 * width; // yol boyunca yana savrulma
         // Harfler okunaklı olsun: küçük ve çoğu net polen
@@ -361,7 +376,7 @@ export default function PageTransition() {
       }
     };
 
-    // İsim dağılır: harf polenleri serbest polene dönüp aşağı düşer (aynı konum ve salınımla, sıçramadan)
+    // İsim dağılır: harf polenleri serbest polene dönüp rüzgarla yükselir (aynı konum ve salınımla, sıçramadan)
     const releaseLetters = () => {
       let cursor = 0;
       for (let i = 0; i < letterCount; i++) {
@@ -371,12 +386,12 @@ export default function PageTransition() {
         const p = pool[cursor];
         const depth = random(0.2, 0.7);
         p.active = true;
-        p.x = letter.x;
-        p.y = letter.y;
+        p.x = letter.x + letter.windX;
+        p.y = letter.y + letter.windY;
         p.vx = random(-1, 1) * 0.05 * width;
-        p.vy = random(0.1, 0.45) * height;
+        p.vy = -random(0.1, 0.45) * height;
         p.depth = depth;
-        p.fall = FALL_FAR + (FALL_NEAR - FALL_FAR) * depth;
+        p.rise = RISE_FAR + (RISE_NEAR - RISE_FAR) * depth;
         p.carry = 0;
         p.size = letter.size;
         p.softness = letter.softness;
@@ -403,22 +418,23 @@ export default function PageTransition() {
       const dt = Math.min(deltaMs / 1000, 0.05);
       time += dt;
 
-      // Perdenin alt kenarı: kapanışta aşağı iner (rüzgarı polenleri taşır), açılışta yukarı çekilir
-      const edge = phase === "cover" || phase === "reveal" ? height * (1 + state.pos) : null;
+      // Perdenin kenarı: kapanışta üst kenar alttan yükselir (rüzgarı polenleri taşır),
+      // açılışta alt kenar yükselip sayfayı alttan üste açar
+      const edge = phase === "cover" ? height * state.pos : phase === "reveal" ? height * (1 + state.pos) : null;
       const zone = phase === "cover" ? COVER_ZONE : null;
       const edgeSpeed = edge !== null && lastEdge !== null && dt > 0 ? (edge - lastEdge) / dt : 0;
       const travel = edge !== null && lastEdge !== null ? Math.abs(edge - lastEdge) / height : 0;
 
-      // Kapanışta kenar ilerledikçe kenarda polen doğar; açılışta yukarı çekilen kenardan polen dökülür;
-      // perde kapalıyken üstten seyrek düşer
+      // Kapanışta kenar ilerledikçe kenarda polen doğar; açılışta yükselen alt kenardan polen dökülür;
+      // perde kapalıyken alttan seyrek yükselir
       if (phase === "cover" && travel) {
-        const minY = edge - height * 0.08;
-        spawnMany(FRONT_DENSITY * maxPollen * travel, minY, edge + height * 0.06, edge, edgeSpeed, zone, FRONT_CARRY, 0);
+        const maxY = edge + height * 0.08;
+        spawnMany(FRONT_DENSITY * maxPollen * travel, edge - height * 0.06, maxY, edge, edgeSpeed, zone, FRONT_CARRY, 0);
       } else if (phase === "reveal" && travel && edge > 0) {
-        const minY = edge - height * 0.03;
-        spawnMany(TRAIL_DENSITY * maxPollen * travel, minY, edge + height * 0.01, null, 0, null, null, TRAIL_KICK);
+        const maxY = edge + height * 0.03;
+        spawnMany(TRAIL_DENSITY * maxPollen * travel, edge - height * 0.01, maxY, null, 0, null, null, TRAIL_KICK);
       } else if (phase === "hold") {
-        spawnMany(HOLD_RATE * maxPollen * dt, -12, -4, null, 0, null, null, 0);
+        spawnMany(HOLD_RATE * maxPollen * dt, height + 4, height + 12, null, 0, null, null, 0);
       }
       lastEdge = edge;
 
@@ -429,10 +445,10 @@ export default function PageTransition() {
         if (!p.active) continue;
         p.age += dt;
 
-        // Rüzgar (yukarıdan aşağı): kapanışta kenara yakın polenler kenarla taşınır, diğerleri sakin düşer.
+        // Rüzgar (alttan üste): kapanışta kenara yakın polenler kenarla taşınır, diğerleri sakin yükselir.
         // Hız rüzgara ani değil, savrularak uyar.
-        const k = zone ? influence((p.y - edge) / height, zone) : 0;
-        const target = p.fall * height + k * edgeSpeed * p.carry;
+        const k = zone ? influence((edge - p.y) / height, zone) : 0;
+        const target = -p.rise * height + k * edgeSpeed * p.carry;
         p.vy += (target - p.vy) * (1 - Math.exp(-dt * (3 + 9 * k)));
         p.vx *= Math.exp(-dt * 2); // dağılırken yana savrulma söner
 
@@ -443,7 +459,7 @@ export default function PageTransition() {
         p.x += (flowX * depthScale * (1 + 2.5 * k) + Math.sin(time * 0.7 + p.phase) * 6 + p.vx) * dt;
         p.y += p.vy * dt;
 
-        if (p.y > height + 40) {
+        if (p.y < -40) {
           p.active = false;
           continue;
         }
@@ -462,18 +478,30 @@ export default function PageTransition() {
         if (alpha > 0.01) draw(p, x, y, alpha);
       }
 
-      // Sayfa ismi: harf polenleri yollarında süzülür, yerlerine yavaşlayarak oturur ve hafifçe salınarak durur
+      /*
+        Sayfa ismi: harf polenleri yollarında süzülür, yerlerine yavaşlayarak oturur ve rüzgarla dalgalanır.
+        Esinti dalgaları harflerin içinden alttan üste geçer (dalganın evresi y + zamanla ilerler);
+        polen yerine yaklaştıkça rüzgara kapılır, böylece yoldan dalgaya sıçramadan geçer.
+      */
       if (letterCount) {
         formTime += dt;
+        const waveNumber = (Math.PI * 2) / (nameSize * NAME_WAVE);
+        const sway = nameSize * NAME_SWAY;
+        const lift = nameSize * NAME_LIFT;
+        const strength = 0.7 + 0.3 * Math.sin(time * 1.1) * Math.sin(time * 0.43 + 1); // esinti güçlenip zayıflar
         for (let i = 0; i < letterCount; i++) {
           const p = letters[i];
           const t = clamp01((formTime - p.delay) / FORM_DURATION);
           const eased = 1 - (1 - t) ** 3;
           p.x = p.startX + (p.targetX - p.startX) * eased + Math.sin(eased * Math.PI) * p.curve;
           p.y = p.startY + (p.targetY - p.startY) * eased;
+          const wave = p.y * waveNumber + p.x * waveNumber * 0.35 + time * NAME_WAVE_SPEED;
+          const gust = strength * p.gust * eased;
+          p.windX = (Math.sin(wave) * 0.75 + Math.sin(wave * 2.3 + p.phase) * 0.25) * sway * gust;
+          p.windY = -(0.5 + 0.5 * Math.sin(wave + 1.2)) * lift * gust;
           const swirl = time * p.frequency + p.phase;
-          const x = p.x + Math.sin(swirl * 1.3) * p.wobble;
-          const y = p.y + Math.cos(swirl) * p.wobble;
+          const x = p.x + p.windX + Math.sin(swirl * 1.3) * p.wobble;
+          const y = p.y + p.windY + Math.cos(swirl) * p.wobble;
           const twinkle = 1 - p.twinkleAmount + p.twinkleAmount * Math.sin(time * p.twinkleFrequency + p.twinklePhase);
           const alpha = p.alpha * twinkle * clamp01(t / 0.3);
           if (alpha > 0.01) draw(p, x, y, alpha);
@@ -492,12 +520,12 @@ export default function PageTransition() {
       resize();
       gsap.killTweensOf(state);
       state.fade = 1;
-      state.pos = -OFFSCREEN;
+      state.pos = OFFSCREEN;
       renderCurtain();
       lastEdge = null;
       gsap.set(root, { visibility: "visible", pointerEvents: "auto" });
-      // Kapanış başında polen cephesi perde kenarında (ekranın hemen üstünde) doğar
-      const edge = height * (1 + state.pos);
+      // Kapanış başında polen cephesi perde kenarında (ekranın hemen altında) doğar
+      const edge = height * state.pos;
       spawnMany(FRONT_START * maxPollen, edge - height * 0.15, edge + height * 0.15, edge, 0, COVER_ZONE, FRONT_CARRY, 0);
       if (!drawing) {
         drawing = true;
@@ -598,7 +626,7 @@ export default function PageTransition() {
       } while (pending);
       scrollToY(request.type === "history" ? (positions.get(pathRef.current) ?? 0) : 0);
 
-      // 3. Açılış: perde yukarı çekilir (sayfa alttan üste açılır), isim dağılıp aşağı düşer;
+      // 3. Açılış: perde yükselmeye devam edip üstten çıkar (sayfa alttan üste açılır), isim dağılıp yükselir;
       // yeni sayfanın giriş animasyonları perde açılırken başlar
       phase = "reveal";
       releaseLetters();
