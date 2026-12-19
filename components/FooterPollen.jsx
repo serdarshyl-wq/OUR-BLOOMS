@@ -19,9 +19,9 @@ const COLORS = ["255, 200, 0", "255, 255, 255"];
 const YELLOW_SHARE = 0.7;
 
 // Yoğunluk: canvas alanına göre en fazla polen sayısı (alan / PIXELS_PER_POLLEN), sınırlarla
-const PIXELS_PER_POLLEN = 1250;
+const PIXELS_PER_POLLEN = 920;
 const MIN_POLLEN = 65;
-const MAX_POLLEN = 260;
+const MAX_POLLEN = 350;
 const CALM_SHARE = 0.4; // sakin rüzgarda ekrandaki polenlerin en fazla sayıya oranı (yaklaşık)
 
 // Hız: kart genişliğinin saniyedeki oranı (uzak → yakın); rüzgar gücüyle çarpılır
