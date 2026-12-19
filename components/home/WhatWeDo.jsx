@@ -1,4 +1,5 @@
 import Image from "next/image";
+import WhatWeDoMotion from "./WhatWeDoMotion";
 
 const SERVICES = [
   {
@@ -42,12 +43,13 @@ export default function WhatWeDo() {
       <ol className="wwd__list flex w-full flex-col gap-10 px-10 py-25">
         {SERVICES.map(({ title, text, image }, i) => (
           <li key={title} className="flex flex-col items-center gap-20">
-            <span aria-hidden="true" className={HEADING}>
-              {i + 1}
+            {/* wwd__rise: yazı girişte kendi kutusunun altından gelir (kutu dikeyde kırpar) */}
+            <span aria-hidden="true" className={`wwd__rise overflow-y-clip ${HEADING}`}>
+              <span className="wwd__rise-inner block">{i + 1}</span>
             </span>
 
             <div
-              className={`relative ${image.height} w-36.5 overflow-hidden rounded-[1.875rem]`}
+              className={`wwd__media relative ${image.height} w-36.5 overflow-hidden rounded-[1.875rem]`}
             >
               <Image
                 src={image.src}
@@ -59,14 +61,19 @@ export default function WhatWeDo() {
             </div>
 
             <div className="wwd__text-block flex w-full flex-col items-center gap-7.5 text-center">
-              <h3 className={`wwd__service-title ${HEADING} uppercase`}>{title}</h3>
-              <p className={`wwd__text w-135 ${BODY}`}>{text}</p>
+              <h3 className={`wwd__service-title wwd__rise overflow-y-clip ${HEADING} uppercase`}>
+                <span className="wwd__rise-inner block">{title}</span>
+              </h3>
+              <p className={`wwd__text wwd__rise w-135 overflow-y-clip ${BODY}`}>
+                <span className="wwd__rise-inner block">{text}</span>
+              </p>
             </div>
 
             <div aria-hidden="true" className="h-px w-full bg-divider" />
           </li>
         ))}
       </ol>
+      <WhatWeDoMotion />
 
       {/* Başlık bloğu (Figma sırası: listenin altında, sümbül görselinin üstünde) */}
       <div className="flex w-full flex-col gap-10 text-center">
