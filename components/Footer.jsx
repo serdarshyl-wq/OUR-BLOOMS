@@ -1,6 +1,22 @@
 import Image from "next/image";
 import FooterPetals from "./FooterPetals";
 import FooterPollen from "./FooterPollen";
+import FooterTextMotion from "./FooterTextMotion";
+
+// "Our Blooms." harfleri: [harf, fazla mı] — fazla harfler "OB." dışındakilerdir
+const LOGO = [
+  ["O", false],
+  ["u", true],
+  ["r", true],
+  [" ", true],
+  ["B", false],
+  ["l", true],
+  ["o", true],
+  ["o", true],
+  ["m", true],
+  ["s", true],
+  [".", false],
+];
 
 export default function Footer() {
   return (
@@ -24,14 +40,30 @@ export default function Footer() {
         {/* Rüzgarda akan polenler: kartın üst %60'ı (yazı alanına girmez) */}
         <FooterPollen />
 
-        <p className="relative mr-[0.03em] font-logo text-[7.314375rem] leading-[0.92] tracking-[-0.03em]">
-          OB.
+        {/*
+          Logo harflere bölünür: animasyonda önce "Our Blooms." yazılır, sonra fazla harfler silinerek "OB." kalır.
+          Fazla harfler statik halde gizlidir (hidden): görünen metin "OB." ile aynıdır.
+          footer__logo-char: animasyonda harfin maskesi (yatayda kırpar); footer__logo-glyph: harfin kendisi.
+        */}
+        <p className="footer__logo relative mr-[0.03em] font-logo text-[7.314375rem] leading-[0.92] tracking-[-0.03em] whitespace-nowrap">
+          {LOGO.map(([char, extra], index) => (
+            <span key={index} className="footer__logo-char whitespace-pre" hidden={extra}>
+              <span className="footer__logo-glyph">{char}</span>
+            </span>
+          ))}
         </p>
 
+        {/* footer__rise: yazı girişte kendi kutusunun altından gelir (kutu dikeyde kırpar) */}
         <div className="footer__row relative flex w-full items-center justify-between text-footer font-medium tracking-[-0.01em]">
-          <p>Miami, FL</p>
-          <p>Contact</p>
+          <p className="footer__rise overflow-y-clip">
+            <span className="footer__rise-inner block">Miami, FL</span>
+          </p>
+          <p className="footer__rise overflow-y-clip">
+            <span className="footer__rise-inner block">Contact</span>
+          </p>
         </div>
+
+        <FooterTextMotion />
       </div>
     </footer>
   );
