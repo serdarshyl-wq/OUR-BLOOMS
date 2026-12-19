@@ -1,6 +1,6 @@
 import Image from "next/image";
 import HeroMotion from "./HeroMotion";
-import { STAR_SIZE, STAR_PATH, STAR_CIRCLE_PATH } from "./heroStar";
+import { STAR_SIZE, STAR_PATH } from "./heroStar";
 
 export default function Hero() {
   return (
@@ -52,17 +52,8 @@ export default function Hero() {
                 viewBox={`0 0 ${STAR_SIZE} ${STAR_SIZE}`}
                 className="hero__star absolute size-[11.769375rem] fill-button drop-shadow-[0_0.0625rem_0.125rem_rgba(0,0,0,0.25)]"
               >
-                {/* Statik görünüm (girişte daireden tırtıklı yıldıza dönüşür) */}
+                {/* Statik görünüm (girişte düz daire olarak alttan gelir, sonra tırtıklı yıldıza dönüşür) */}
                 <path className="hero__star-shape" d={STAR_PATH} />
-
-                {/* Giriş: önce ince daire çizgisi tepeden saat yönünde kendini çizer */}
-                <path
-                  className="hero__star-line fill-none stroke-button stroke-2 opacity-0"
-                  d={STAR_CIRCLE_PATH}
-                  pathLength="1"
-                  strokeDasharray="1"
-                  strokeDashoffset="1"
-                />
               </svg>
 
               {/*

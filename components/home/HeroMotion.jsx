@@ -19,11 +19,11 @@ const PARALLAX_SPEED = 0.3;
 const STAR_SPIN = 90;
 
 // Rozet girişi
-const LINE_DURATION = 0.8; // ince daire çizgisi tepeden saat yönünde kendini çizer
-const SHAPE_AT = 0.75; // çizgi kapanırken daire dolar ve tırtıklar oluşur
+const RISE_FROM = 120; // düz daire çerçevenin alt kenarının altından gelir (kendi boyunun %120'si aşağıdan)
+const RISE_DURATION = 0.9;
+const SHAPE_AT = 0.7; // daire yerine otururken kenarından tırtıklar oluşur
 const SHAPE_DURATION = 0.6;
-const FILL_DURATION = 0.3; // dolgu belirir, çizgi dolgunun içinde kaybolur
-const TEXT_AT = 1; // yazı, yıldız dolarken kutusunun altından gelir
+const TEXT_AT = 1; // yazı, tırtıklar oluşurken kutusunun altından gelir
 const TEXT_DURATION = 0.8;
 
 /*
@@ -42,7 +42,6 @@ export default function HeroMotion() {
     const badge = hero.querySelector(".hero__badge");
     const star = hero.querySelector(".hero__star");
     const shape = hero.querySelector(".hero__star-shape");
-    const line = hero.querySelector(".hero__star-line");
     const badgeInner = hero.querySelector(".hero__badge-inner");
 
     const ctx = gsap.context(() => {
@@ -75,29 +74,23 @@ export default function HeroMotion() {
         },
       });
 
-      // Giriş öncesi: yıldız daire halinde ve gizli, yazı kutusunun altında
-      gsap.set(shape, { opacity: 0, attr: { d: STAR_CIRCLE_PATH } });
+      // Giriş öncesi: yıldız düz daire halinde, çerçevenin alt kenarının altında (çerçeve kırpar); yazı kutusunun altında
+      gsap.set(shape, { attr: { d: STAR_CIRCLE_PATH } });
+      gsap.set(star, { yPercent: RISE_FROM });
       gsap.set(badgeInner, { yPercent: 100 });
 
       /*
         Giriş:
-        1. İnce daire çizgisi tepeden saat yönünde kendini çizer
-        2. Daire dolar, kenarından tırtıklar çıkarak yıldız oluşur (çizgi de aynı şekli alıp dolguda kaybolur)
+        1. Düz tam daire alttan yukarı kayarak yerine gelir
+        2. Yerine otururken kenarından tırtıklar çıkarak yıldız oluşur
         3. Yazı kutusunun altından gelir
       */
       const morph = { progress: 0 };
-      const renderMorph = () => {
-        const d = starMorphPath(morph.progress);
-        shape.setAttribute("d", d);
-        line.setAttribute("d", d);
-      };
+      const renderMorph = () => shape.setAttribute("d", starMorphPath(morph.progress));
 
       entranceRef.current = gsap
         .timeline({ paused: true })
-        .set(line, { opacity: 1, immediateRender: false }, 0)
-        .to(line, { attr: { "stroke-dashoffset": 0 }, duration: LINE_DURATION, ease: "power2.inOut" }, 0)
-        .to(shape, { opacity: 1, duration: FILL_DURATION, ease: "power1.out" }, SHAPE_AT)
-        .to(line, { opacity: 0, duration: FILL_DURATION, ease: "power1.in" }, SHAPE_AT)
+        .to(star, { yPercent: 0, duration: RISE_DURATION, ease: "power3.out" }, 0)
         .to(morph, { progress: 1, duration: SHAPE_DURATION, ease: "power3.out", onUpdate: renderMorph }, SHAPE_AT)
         .set(shape, { attr: { d: STAR_PATH } }, SHAPE_AT + SHAPE_DURATION) // statik yıldızın birebir çizimi
         .to(badgeInner, { yPercent: 0, duration: TEXT_DURATION, ease: "power3.out" }, TEXT_AT)
@@ -108,7 +101,6 @@ export default function HeroMotion() {
       ctx.revert();
       entranceRef.current = null;
       shape.setAttribute("d", STAR_PATH);
-      line.setAttribute("d", STAR_CIRCLE_PATH);
     };
   }, []);
 
