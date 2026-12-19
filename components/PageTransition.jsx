@@ -56,10 +56,23 @@ const MIN_LETTER_SIZE_SCALE = 0.6;
   Polenler yana savrulur ve esintide hafifçe yukarı kalkar; esinti zamanla güçlenip zayıflar.
   Ölçüler font boyutuna göredir (her ekranda aynı oranda dalgalanır, isim okunur kalır).
 */
-const NAME_SWAY = 0.05; // yana savrulma, font boyutunun oranı
-const NAME_LIFT = 0.03; // yukarı kalkma, font boyutunun oranı
+const NAME_SWAY = 0.075; // yana savrulma, font boyutunun oranı
+const NAME_LIFT = 0.045; // yukarı kalkma, font boyutunun oranı
 const NAME_WAVE = 1.6; // esinti dalgasının boyu, font boyutu cinsinden
 const NAME_WAVE_SPEED = 4; // dalganın ilerleme hızı (rad/sn)
+/*
+  İsmin kayboluşu (açılışta): isim rüzgarla dalgalanmaya devam eder, esinti güçlenir;
+  polenler sırayla kopup hızlanarak yükselir, böylece isim birden dağılmaz ve hareketi hiç durmaz.
+  Diğer polenlerden ayrı ve daha uzun sürede söner.
+*/
+const NAME_RELEASE_RISE = [0.02, 0.1]; // kopan polenin ilk yükseliş hızı (ekran yüksekliği / sn)
+const NAME_DISSOLVE_ACCEL = [0.05, 0.25]; // rüzgarla hızlanması (ekran yüksekliği / sn²)
+const NAME_DISSOLVE_STAGGER = 0.35; // polenler bu süreye yayılarak kopar (sn)
+const NAME_DISSOLVE_GUST = 1; // kopan polende dalgalanma bu oranda güçlenir (1 sn içinde)
+const NAME_DRIFT_RISE = [0.03, 0.09]; // serbest kalan isim poleninin sakin yükseliş hızı (ekran yüksekliği / sn)
+const NAME_RELEASE_SPREAD = 0.015; // yana savrulma hızı, ekran genişliğinin oranı (en çok)
+const NAME_FADE_AT = 0.5; // açılışın bu oranında isim sönmeye başlar
+const NAME_FADE_OUT = 1.3; // sn
 
 // ---------- Polen (FooterPollen'den) ----------
 
@@ -218,7 +231,8 @@ export default function PageTransition() {
     const positions = new Map(); // sayfa yolu → bırakılan kaydırma konumu (geri/ileri için)
 
     // pos: perdenin kayması (ekran yüksekliği cinsinden): OFFSCREEN (altta) → 0 (kapalı) → -OFFSCREEN (üstte)
-    const state = { pos: OFFSCREEN, fade: 1 };
+    // fade: polenlerin, nameFade: dağılan isim polenlerinin sönmesi
+    const state = { pos: OFFSCREEN, fade: 1, nameFade: 1 };
     const setCurtainY = gsap.quickSetter(curtain, "yPercent");
     const renderCurtain = () => setCurtainY((state.pos / (1 + 2 * BAND)) * 100);
 
@@ -239,6 +253,7 @@ export default function PageTransition() {
     const spawn = (pollen, x, y, edge, edgeSpeed, zone, carry, kick) => {
       const depth = Math.random() ** 1.6; // uzak polenler daha çok
       pollen.active = true;
+      pollen.fromName = false;
       pollen.x = x;
       pollen.y = y;
       pollen.vx = 0;
@@ -292,6 +307,8 @@ export default function PageTransition() {
     const letters = []; // harf polenleri (havuz, yeniden kullanılır)
     let letterCount = 0;
     let formTime = 0;
+    let dissolving = false; // açılışta isim rüzgarla dağılıyor
+    let dissolveTime = 0;
     let nameSize = 0; // ismin font boyutu (px)
     let textCanvas = null;
 
@@ -346,6 +363,7 @@ export default function PageTransition() {
       const sizeScale = Math.max(MIN_LETTER_SIZE_SCALE, Math.min(1, size / LETTER_SIZE_FONT));
       nameSize = size;
       formTime = 0;
+      dissolving = false;
       letterCount = points.length;
       for (let i = 0; i < letterCount; i++) {
         if (!letters[i]) letters[i] = {};
@@ -360,6 +378,13 @@ export default function PageTransition() {
         p.windX = 0; // rüzgarın o anki savurması (dağılırken konuma katılır)
         p.windY = 0;
         p.gust = random(0.7, 1.3); // her polen rüzgara biraz farklı kapılır (harfler katı bir şekil gibi bükülmez)
+        // Açılışta kopuş: ne zaman koptuğu, yana kayması, yükselişi ve hızlanması
+        p.dissolveDelay = random(0, NAME_DISSOLVE_STAGGER);
+        p.driftVX = random(-1, 1) * NAME_RELEASE_SPREAD * width;
+        p.driftRise = random(...NAME_RELEASE_RISE) * height;
+        p.driftAccel = random(...NAME_DISSOLVE_ACCEL) * height;
+        p.driftX = 0;
+        p.driftY = 0;
         p.delay = random(0, FORM_STAGGER);
         p.curve = random(-1, 1) * 0.08 * width; // yol boyunca yana savrulma
         // Harfler okunaklı olsun: küçük ve çoğu net polen
@@ -376,8 +401,12 @@ export default function PageTransition() {
       }
     };
 
-    // İsim dağılır: harf polenleri serbest polene dönüp rüzgarla yükselir (aynı konum ve salınımla, sıçramadan)
-    const releaseLetters = () => {
+    /*
+      Harf polenleri serbest polene döner (aynı konum ve salınımla, sıçramadan) ve rüzgarla yavaşça yükselir:
+      perde kapalıyken başka bir sayfa istenip isim değişince, ya da isim sönmeden yeni geçiş başlayınca
+      (o anki sönüklüğüyle: fade).
+    */
+    const releaseLetters = (fade = 1) => {
       let cursor = 0;
       for (let i = 0; i < letterCount; i++) {
         const letter = letters[i];
@@ -386,17 +415,18 @@ export default function PageTransition() {
         const p = pool[cursor];
         const depth = random(0.2, 0.7);
         p.active = true;
-        p.x = letter.x + letter.windX;
-        p.y = letter.y + letter.windY;
-        p.vx = random(-1, 1) * 0.05 * width;
-        p.vy = -random(0.1, 0.45) * height;
+        p.fromName = true;
+        p.x = letter.x + letter.driftX + letter.windX;
+        p.y = letter.y + letter.driftY + letter.windY;
+        p.vx = random(-1, 1) * NAME_RELEASE_SPREAD * width;
+        p.vy = -random(...NAME_RELEASE_RISE) * height;
         p.depth = depth;
-        p.rise = RISE_FAR + (RISE_NEAR - RISE_FAR) * depth;
+        p.rise = random(...NAME_DRIFT_RISE);
         p.carry = 0;
         p.size = letter.size;
         p.softness = letter.softness;
         p.color = letter.color;
-        p.alpha = letter.alpha;
+        p.alpha = letter.alpha * fade;
         p.phase = letter.phase;
         p.frequency = letter.frequency;
         p.wobble = letter.wobble;
@@ -474,7 +504,8 @@ export default function PageTransition() {
 
         // Doğarken belirme, ışıkta parıldama, açılış sonunda sönme
         const twinkle = 1 - p.twinkleAmount + p.twinkleAmount * Math.sin(time * p.twinkleFrequency + p.twinklePhase);
-        const alpha = p.alpha * twinkle * clamp01(p.age / FADE_IN) * state.fade;
+        const fade = p.fromName ? state.nameFade : state.fade;
+        const alpha = p.alpha * twinkle * clamp01(p.age / FADE_IN) * fade;
         if (alpha > 0.01) draw(p, x, y, alpha);
       }
 
@@ -482,9 +513,11 @@ export default function PageTransition() {
         Sayfa ismi: harf polenleri yollarında süzülür, yerlerine yavaşlayarak oturur ve rüzgarla dalgalanır.
         Esinti dalgaları harflerin içinden alttan üste geçer (dalganın evresi y + zamanla ilerler);
         polen yerine yaklaştıkça rüzgara kapılır, böylece yoldan dalgaya sıçramadan geçer.
+        Açılışta dalgalanma sürer ve güçlenir; polenler sırayla kopup hızlanarak yükselir (hareket hiç durmaz).
       */
       if (letterCount) {
         formTime += dt;
+        if (dissolving) dissolveTime += dt;
         const waveNumber = (Math.PI * 2) / (nameSize * NAME_WAVE);
         const sway = nameSize * NAME_SWAY;
         const lift = nameSize * NAME_LIFT;
@@ -495,22 +528,29 @@ export default function PageTransition() {
           const eased = 1 - (1 - t) ** 3;
           p.x = p.startX + (p.targetX - p.startX) * eased + Math.sin(eased * Math.PI) * p.curve;
           p.y = p.startY + (p.targetY - p.startY) * eased;
+          let boost = 1;
+          if (dissolving) {
+            const s = Math.max(0, dissolveTime - p.dissolveDelay);
+            p.driftX = p.driftVX * s;
+            p.driftY = -(p.driftRise * s + 0.5 * p.driftAccel * s * s);
+            boost = 1 + Math.min(s, 1) * NAME_DISSOLVE_GUST;
+          }
           const wave = p.y * waveNumber + p.x * waveNumber * 0.35 + time * NAME_WAVE_SPEED;
-          const gust = strength * p.gust * eased;
+          const gust = strength * p.gust * eased * boost;
           p.windX = (Math.sin(wave) * 0.75 + Math.sin(wave * 2.3 + p.phase) * 0.25) * sway * gust;
           p.windY = -(0.5 + 0.5 * Math.sin(wave + 1.2)) * lift * gust;
           const swirl = time * p.frequency + p.phase;
-          const x = p.x + p.windX + Math.sin(swirl * 1.3) * p.wobble;
-          const y = p.y + p.windY + Math.cos(swirl) * p.wobble;
+          const x = p.x + p.driftX + p.windX + Math.sin(swirl * 1.3) * p.wobble;
+          const y = p.y + p.driftY + p.windY + Math.cos(swirl) * p.wobble;
           const twinkle = 1 - p.twinkleAmount + p.twinkleAmount * Math.sin(time * p.twinkleFrequency + p.twinklePhase);
-          const alpha = p.alpha * twinkle * clamp01(t / 0.3);
+          const alpha = p.alpha * twinkle * clamp01(t / 0.3) * state.nameFade;
           if (alpha > 0.01) draw(p, x, y, alpha);
         }
       }
       context.globalAlpha = 1;
 
-      // Açılış bitti ve polenler söndü: geçiş katmanı tamamen kapanır
-      if (phase === "idle" && state.fade <= 0) finish();
+      // Açılış bitti, polenler ve isim söndü: geçiş katmanı tamamen kapanır
+      if (phase === "idle" && state.fade <= 0 && state.nameFade <= 0) finish();
     };
 
     // ---------- Katman ----------
@@ -519,7 +559,11 @@ export default function PageTransition() {
       if (!sprites) sprites = createSprites();
       resize();
       gsap.killTweensOf(state);
+      // Önceki geçişin ismi sönmeden yeni geçiş başladıysa o anki sönüklüğüyle serbest kalıp yükselir
+      if (letterCount) releaseLetters(state.nameFade);
+      dissolving = false;
       state.fade = 1;
+      state.nameFade = 1;
       state.pos = OFFSCREEN;
       renderCurtain();
       lastEdge = null;
@@ -541,6 +585,7 @@ export default function PageTransition() {
       }
       pool.forEach((pollen) => (pollen.active = false));
       letterCount = 0;
+      dissolving = false;
       spawnDebt = 0;
       canvas.width = canvas.height = 0;
       gsap.set(root, { clearProps: "visibility,pointerEvents" });
@@ -626,10 +671,11 @@ export default function PageTransition() {
       } while (pending);
       scrollToY(request.type === "history" ? (positions.get(pathRef.current) ?? 0) : 0);
 
-      // 3. Açılış: perde yükselmeye devam edip üstten çıkar (sayfa alttan üste açılır), isim dağılıp yükselir;
-      // yeni sayfanın giriş animasyonları perde açılırken başlar
+      // 3. Açılış: perde yükselmeye devam edip üstten çıkar (sayfa alttan üste açılır); isim rüzgarla dalgalanmayı
+      // sürdürerek dağılır ve yükselir; yeni sayfanın giriş animasyonları perde açılırken başlar
       phase = "reveal";
-      releaseLetters();
+      dissolving = true;
+      dissolveTime = 0;
       let pageRevealed = false;
       const revealPage = () => {
         if (pageRevealed) return;
@@ -638,6 +684,7 @@ export default function PageTransition() {
         emitPageReveal();
       };
       gsap.to(state, { fade: 0, duration: FADE_OUT, delay: REVEAL_DURATION * FADE_OUT_AT, ease: "power1.in" });
+      gsap.to(state, { nameFade: 0, duration: NAME_FADE_OUT, delay: REVEAL_DURATION * NAME_FADE_AT, ease: "power1.in" });
       await gsap.to(state, {
         pos: -OFFSCREEN,
         duration: REVEAL_DURATION,
