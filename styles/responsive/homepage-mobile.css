@@ -108,6 +108,13 @@
 .feature-image {
   @apply max-md:h-100;
 }
+/*
+  Parallax payı: mobilde kutu basık olduğu için görselin kutu dışında kalan payı azdır.
+  Görsel ortasından %25 yakınlaştırılır (genişlik 125cqw, yükseklik 125cqw × 3/2, ortalı).
+*/
+.feature-image__media {
+  @apply max-md:top-[calc(50%-93.75cqw)] max-md:left-[-12.5cqw] max-md:h-[187.5cqw] max-md:w-[125cqw];
+}
 
 /* ---------- Footer ---------- */
 .footer {

@@ -1,23 +1,6 @@
-import { Fragment } from "react";
 import Button from "@/components/Button";
+import RevealText from "@/components/RevealText";
 import CtaMotion from "@/components/home/CtaMotion";
-
-/*
-  Yazıyı harflere böler (scroll'a bağlı soldan sağa reveal için). Boşluklar düz metin kalır:
-  satır kırılımı ve görünüm bölünmemiş metinle aynıdır.
-*/
-function RevealText({ text }) {
-  return text.split(" ").map((word, wordIndex) => (
-    <Fragment key={wordIndex}>
-      {wordIndex > 0 && " "}
-      {[...word].map((char, charIndex) => (
-        <span key={charIndex} className="cta__char">
-          {char}
-        </span>
-      ))}
-    </Fragment>
-  ));
-}
 
 /**
  * Üst etiket + başlık + "About us" butonu.
@@ -43,10 +26,10 @@ export default function CtaBlock({
     >
       <div className={`cta__inner flex ${innerWidth} flex-col items-center gap-5 text-center`}>
         <p className={`cta__eyebrow ${eyebrowSize} font-bold tracking-[0.01em] text-caption uppercase`}>
-          {reveal ? <RevealText text={eyebrow} /> : eyebrow}
+          {reveal ? <RevealText text={eyebrow} charClassName="cta__char" /> : eyebrow}
         </p>
         <h2 className="cta__title text-h2 font-bold tracking-tight text-heading">
-          {reveal ? <RevealText text={title} /> : title}
+          {reveal ? <RevealText text={title} charClassName="cta__char" /> : title}
         </h2>
       </div>
 

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import RevealText from "@/components/RevealText";
 import WhatWeDoMotion from "./WhatWeDoMotion";
 
 const SERVICES = [
@@ -77,11 +78,12 @@ export default function WhatWeDo() {
 
       {/* Başlık bloğu (Figma sırası: listenin altında, sümbül görselinin üstünde) */}
       <div className="flex w-full flex-col gap-10 text-center">
-        <h2 id="what-we-do-title" className={`${HEADING} uppercase`}>
-          What we do
+        {/* wwd__char: harfler scroll'a bağlı soldan sağa belirginleşir (Who We Are ile aynı) */}
+        <h2 id="what-we-do-title" className={`wwd__title ${HEADING} uppercase`}>
+          <RevealText text="What we do" charClassName="wwd__char" />
         </h2>
         <p className="wwd__subtitle text-subtitle font-normal tracking-tight text-logo">
-          We bring a touch of that simple magic into your world.
+          <RevealText text="We bring a touch of that simple magic into your world." charClassName="wwd__char" />
         </p>
         <div aria-hidden="true" className="h-px w-full bg-divider" />
       </div>

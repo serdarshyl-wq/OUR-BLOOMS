@@ -13,10 +13,15 @@ const START = "90%";
 const RISE_DURATION = 0.8; // numara ve yazılar kendi kutularının altından gelir
 const GROW_DURATION = 0.8; // görsel ortasından büyüyerek açılır
 
+// "What we do" başlık bloğu: Who We Are ile aynı reveal (harfler bu opaklıktan tam opaklığa, soldan sağa)
+const TEXT_START_OPACITY = 0.4;
+const CHAR_STAGGER = 0.1;
+
 /*
-  What We Do listesi hareketleri: her hizmette numara, görsel, başlık ve açıklama scroll'da sırası
-  gelince (kendisi ekrana girince) açılır. Numara ve yazılar kendi kutularının altından gelir,
-  görsel ortasından büyür.
+  What We Do hareketleri:
+  - Liste: her hizmette numara, görsel, başlık ve açıklama scroll'da sırası gelince (kendisi ekrana
+    girince) açılır. Numara ve yazılar kendi kutularının altından gelir, görsel ortasından büyür.
+  - "What we do" başlığı ve alt metni: harf harf, scroll'a bağlı soldan sağa belirginleşir.
   Bölümü bulmak için görünmez bir işaret elemanı bırakır (bölümün içindedir).
 */
 export default function WhatWeDoMotion() {
@@ -26,9 +31,31 @@ export default function WhatWeDoMotion() {
 
   // Başlangıç durumları ilk çizimden önce kurulur
   useLayoutEffect(() => {
-    const list = markerRef.current.parentElement.querySelector(".wwd__list");
+    const section = markerRef.current.parentElement;
+    const list = section.querySelector(".wwd__list");
+    const title = section.querySelector(".wwd__title");
+    const subtitle = section.querySelector(".wwd__subtitle");
 
     const ctx = gsap.context(() => {
+      // Başlık bloğu: başlığın üstü ekranın %80'inden alt metnin altı %45'ine gelene kadar
+      gsap.fromTo(
+        section.querySelectorAll(".wwd__char"),
+        { opacity: TEXT_START_OPACITY },
+        {
+          opacity: 1,
+          duration: 1,
+          ease: "none",
+          stagger: CHAR_STAGGER,
+          scrollTrigger: {
+            trigger: title,
+            start: "top 80%",
+            endTrigger: subtitle,
+            end: "bottom 45%",
+            scrub: true,
+          },
+        },
+      );
+
       itemsRef.current = [...list.children].flatMap((item) => {
         const rises = [...item.querySelectorAll(".wwd__rise")].map((box) => {
           const inner = box.querySelector(".wwd__rise-inner");
