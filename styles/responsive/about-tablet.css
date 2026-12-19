@@ -46,7 +46,7 @@ body:has(.about) .header {
 /* ---------- Footer ---------- */
 /* About tablet tasarımında kart kenarlardan 60px içeride; ana sayfada 80px */
 body:has(.about) .footer {
-  @apply md:max-xl:px-15;
+  @apply md:max-xl:px-15 md:max-xl:pb-15;
 }
 
 /* ===================== DİKEY TABLET (md:max-lg:) ===================== */

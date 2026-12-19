@@ -57,5 +57,5 @@ body:has(.about) .header {
 /* ---------- Footer ---------- */
 /* About mobil referansında kart kenarlardan 32px içeride (311px); ana sayfada 56px */
 body:has(.about) .footer {
-  @apply max-md:px-8;
+  @apply max-md:px-8 max-md:pb-8;
 }

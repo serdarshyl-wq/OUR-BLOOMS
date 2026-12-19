@@ -70,5 +70,5 @@ body:has(.gallery) .header {
 /* ---------- Footer ---------- */
 /* Gallery mobil referansında kart kenarlardan 32px içeride (311px); ana sayfada 56px */
 body:has(.gallery) .footer {
-  @apply max-md:px-8;
+  @apply max-md:px-8 max-md:pb-8;
 }

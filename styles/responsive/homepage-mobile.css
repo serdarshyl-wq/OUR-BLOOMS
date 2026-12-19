@@ -118,7 +118,7 @@
 
 /* ---------- Footer ---------- */
 .footer {
-  @apply max-md:px-14;
+  @apply max-md:px-14 max-md:pb-14;
 }
 .footer__card {
   @apply max-md:h-143.25 max-md:gap-5.25 max-md:pb-4.75;

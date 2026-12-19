@@ -6,6 +6,7 @@ export default function WorkWithUs() {
       eyebrow="Work with us"
       title="Discover how we can add a touch of natural beauty to your next event."
       className="cta--work py-50"
+      reveal
     />
   );
 }
