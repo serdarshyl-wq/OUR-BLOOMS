@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { startPageTransition } from "./pageTransition";
+import { startPageTransition } from "./pageTransitionState";
 
 /*
   Sayfa geçişli link: site içi gezinmede önce perde kapanır, sayfa perdenin altında değişir (PageTransition).

@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { isIntroRunning, onIntroHeroReveal } from "./introState";
-import { isPageCovered, onPageReveal } from "../pageTransition";
+import { isPageCovered, onPageReveal } from "../pageTransitionState";
 import { STAR_PATH, STAR_CIRCLE_PATH, starMorphPath } from "./heroStar";
 
 gsap.registerPlugin(ScrollTrigger);
