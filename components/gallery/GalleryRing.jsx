@@ -3,7 +3,8 @@ import { ARRANGEMENTS, seasonalImageSizes } from "@/components/gallery/SeasonalA
 
 /*
   Galeri halkası: Seasonal Arrangements'ın 9 görseli, ilk ekranda bir çembere dizilir; ortada GALLERY yazar.
-  Sadece CSS (3D transform): sayfa açılır açılmaz ilk çizimde hazırdır. JS kapalıyken gösterilmez
+  Halka sonsuz 360° döner. Sadece CSS (3D transform + CSS animasyonu, compositor'de çalışır): sayfa açılır
+  açılmaz ilk çizimde hazırdır ve döner. JS kapalıyken gösterilmez
   (pending:, globals.css), sayfanın statik görünümü (başlık + ızgara) aynen kalır.
 
   Kartlar her ekran genişliğinde ızgaradaki kartla aynı boyuttadır (--ring-col x --ring-img-h, ızgaranın
@@ -31,12 +32,11 @@ const ANGLES = [
 ];
 
 /*
-  Kameradan bakınca arka yüzü görünen kartlar (açı 65°'ten büyük: cos(açı) < yarıçap / kamera uzaklığı = 1 / 2.4)
-  kendi dikey ekseninde çevrilir: arkadaki görseller de ters değil, düz görünür (SS'deki gibi).
+  Her kartın iki yüzü var (ikisinde de aynı görsel, arka yüz kendi ekseninde 180° çevrik). Tarayıcı her karede
+  kameraya dönük yüzü gösterir, diğerini gizler (backface-hidden): halka dönerken arkaya geçen görseller de ters
+  değil, düz görünür (SS'deki gibi). Yüz değişimi kart kameraya tam yan durduğu anda olur, görünmez.
 */
-const FRONT = "transform-[rotateY(var(--ring-a))_translateZ(var(--ring-r))]";
-const BACK = "transform-[rotateY(var(--ring-a))_translateZ(var(--ring-r))_rotateY(180deg)]";
-const isBack = (i) => Math.cos((i * 40 * Math.PI) / 180) < 1 / 2.4;
+const FACE = "absolute inset-0 overflow-hidden rounded-[1.875rem] backface-hidden";
 
 export default function GalleryRing() {
   return (
@@ -53,14 +53,22 @@ export default function GalleryRing() {
         <div className="absolute inset-0 -translate-y-[calc(var(--ring-t)*var(--ring-shift))] perspective-[calc(var(--ring-t)*1.2)]">
           {/* Halkaya hafif yukarıdan bakılır ve halka hafif yatıktır (sağ taraf yukarıda) */}
           <div className="absolute inset-0 transform-3d transform-[translateZ(calc(var(--ring-t)*1.2-var(--ring-r)*2.4))_rotateZ(-4deg)_rotateX(var(--ring-pitch))]">
-            {ARRANGEMENTS.map(({ title, src }, i) => (
-              <div
-                key={title}
-                className={`gallery-ring__card absolute inset-0 m-auto h-(--ring-img-h) w-(--ring-col) overflow-hidden rounded-[1.875rem] ${ANGLES[i]} ${isBack(i) ? BACK : FRONT}`}
-              >
-                <Image src={src} alt="" fill sizes={seasonalImageSizes(i)} loading="eager" className="object-cover" />
-              </div>
-            ))}
+            {/* Halka kendi dikey ekseni etrafında sonsuz döner (animate-ring-spin, globals.css); GALLERY sabit kalır */}
+            <div className="gallery-ring__spin absolute inset-0 animate-ring-spin transform-3d">
+              {ARRANGEMENTS.map(({ title, src }, i) => (
+                <div
+                  key={title}
+                  className={`gallery-ring__card absolute inset-0 m-auto h-(--ring-img-h) w-(--ring-col) transform-3d transform-[rotateY(var(--ring-a))_translateZ(var(--ring-r))] ${ANGLES[i]}`}
+                >
+                  <div className={FACE}>
+                    <Image src={src} alt="" fill sizes={seasonalImageSizes(i)} loading="eager" className="object-cover" />
+                  </div>
+                  <div className={`${FACE} rotate-y-180`}>
+                    <Image src={src} alt="" fill sizes={seasonalImageSizes(i)} loading="eager" className="object-cover" />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Sayfa başlığıyla aynı stil ve boyut; ön ve arka sıra arasındaki boşluğun ortasında */}

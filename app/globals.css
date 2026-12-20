@@ -95,6 +95,15 @@
   --text-body--line-height: clamp(1.375rem, 1.3232rem + 0.221vw, 1.5rem); /* 22 → 24 */
   --text-counter: clamp(2.25rem, 1.6284rem + 2.6519vw, 3.75rem); /* Intro sayacı (h2'nin 1.5 katı): 36 → 60 */
   --text-counter--line-height: clamp(2.4375rem, 1.7383rem + 2.9834vw, 4.125rem); /* 39 → 66 */
+
+  /* Galeri halkası: sonsuz 360° dönüş, bir tur 40 sn, sabit hız (ön sıra sağdan sola akar). Kullanım: animate-ring-spin */
+  --animate-ring-spin: ring-spin 40s linear infinite;
+
+  @keyframes ring-spin {
+    to {
+      transform: rotateY(-360deg);
+    }
+  }
 }
 
 body {
