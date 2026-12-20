@@ -8,8 +8,8 @@ import { emitPageReveal, registerPageTransition, setPageCovered } from "./pageTr
 
 /*
   Sayfa geçişi: polen perdesi ve polenlerle yazılan sayfa ismi.
-  1. Kapanış: alttan yoğun bir polen cephesi yükselir, arkasından koyu perde sayfanın altından çıkıp tüm ekranı (header dahil) örter.
-     Perdenin kenarı yumuşaktır; polenler perdenin üstünde de parlayarak yükselir.
+  1. Kapanış: alttan yoğun bir polen cephesi yükselir, arkasından beyaz perde sayfanın altından çıkıp tüm ekranı (header dahil) örter.
+     Perdenin kenarı yumuşaktır; polenler perdenin üstünde de yükselir (paletin çiçek renklerinde; isim yeşil).
   2. Perde kapanırken polenler aşağıdan süzülüp ekranın ortasında gidilen sayfanın ismini yazar (HOME / ABOUT / GALLERY);
      isim yerine oturunca rüzgarla dalgalanır, okunacak kadar durur. Bu sırada sayfa perdenin altında değişir ve kaydırma
      konumu verilir (site içi linkte en üst, geri/ileride bırakılan yer). İsmi tanımlı olmayan sayfada isim yazılmaz.
@@ -51,6 +51,7 @@ const MIN_LETTER_STEP = 2.5; // px
 const MAX_LETTER_POLLEN = 1100;
 const LETTER_SIZE_FONT = 160; // harf polenlerinin tam boyutta olduğu font boyutu (px); küçük ekranda polenler de küçülür
 const MIN_LETTER_SIZE_SCALE = 0.6;
+const NAME_COLOR = 2; // isim tek ve güçlü renkle yazılır: yeşil #496D4A (COLORS sırası)
 /*
   İsmin rüzgarla dalgalanması: harflerin içinden alttan üste ilerleyen esinti dalgaları.
   Polenler yana savrulur ve esintide hafifçe yukarı kalkar; esinti zamanla güçlenip zayıflar.
@@ -76,14 +77,28 @@ const NAME_FADE_OUT = 1.3; // sn
 
 // ---------- Polen (FooterPollen'den) ----------
 
-// Renkler: palet (#FFC800 rozet sarısı ve beyaz)
-const COLORS = ["255, 200, 0", "255, 255, 255"];
-const YELLOW_SHARE = 0.7;
+// Renkler: paletin çiçek renkleri, beyaz perdede canlı durur; her polen bunlardan birini eşit olasılıkla alır
+const COLORS = [
+  "255, 200, 0", // #FFC800 sarı
+  "211, 113, 44", // #D3712C turuncu
+  "73, 109, 74", // #496D4A yeşil
+  "119, 46, 155", // #772E9B mor
+  "2, 72, 170", // #0248AA mavi
+];
+
+/*
+  Beyaz perdede bulanık iri polen leke gibi durur: polenlerin çoğu nettir;
+  sadece çok yakındakiler yumuşaktır, onlar da küçük ve açık çizilir (derinlik hissi)
+*/
+const POLLEN_SIZE = [1.6, 6.5]; // px: en küçük + derinliğe göre eklenen
+const SOFT_DEPTH = 0.85; // bundan yakın polenler yumuşak
+const SOFT_SIZE = 0.6;
+const SOFT_ALPHA = 0.5;
 
 // Yoğunluk: ekran alanına göre en fazla polen sayısı, sınırlarla
-const PIXELS_PER_POLLEN = 667;
-const MIN_POLLEN = 300;
-const MAX_POLLEN = 1350;
+const PIXELS_PER_POLLEN = 333;
+const MIN_POLLEN = 600;
+const MAX_POLLEN = 2700;
 
 // Sakin yükseliş hızı: ekran yüksekliğinin saniyedeki oranı (uzak → yakın)
 const RISE_FAR = 0.05;
@@ -105,8 +120,6 @@ const FRONT_CARRY = [
   [0.25, 0.95, 1.05], // kenarda
   [0.3, 0.5, 0.9], // geride
 ];
-const LEADER_CARRY = 1.08; // bundan hızlılar öndedir: sayfanın açık zemininde beyaz polen görünmez, çoğu sarı
-const LEADER_YELLOW_SHARE = 0.9;
 
 // Doğum: en fazla polen sayısının oranı olarak
 const FRONT_START = 0.35; // kapanış başında perde kenarında
@@ -139,8 +152,8 @@ const influence = (u, zone) => {
 };
 
 /*
-  Polen sprite'ları: her renk için 3 yumuşaklıkta radyal gradyan, bir kez çizilir.
-  0 = net (orta derinlik), 1 = yumuşak, 2 = çok yumuşak (çok yakın/çok uzak; alan derinliği)
+  Polen sprite'ları: her renk için 2 yumuşaklıkta radyal gradyan, bir kez çizilir.
+  0 = net, 1 = yumuşak (çok yakın; alan derinliği)
 */
 const SPRITE_SIZE = 64;
 const SOFTNESS = [
@@ -156,15 +169,9 @@ const SOFTNESS = [
     [0.6, 0.25],
     [1, 0],
   ],
-  [
-    [0, 0.55],
-    [0.35, 0.35],
-    [0.7, 0.1],
-    [1, 0],
-  ],
 ];
-// Yumuşak sprite'lar aynı görünür boyut için daha büyük çizilir (ışık dağılır)
-const SPRITE_SCALE = [1, 1.6, 2.6];
+// Yumuşak sprite aynı görünür boyut için daha büyük çizilir
+const SPRITE_SCALE = [1, 1.6];
 
 function createSprites() {
   return COLORS.map((rgb) =>
@@ -258,14 +265,14 @@ export default function PageTransition() {
       pollen.y = y;
       pollen.vx = 0;
       pollen.depth = depth;
-      pollen.size = (1.6 + depth ** 1.5 * 6.5) * random(0.8, 1.1);
-      const focus = Math.abs(depth - 0.45);
-      pollen.softness = depth > 0.85 || focus > 0.4 ? 2 : focus > 0.2 ? 1 : 0;
+      pollen.softness = depth > SOFT_DEPTH ? 1 : 0;
+      pollen.size =
+        (POLLEN_SIZE[0] + depth ** 1.5 * POLLEN_SIZE[1]) * random(0.8, 1.1) * (pollen.softness ? SOFT_SIZE : 1);
       // Kenarın rüzgarıyla taşınma payı; yakın polenler biraz daha çok taşınır (derinlik hissi)
       const share = carry ? pickCarry(carry) : 0;
       pollen.carry = share * (0.92 + 0.16 * depth);
-      pollen.color = Math.random() < (share > LEADER_CARRY ? LEADER_YELLOW_SHARE : YELLOW_SHARE) ? 0 : 1;
-      pollen.alpha = Math.min(1, 0.55 + 0.45 * depth);
+      pollen.color = Math.floor(Math.random() * COLORS.length);
+      pollen.alpha = (0.6 + 0.4 * depth) * (pollen.softness ? SOFT_ALPHA : 1);
       pollen.rise = RISE_FAR + (RISE_NEAR - RISE_FAR) * depth;
       pollen.phase = random(0, Math.PI * 2);
       pollen.frequency = random(0.6, 1.6);
@@ -387,10 +394,10 @@ export default function PageTransition() {
         p.driftY = 0;
         p.delay = random(0, FORM_STAGGER);
         p.curve = random(-1, 1) * 0.08 * width; // yol boyunca yana savrulma
-        // Harfler okunaklı olsun: küçük ve çoğu net polen
-        p.size = random(1.8, 3.4) * sizeScale;
-        p.softness = Math.random() < 0.8 ? 0 : 1;
-        p.color = Math.random() < YELLOW_SHARE ? 0 : 1;
+        // Harfler okunaklı olsun: küçük, net, tek renk polen
+        p.size = random(2.2, 4) * sizeScale;
+        p.softness = 0;
+        p.color = NAME_COLOR;
         p.alpha = random(0.8, 1);
         p.phase = random(0, Math.PI * 2);
         p.frequency = random(0.6, 1.6);
@@ -775,7 +782,7 @@ export default function PageTransition() {
     >
       <div
         ref={curtainRef}
-        className="page-transition__curtain absolute inset-x-0 top-[-6%] h-[112%] bg-[linear-gradient(to_bottom,rgb(44_40_37/0)_0%,rgb(44_40_37/0.156)_1.34%,rgb(44_40_37/0.5)_2.68%,rgb(44_40_37/0.844)_4.02%,var(--color-logo)_5.36%,var(--color-logo)_94.64%,rgb(44_40_37/0.844)_95.98%,rgb(44_40_37/0.5)_97.32%,rgb(44_40_37/0.156)_98.66%,rgb(44_40_37/0)_100%)]"
+        className="page-transition__curtain absolute inset-x-0 top-[-6%] h-[112%] bg-[linear-gradient(to_bottom,rgb(255_255_255/0)_0%,rgb(255_255_255/0.156)_1.34%,rgb(255_255_255/0.5)_2.68%,rgb(255_255_255/0.844)_4.02%,var(--color-background)_5.36%,var(--color-background)_94.64%,rgb(255_255_255/0.844)_95.98%,rgb(255_255_255/0.5)_97.32%,rgb(255_255_255/0.156)_98.66%,rgb(255_255_255/0)_100%)]"
       />
       <canvas ref={canvasRef} width={0} height={0} className="page-transition__pollen absolute inset-0 size-full" />
     </div>
