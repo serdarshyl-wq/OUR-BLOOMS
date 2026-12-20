@@ -7,10 +7,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const DEG = Math.PI / 180;
-const TURN = 20; // açılmadan önce kaydırmayla yarım kart daha dön
 const UNFOLD_START = 0.23;
 const FIRST_LANDING = 0.74;
 const CAPTION_DURATION = 0.06;
+const settle = gsap.parseEase("power2.out");
 const clamp = gsap.utils.clamp(0, 1);
 const mix = (a, b, t) => a + (b - a) * t;
 const wrap = gsap.utils.wrap(-180, 180);
@@ -18,6 +18,13 @@ const wrap = gsap.utils.wrap(-180, 180);
 function ease(progress, start, end) {
   const t = clamp((progress - start) / (end - start));
   return t * t * (3 - 2 * t);
+}
+
+// power2.out doğrudan uygulanırsa kart halkadan en yüksek hızla ayrılır.
+// İlerlemeyi önce karesinden geçirerek hem kalkışı hem inişi yumuşat.
+function flightProgress(progress, start, end) {
+  const t = clamp((progress - start) / (end - start));
+  return settle(t * t);
 }
 
 // Başlık ve fiyatlar da kartlarla aynı zaman çizgisinde; ters yönde gecikme yok.
@@ -77,7 +84,7 @@ function poseAt(geo, card, angle, t) {
   const depth = matrix.m13 * x + matrix.m33 * z + matrix.m43;
   const scale = camera / (camera - depth);
   // Önce sütuna yaklaş, sonra kartı büyüt. Komşu fotoğraflar geçişte daha az örtüşür.
-  const size = mix(scale, 1, t * t);
+  const size = mix(scale, 1, t * t * (2 - t));
   const tx = mix(left * scale, card.x, t) / size;
   const ty = mix(top * scale, card.y, t) / size;
   const tz = camera * (1 - 1 / size);
@@ -129,13 +136,13 @@ function setupGallery(page) {
     }
     previous = p;
 
-    // Serbest dönüşten kaydırmaya yalnızca bir kez geç. CSS'in tur süresini veya
-    // saatini kopyalamıyoruz. Sıfıra dönene kadar aynı başlangıç açısı korunur.
-    if (p > 0 && !rotation) {
+    // Ortadaki yazı çıkarken halka serbestçe döner. İlk kart ayrıldığında açıyı
+    // devral, geri kaydırırken tüm kartlar halkaya dönünce CSS'e geri ver.
+    if (p > UNFOLD_START && !rotation) {
       spin?.pause();
       rotation = new DOMMatrix(getComputedStyle(spinner).transform);
       setLayers(true);
-    } else if (p === 0 && rotation) {
+    } else if (p <= UNFOLD_START && rotation) {
       setLayers(false);
       rotation = null;
       spin?.play();
@@ -148,16 +155,15 @@ function setupGallery(page) {
     title.style.transform = entrance === 1 ? "" : `translateY(${-100 * (1 - entrance)}%)`;
     track.style.visibility = p === 1 ? "hidden" : "";
 
-    const start = rotation ? Math.atan2(rotation.m31, rotation.m11) / DEG : 0;
-    const angle = start - TURN * ease(p, 0, UNFOLD_START);
+    const angle = rotation ? Math.atan2(rotation.m31, rotation.m11) / DEG : 0;
     rise(label, ease(p, FIRST_LANDING, 0.92));
 
     geo.cards.forEach((card, i) => {
-      const t = ease(p, card.start, card.land);
+      const t = flightProgress(p, card.start, card.land);
       const el = cards[i];
       const done = t === 1;
       el.style.visibility = done ? "hidden" : "";
-      el.style.transform = p === 0 || done ? "" : poseAt(geo, card, angle, t);
+      el.style.transform = !rotation || done ? "" : poseAt(geo, card, angle, t);
       // Dikey tablette son hücre iki sütun genişliğinde. Fotoğrafın oranını bozmadan devret.
       const fade = card.wide ? ease(t, 0.75, 1) : 0;
       if (card.wide) {

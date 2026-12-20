@@ -15,7 +15,7 @@ body:has(.gallery) .header {
 /* ---------- Sayfa ---------- */
 /* İçerik 343px: kenarlardan 16px. Scroll sabitlemesi: ızgaranın ilk satırında 1 kart (GalleryMotion) */
 .gallery {
-  @apply max-md:px-4 max-md:[--gallery-pin:60svh];
+  @apply max-md:px-4 max-md:[--gallery-pin:92.4svh];
 }
 /* Başlık → Seasonal: 57px (referanstan ölçüldü) */
 .gallery__seasonal {

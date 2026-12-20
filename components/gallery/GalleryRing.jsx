@@ -3,7 +3,7 @@ import { ARRANGEMENTS, seasonalImageSizes } from "@/components/gallery/SeasonalA
 
 /*
   Galeri halkası: Seasonal Arrangements'ın 9 görseli, ilk ekranda bir çembere dizilir; ortada GALLERY yazar.
-  İlk çizimde CSS döndürür. GalleryMotion kaydırma başlayınca o andaki açıyı devralır.
+  İlk çizimde CSS döndürür. GalleryMotion ilk kart ayrılınca o andaki açıyı devralır.
   Halka ve ızgara aynı --gallery-pin boyunca sabittir. JS kapalıysa veya azaltılmış hareket
   seçiliyse halka ve sabitleme devre dışı kalır.
 

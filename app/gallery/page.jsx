@@ -17,7 +17,7 @@ export const metadata = {
 */
 export default function Gallery() {
   return (
-    <main data-entrance="pending" className="gallery relative isolate px-10 pt-31.5 [--gallery-pin:100svh]">
+    <main data-entrance="pending" className="gallery relative isolate px-10 pt-31.5 [--gallery-pin:154svh]">
       <GalleryMotion />
       <GalleryRing />
 
