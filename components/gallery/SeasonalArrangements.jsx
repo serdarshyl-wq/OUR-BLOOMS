@@ -37,7 +37,7 @@ export default function SeasonalArrangements() {
         id="seasonal-title"
         className="seasonal__label w-42.5 shrink-0 overflow-hidden text-eyebrow font-bold tracking-[0.01em] text-caption uppercase"
       >
-        <span className="seasonal__label-inner block pending:translate-y-full">
+        <span className="seasonal__label-inner block motion-safe:pending:translate-y-full">
           Seasonal{" "}
           {/* Mobilde tek satır: br gizlenir */}
           <br className="seasonal__label-break" />
@@ -51,7 +51,7 @@ export default function SeasonalArrangements() {
           <li key={title} className="seasonal__card flex flex-col gap-3.75">
             {/* Ad + fiyat: Gallery scroll'unda kart yerine oturunca kendi kutusunun altından gelir (GalleryMotion) */}
             <div className="seasonal__card-head overflow-hidden leading-6.25">
-              <div className="seasonal__card-head-inner flex items-center gap-1.5 pending:translate-y-full">
+              <div className="seasonal__card-head-inner flex items-center gap-1.5 motion-safe:pending:translate-y-full">
                 <h3 className="seasonal__card-title text-[1.125rem] font-bold text-logo uppercase">
                   {title}
                 </h3>
@@ -66,7 +66,7 @@ export default function SeasonalArrangements() {
               kart 430'u geçince (1920+) 430/318.33 oranıyla eni ve boyu birlikte büyür.
               Gallery scroll'unda halkadaki kartı yerine oturana kadar gizli (GalleryMotion; pending: giriş öncesi durumu).
             */}
-            <div className="seasonal__image relative aspect-[430/318.33] min-h-[19.895625rem] w-full overflow-hidden rounded-[1.875rem] pending:opacity-0">
+            <div className="seasonal__image relative aspect-[430/318.33] min-h-[19.895625rem] w-full overflow-hidden rounded-[1.875rem] motion-safe:pending:opacity-0">
               <Image
                 src={src}
                 alt={alt}

@@ -27,9 +27,9 @@ body:has(.gallery) .header {
 .gallery-ring {
   @apply max-md:[--ring-col:calc(100cqw-2rem)] max-md:[--ring-img-h:19.895625rem];
 }
-/* Dik ekran: halka ekrandan biraz geniş (yan kartlar kenarda kesilir), daha yukarıdan bakılır */
+/* Kısa yatay ekranlarda da halka header'ın altındaki alana sığar. */
 .gallery-ring {
-  @apply max-md:[--ring-m:2] max-md:[--ring-t:110cqw] max-md:[--ring-pitch:-30deg] max-md:[--ring-shift:0.12] max-md:[--ring-text:0.074];
+  @apply max-md:[--ring-m:2] max-md:[--ring-t:min(81cqw,(100svh-4.4375rem)*1.12)] max-md:[--ring-pitch:-30deg] max-md:[--ring-shift:0.12] max-md:[--ring-text:0.074];
 }
 .gallery-ring__stage {
   @apply max-md:top-17.75;

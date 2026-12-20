@@ -12,9 +12,8 @@ export const metadata = {
   Responsive stiller: styles/responsive/*.css (gallery__*)
   İlk ekranda galeri halkası gösterilir; scroll'da halka statik görünüme döner (GalleryMotion). Başlık ve Seasonal
   ızgarası bu sırada gizlidir. data-entrance="pending" (pending:) giriş öncesi durumdur, GalleryMotion devralır;
-  js: sınıfları JS açıkken kalıcı yapıdır (globals.css). JS kapalıyken ikisi de uygulanmaz: statik görünüm aynen kalır.
-  --gallery-pin: başlık ve ızgaranın ilk scroll aralığında yerinde durduğu mesafe (ızgaranın ilk satırındaki kart
-  sayısına göre; mobil ve dikey tablette responsive dosyalarda).
+  JS kapalıysa veya azaltılmış hareket seçiliyse doğrudan statik ızgara görünür.
+  --gallery-pin: halkanın ızgaraya açıldığı kaydırma mesafesi.
 */
 export default function Gallery() {
   return (
@@ -27,10 +26,10 @@ export default function Gallery() {
         yerinde), sonra sayfayla kayar. Alttaki boşluk bu mesafeyi sağlar.
       */}
       <div className="gallery__pin">
-        <div className="gallery__pinned js:sticky js:top-31.5">
+        <div className="gallery__pinned gallery-motion:sticky gallery-motion:top-31.5">
           {/* Figma: Heading 1, 50/55 (kutu üstü 126px); geniş ekranda 1500px kutuda ortalı */}
-          <h1 className="gallery__title mx-auto max-w-375 text-h1 font-bold tracking-[-0.02em] text-heading uppercase pending:opacity-0">
-            Gallery
+          <h1 className="gallery__title mx-auto max-w-375 overflow-y-clip text-h1 font-bold tracking-[-0.02em] text-heading uppercase">
+            <span className="gallery__title-inner block motion-safe:pending:-translate-y-full">Gallery</span>
           </h1>
 
           <div className="gallery__seasonal mt-[4.979375rem]">
@@ -40,7 +39,7 @@ export default function Gallery() {
         {/* Tam piksele yuvarlanır: sabitlemeden sonraki içerik statik görünümdeki piksel hizasında kalır */}
         <div
           aria-hidden="true"
-          className="gallery__pin-space hidden h-(--gallery-pin) js:block supports-[height:round(1px,1px)]:h-[round(var(--gallery-pin),1px)]"
+          className="gallery__pin-space hidden h-(--gallery-pin) gallery-motion:block supports-[height:round(1px,1px)]:h-[round(var(--gallery-pin),1px)]"
         />
       </div>
 

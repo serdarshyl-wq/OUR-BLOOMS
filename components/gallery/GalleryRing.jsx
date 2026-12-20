@@ -3,14 +3,9 @@ import { ARRANGEMENTS, seasonalImageSizes } from "@/components/gallery/SeasonalA
 
 /*
   Galeri halkası: Seasonal Arrangements'ın 9 görseli, ilk ekranda bir çembere dizilir; ortada GALLERY yazar.
-  Halka sonsuz 360° döner. Sadece CSS (3D transform + CSS animasyonu, compositor'de çalışır): sayfa açılır
-  açılmaz ilk çizimde hazırdır ve döner. JS kapalıyken gösterilmez (js:, globals.css), sayfanın statik görünümü
-  (başlık + ızgara) aynen kalır. Scroll'da kartlar halkadan ızgaradaki yerlerine uçar (GalleryMotion).
-
-  Halka katmanı kendi izinde sticky'dir: iz boyunca ekranda sabit kalır (CSS'te ilk sabitleme aralığı kadar;
-  GalleryMotion izi son kart yerine oturana kadar uzatır), sonra sayfayla kayar. Katman sayfa içeriğinin altındadır
-  (-z-10, main isolate): halkadaki kartlar hep yerine oturmuş kartların düzleminin arkasında kalır, oturan kart da
-  halka kartlarının önünde görünür.
+  İlk çizimde CSS döndürür. GalleryMotion kaydırma başlayınca o andaki açıyı devralır.
+  Halka ve ızgara aynı --gallery-pin boyunca sabittir. JS kapalıysa veya azaltılmış hareket
+  seçiliyse halka ve sabitleme devre dışı kalır.
 
   Kartlar her ekran genişliğinde ızgaradaki kartla aynı boyuttadır (--ring-col x --ring-img-h, ızgaranın
   sütun hesabı; container: bu katman = sayfa genişliği). Halkadaki küçülme perspektifle yapılır: halka
@@ -47,7 +42,7 @@ export default function GalleryRing() {
   return (
     <div
       aria-hidden="true"
-      className="gallery-ring__track pointer-events-none absolute inset-x-0 top-0 -z-10 hidden h-[calc(100svh+var(--gallery-pin))] js:block"
+      className="gallery-ring__track pointer-events-none absolute inset-x-0 top-0 -z-10 hidden h-[calc(100svh+var(--gallery-pin))] gallery-motion:block"
     >
       <div className="gallery-ring sticky top-0 h-svh @container [--ring-col:calc((min(100cqw-5rem,max(93.75rem,100cqw-26.25rem))-13.125rem)/3)] [--ring-img-h:max(19.895625rem,var(--ring-col)*318.33/430)] [--ring-m:2.2] [--ring-r:calc(var(--ring-col)*var(--ring-m))] [--ring-t:min(74cqw,(100svh-5.1875rem)*1.3)] [--ring-pitch:-22deg] [--ring-tilt:-4deg] [--ring-shift:0.115] [--ring-text:0.05]">
         {/* Header'ın altında kalan alan; yanlara taşan kartlar kesilir (yatay kaydırma oluşmaz) */}
@@ -91,10 +86,11 @@ export default function GalleryRing() {
               </div>
             </div>
 
-            {/* Sayfa başlığıyla aynı stil ve boyut; ön ve arka sıra arasındaki boşluğun ortasında */}
-            <div className="absolute inset-0 flex translate-y-[calc(var(--ring-t)*var(--ring-text))] items-center justify-center">
-              <p className="gallery-ring__title text-h1 font-bold tracking-[-0.02em] text-heading uppercase">Gallery</p>
-            </div>
+          </div>
+
+          {/* Başlık 3B katmandan ayrı, ön ve arka sıra arasındaki boşluğun ortasında. */}
+          <div className="absolute inset-x-0 top-[calc(50%+var(--ring-t)*(var(--ring-text)-var(--ring-shift))-0.5lh)] overflow-hidden text-center text-h1 font-bold tracking-[-0.02em] text-heading uppercase">
+            <p className="gallery-ring__title">Gallery</p>
           </div>
         </div>
       </div>

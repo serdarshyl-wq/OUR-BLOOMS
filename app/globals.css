@@ -21,12 +21,9 @@
   }
 }
 
-/*
-  JS açıkken kalıcı yapı (js:): hareket bileşeni bu yapıyla çalışır (örn. Gallery halkası ve scroll sabitlemesi).
-  İlk çizimden itibaren uygulanır, JS kapalıyken uygulanmaz: statik görünüm aynen kalır.
-*/
-@custom-variant js {
-  @media (scripting: enabled) {
+/* Halka, sabitleme ve fazladan kaydırma mesafesi birlikte açılıp kapanır. */
+@custom-variant gallery-motion {
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
     @slot;
   }
 }

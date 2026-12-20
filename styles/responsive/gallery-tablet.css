@@ -99,7 +99,7 @@ body:has(.gallery) .header__menu {
 }
 /* Dik ekran: halka daha geniş, daha yukarıdan bakılır */
 .gallery-ring {
-  @apply md:max-lg:[--ring-t:80cqw] md:max-lg:[--ring-pitch:-28deg] md:max-lg:[--ring-shift:0.12] md:max-lg:[--ring-text:0.07];
+  @apply md:max-lg:[--ring-t:min(80cqw,(100svh-5.1875rem)*1.16)] md:max-lg:[--ring-pitch:-28deg] md:max-lg:[--ring-shift:0.12] md:max-lg:[--ring-text:0.07];
 }
 
 /* ---------- Seasonal Arrangements ---------- */
