@@ -22,6 +22,19 @@ body:has(.gallery) .header {
   @apply max-md:mt-14.25;
 }
 
+/* ---------- Galeri halkası ---------- */
+/* Kart = mobil ızgara kartı (tek sütun, kenarlardan 16px; görsel 318.33 yüksek); header 71px */
+.gallery-ring {
+  @apply max-md:[--ring-col:calc(100cqw-2rem)] max-md:[--ring-img-h:19.895625rem];
+}
+/* Dik ekran: halka ekrandan biraz geniş (yan kartlar kenarda kesilir), daha yukarıdan bakılır */
+.gallery-ring {
+  @apply max-md:[--ring-m:2] max-md:[--ring-t:110cqw] max-md:[--ring-pitch:-30deg] max-md:[--ring-shift:0.12] max-md:[--ring-text:0.074];
+}
+.gallery-ring__stage {
+  @apply max-md:top-17.75;
+}
+
 /* ---------- Seasonal Arrangements ---------- */
 /* Figma: dikey, gap 40; etiket üstte tek satır, kartlar alt alta (gap 20) */
 .seasonal {

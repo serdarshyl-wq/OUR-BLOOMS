@@ -1,6 +1,7 @@
 import Image from "next/image";
 
-const ARRANGEMENTS = [
+// Galeri halkası da (GalleryRing) bu listeyi ve görsel boyutlarını kullanır
+export const ARRANGEMENTS = [
   { title: "Dawn Bloom", price: "$55/Bunch", src: "/imgs/gallery4.webp", alt: "Sunflowers with dried flowers" },
   { title: "Solstice Stems", price: "$30/Bunch", src: "/imgs/gallery3.webp", alt: "Lilies and carnations in a white vase" },
   { title: "Whisper Greens", price: "$120/Bunch", src: "/imgs/gallery.webp", alt: "Tulips in a glass vase" },
@@ -11,6 +12,13 @@ const ARRANGEMENTS = [
   { title: "Skyline Bloom", price: "$75/Bunch", src: "/imgs/gallery1.webp", alt: "Red peony in a glass bottle" },
   { title: "Still Waters", price: "$250/Bunch", src: "/imgs/gallery15.webp", alt: "Pink tulips wrapped in paper" },
 ];
+
+// Yatay tablette tam genişlik 3 sütun; dikey tablette 2 sütun, son kart tam genişlik
+export function seasonalImageSizes(index) {
+  return `(min-width: 1920px) calc((100vw - 630px) / 3), (min-width: 1280px) 430px, (min-width: 1024px) calc((100vw - 80px) / 3), (min-width: 768px) ${
+    index === ARRANGEMENTS.length - 1 ? "calc(100vw - 40px)" : "calc((100vw - 60px) / 2)"
+  }, calc(100vw - 32px)`;
+}
 
 // Responsive stiller: styles/responsive/*.css (seasonal__*)
 export default function SeasonalArrangements() {
@@ -54,10 +62,7 @@ export default function SeasonalArrangements() {
                 src={src}
                 alt={alt}
                 fill
-                // Yatay tablette tam genişlik 3 sütun; dikey tablette 2 sütun, son kart tam genişlik
-                sizes={`(min-width: 1920px) calc((100vw - 630px) / 3), (min-width: 1280px) 430px, (min-width: 1024px) calc((100vw - 80px) / 3), (min-width: 768px) ${
-                  i === ARRANGEMENTS.length - 1 ? "calc(100vw - 40px)" : "calc((100vw - 60px) / 2)"
-                }, calc(100vw - 32px)`}
+                sizes={seasonalImageSizes(i)}
                 className="object-cover"
               />
             </div>

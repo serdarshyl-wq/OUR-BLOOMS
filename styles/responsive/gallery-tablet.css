@@ -24,6 +24,12 @@ body:has(.gallery) .header {
   @apply md:max-xl:px-5;
 }
 
+/* ---------- Galeri halkası ---------- */
+/* Kart görseli ızgaradaki gibi 318.33 yüksek (genişlik: aşağıda, her tablete göre sütun genişliği) */
+.gallery-ring {
+  @apply md:max-xl:[--ring-img-h:19.895625rem];
+}
+
 /* ---------- Seasonal Arrangements ---------- */
 /* Dikey, gap 40; etiket üstte tek satır, ızgara tam genişlik (20px sütun / 60px satır boşluğu desktop ile aynı) */
 .seasonal {
@@ -83,6 +89,19 @@ body:has(.gallery) .header__menu {
   @apply md:max-lg:hidden;
 }
 
+/* ---------- Galeri halkası ---------- */
+/*
+  Kart = 2 sütunlu ızgaranın kartı (kenarlardan 20px, 20px sütun boşluğu). Izgarada tam genişlik olan son kart
+  halkada diğerleriyle aynı boyuttadır (iki kat genişlikte komşularının üstüne binerdi).
+*/
+.gallery-ring {
+  @apply md:max-lg:[--ring-col:calc((100cqw-3.75rem)/2)];
+}
+/* Dik ekran: halka daha geniş, daha yukarıdan bakılır */
+.gallery-ring {
+  @apply md:max-lg:[--ring-t:80cqw] md:max-lg:[--ring-pitch:-28deg] md:max-lg:[--ring-shift:0.12] md:max-lg:[--ring-text:0.07];
+}
+
 /* ---------- Seasonal Arrangements ---------- */
 /* 2 sütun; tek kalan son kart (Still Waters) satırı doldurur */
 .seasonal__grid {
@@ -102,6 +121,12 @@ body:has(.gallery) .header__menu {
 }
 
 /* ===================== YATAY TABLET (lg:max-xl:) ===================== */
+
+/* ---------- Galeri halkası ---------- */
+/* Kart = 3 sütunlu tam genişlik ızgaranın kartı (kenarlardan 20px, 20px sütun boşluğu) */
+.gallery-ring {
+  @apply lg:max-xl:[--ring-col:calc((100cqw-5rem)/3)];
+}
 
 /* ---------- Seasonal Arrangements ---------- */
 /* Izgara desktop'taki gibi 3 sütun (1264'te 390px kartlar) — ezme yok */
