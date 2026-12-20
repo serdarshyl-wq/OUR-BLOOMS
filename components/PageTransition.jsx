@@ -46,9 +46,9 @@ const NAME_TRACKING = -0.02;
 const NAME_MAX_WIDTH = 0.8; // ekran genişliğinin en fazla bu oranı
 const NAME_MAX_SIZE = 0.2; // font boyutu ekran yüksekliğinin en fazla bu oranı
 // Harfleri dolduran polenler: aralık font boyutuna göre (her ekranda harfler aynı yoğunlukta dolar)
-const LETTER_STEP = 0.0375; // polenler arası mesafe, font boyutunun oranı
-const MIN_LETTER_STEP = 2.5; // px
-const MAX_LETTER_POLLEN = 1100;
+const LETTER_STEP = 0.033; // polenler arası mesafe, font boyutunun oranı
+const MIN_LETTER_STEP = 2.2; // px
+const MAX_LETTER_POLLEN = 1500;
 const LETTER_SIZE_FONT = 160; // harf polenlerinin tam boyutta olduğu font boyutu (px); küçük ekranda polenler de küçülür
 const MIN_LETTER_SIZE_SCALE = 0.6;
 const NAME_COLOR = 2; // isim tek ve güçlü renkle yazılır: yeşil #496D4A (COLORS sırası)
