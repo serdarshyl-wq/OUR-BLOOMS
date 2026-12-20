@@ -29,35 +29,44 @@ export default function SeasonalArrangements() {
       aria-labelledby="seasonal-title"
       className="seasonal flex w-full max-w-[max(93.75rem,calc(100%-21.25rem))] items-start"
     >
-      {/* Sol etiket sütunu (Figma: Caption 1, 170px) */}
+      {/*
+        Sol etiket sütunu (Figma: Caption 1, 170px). İç kutu: Gallery scroll'unda ilk kart oturunca kendi
+        kutusunun altından gelir (GalleryMotion; pending: giriş öncesi durumu).
+      */}
       <h2
         id="seasonal-title"
-        className="seasonal__label w-42.5 shrink-0 text-eyebrow font-bold tracking-[0.01em] text-caption uppercase"
+        className="seasonal__label w-42.5 shrink-0 overflow-hidden text-eyebrow font-bold tracking-[0.01em] text-caption uppercase"
       >
-        Seasonal{" "}
-        {/* Mobilde tek satır: br gizlenir */}
-        <br className="seasonal__label-break" />
-        Arrangements
+        <span className="seasonal__label-inner block pending:translate-y-full">
+          Seasonal{" "}
+          {/* Mobilde tek satır: br gizlenir */}
+          <br className="seasonal__label-break" />
+          Arrangements
+        </span>
       </h2>
 
       {/* Etiket + ızgara en fazla 1500px, sola yaslı (Figma). 3 sütun ızgara: 1280'de 330px kart, 20px sütun / 60px satır boşluğu */}
       <ul className="seasonal__grid grid flex-1 grid-cols-3 gap-x-5 gap-y-15">
         {ARRANGEMENTS.map(({ title, price, src, alt }, i) => (
           <li key={title} className="seasonal__card flex flex-col gap-3.75">
-            <div className="seasonal__card-head flex items-center gap-1.5 leading-6.25">
-              <h3 className="seasonal__card-title text-[1.125rem] font-bold text-logo uppercase">
-                {title}
-              </h3>
-              <p className="seasonal__card-price text-meta font-bold tracking-[-0.02em] text-body-2">
-                {price}
-              </p>
+            {/* Ad + fiyat: Gallery scroll'unda kart yerine oturunca kendi kutusunun altından gelir (GalleryMotion) */}
+            <div className="seasonal__card-head overflow-hidden leading-6.25">
+              <div className="seasonal__card-head-inner flex items-center gap-1.5 pending:translate-y-full">
+                <h3 className="seasonal__card-title text-[1.125rem] font-bold text-logo uppercase">
+                  {title}
+                </h3>
+                <p className="seasonal__card-price text-meta font-bold tracking-[-0.02em] text-body-2">
+                  {price}
+                </p>
+              </div>
             </div>
 
             {/*
               Yükseklik: 430px karta kadar 318.33 sabit (Figma, sadece yatay büyür);
               kart 430'u geçince (1920+) 430/318.33 oranıyla eni ve boyu birlikte büyür.
+              Gallery scroll'unda halkadaki kartı yerine oturana kadar gizli (GalleryMotion; pending: giriş öncesi durumu).
             */}
-            <div className="seasonal__image relative aspect-[430/318.33] min-h-[19.895625rem] w-full overflow-hidden rounded-[1.875rem]">
+            <div className="seasonal__image relative aspect-[430/318.33] min-h-[19.895625rem] w-full overflow-hidden rounded-[1.875rem] pending:opacity-0">
               <Image
                 src={src}
                 alt={alt}

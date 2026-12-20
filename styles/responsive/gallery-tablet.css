@@ -103,6 +103,11 @@ body:has(.gallery) .header__menu {
 }
 
 /* ---------- Seasonal Arrangements ---------- */
+/* Scroll sabitlemesi: ızgaranın ilk satırında 2 kart (GalleryMotion) */
+.gallery {
+  @apply md:max-lg:[--gallery-pin:80svh];
+}
+
 /* 2 sütun; tek kalan son kart (Still Waters) satırı doldurur */
 .seasonal__grid {
   @apply md:max-lg:grid-cols-2;
