@@ -8,6 +8,19 @@
 @import "../styles/responsive/about-mobile.css";
 @import "../styles/responsive/about-tablet.css";
 
+/*
+  Giriş öncesi durum (pending:): data-entrance="pending" taşıyan sayfada elemanlar, ilk çizimden itibaren
+  girişlerinin ilk karesinde durur (sayfa yenilenince görünüp sonra gizlenme sıçraması olmaz). Hareket bileşeni
+  yüklenince işareti kaldırır ve aynı durumu kendisi kurar. JS kapalıyken uygulanmaz: statik görünüm aynen kalır.
+*/
+@custom-variant pending {
+  @media (scripting: enabled) {
+    [data-entrance="pending"] & {
+      @slot;
+    }
+  }
+}
+
 :root {
   /* Figma renk paleti */
   --background: #ffffff;

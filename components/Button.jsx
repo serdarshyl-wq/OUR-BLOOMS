@@ -8,6 +8,7 @@ import TransitionLink from "@/components/TransitionLink";
  * Giriş animasyonu için katmanlı kurulur (statik görünüm tek parça buton ile aynı):
  * dolgu ayrı katman (ortadan büyür), yazı kendi kutusunda (kutunun altından gelir).
  * Animasyon: CtaMotion (ana sayfa), AboutMotion (About).
+ * pending: sınıfları sadece data-entrance="pending" taşıyan sayfada (About) giriş öncesi durumu verir.
  */
 export default function Button({ href, children, className = "" }) {
   return (
@@ -15,9 +16,9 @@ export default function Button({ href, children, className = "" }) {
       href={href}
       className={`button relative flex items-center rounded-sm px-3 pt-2 pb-1.5 text-btn font-semibold tracking-[-0.02em] text-logo uppercase ${className}`}
     >
-      <span aria-hidden="true" className="button__fill absolute inset-0 rounded-sm bg-button" />
+      <span aria-hidden="true" className="button__fill absolute inset-0 rounded-sm bg-button pending:scale-0" />
       <span className="button__label relative overflow-y-clip">
-        <span className="button__label-inner flex items-center gap-2.5">
+        <span className="button__label-inner flex items-center gap-2.5 pending:translate-y-full">
           <span aria-hidden="true" className="size-1 translate-y-[-0.09375rem] rounded-full bg-current" />
           {children}
         </span>

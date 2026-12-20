@@ -54,8 +54,9 @@ function layoutTop(element) {
   - Büyük cümle ve paragraflar harf harf, scroll'a bağlı soldan sağa belirginleşir.
   - Görseller ortalarından büyüyerek gelir, içlerinde hafif parallax ile kayar.
   - Buton ana sayfadaki gibi gelir: dolgu ortadan büyür, yazı kendi kutusunun altından gelir.
-  Sayfa geçişiyle gelindiyse girişler perde ekrandan çıkınca başlar; doğrudan açılışta ilk ekrandakiler
-  (yazı blokları dahil) statik kalır.
+  Sayfa geçişiyle gelindiyse girişler perde ekrandan çıkınca başlar; doğrudan açılışta (yenileme dahil) hemen
+  başlar. Giriş öncesi durum sayfa açılır açılmaz CSS ile çizilir (pending: sınıfları, data-entrance="pending"):
+  sunucudan gelen sayfa elemanları görünür çizip JS yüklenince gizlemez, sıçrama olmaz.
   Sayfayı bulmak için görünmez bir işaret elemanı bırakır (main'in içindedir).
 */
 export default function AboutMotion() {
@@ -66,8 +67,11 @@ export default function AboutMotion() {
   // Başlangıç durumları ilk çizimden önce kurulur
   useLayoutEffect(() => {
     const page = markerRef.current.parentElement;
-    // Sayfa geçişiyle mi gelindi (perde örtüyor), yoksa doğrudan açılış mı
-    const covered = isPageCovered();
+    /*
+      CSS'teki giriş öncesi durumu devral: işaret kaldırılır, aynı durum aşağıda gsap ile kurulur (aynı karede,
+      arada çizim olmaz). İşaret her durumda kaldırılır; kalırsa elemanlar gizli kalırdı.
+    */
+    page.removeAttribute("data-entrance");
     const revealedChars = [];
 
     const ctx = gsap.context(() => {
@@ -77,13 +81,9 @@ export default function AboutMotion() {
         Who We Are ile aynı görünüm). Harf başına tween kurulmaz: opaklıklar tek bir ScrollTrigger'ın ilerlemesinden
         hesaplanır. Böylece kurulumda stil okunmaz (yüzlerce harfte okuma/yazma sırası sayfa geçişinde takılma
         yapıyordu) ve her karede sadece değişen harfler yazılır.
-        Doğrudan açılışta ilk satırı ekranda olan blok statik kalır: sunucudan gelen sayfa onu tam opak çizdi,
-        JS yüklenince sönmesi sıçrama olurdu.
       */
       page.querySelectorAll(".story__heading, .story__text").forEach((block) => {
         const chars = [...block.querySelectorAll(".story__char")];
-        if (!covered && chars[0].getBoundingClientRect().top < window.innerHeight) return;
-
         const length = 1 + (chars.length - 1) * CHAR_STAGGER;
         const shown = chars.map(() => null);
         const render = (progress) => {
@@ -129,13 +129,6 @@ export default function AboutMotion() {
           },
         );
       });
-
-      /*
-        Doğrudan açılışta (sayfa geçişi yok) ilk ekrandakiler statik kalır: sunucudan gelen sayfa onları zaten
-        görünür çizdi, JS yüklenince gizlenip yeniden gelmeleri sıçrama olurdu. Sayfa geçişiyle gelindiyse
-        perde örttüğü için hepsi girişle gelir.
-      */
-      const staticLine = covered ? -Infinity : window.scrollY + window.innerHeight * START;
 
       // Giriş öncesi durum ve oynatılacak zaman çizelgesi
       const createEntry = (element) => {
@@ -183,9 +176,7 @@ export default function AboutMotion() {
         ...page.querySelectorAll(
           ".about__rise, .story__portrait, .story__gallery-item, .story__wide, .story__button",
         ),
-      ]
-        .filter((element) => layoutTop(element) > staticLine)
-        .map(createEntry);
+      ].map(createEntry);
     });
     contextRef.current = ctx;
 
@@ -198,7 +189,7 @@ export default function AboutMotion() {
   }, []);
 
   /*
-    Girişler perde ekrandan çıkınca (sayfa geçişiyle gelindiyse) ya da hemen başlar:
+    Girişler perde ekrandan çıkınca (sayfa geçişiyle gelindiyse) ya da hemen (doğrudan açılış / yenileme) başlar:
     ekranda (veya üstünde) olanlar sayfa sırasıyla arka arkaya açılır, diğerleri ekrana girince açılır.
   */
   useEffect(() => {
