@@ -62,7 +62,8 @@ body:has(.gallery) .header {
   @apply md:max-xl:max-w-100;
 }
 .services__image {
-  @apply md:max-xl:aspect-370/619;
+  /* Uzun kadrajda üstte ve altta %5 pay, fotoğrafı en fazla %10 büyütür. */
+  @apply md:max-xl:aspect-370/619 md:max-xl:[--services-bleed:-5%];
 }
 
 /* ---------- Footer ---------- */

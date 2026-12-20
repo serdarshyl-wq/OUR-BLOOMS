@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ServicesMotion from "./ServicesMotion";
 
 const SERVICES = [
   {
@@ -28,14 +29,14 @@ export default function Services() {
   return (
     <section
       aria-labelledby="services-title"
-      className="services flex w-full max-w-[max(93.75rem,calc(100%-21.25rem))] items-start pt-25"
+      className="services flex w-full max-w-[max(93.75rem,calc(100%-21.25rem))] items-start pt-25 motion-safe:pending:invisible"
     >
       {/* Sol etiket sütunu (liste 243.78px'ten başlar) */}
       <h2
         id="services-title"
-        className="services__label w-[12.73625rem] shrink-0 text-eyebrow font-bold tracking-[0.01em] text-logo uppercase"
+        className="services__label w-[12.73625rem] shrink-0 overflow-y-clip text-eyebrow font-bold tracking-[0.01em] text-logo uppercase"
       >
-        Services
+        <span className="services__rise block">Services</span>
       </h2>
 
       {/*
@@ -46,26 +47,37 @@ export default function Services() {
       */}
       <ul className="services__list flex flex-1 flex-col gap-10">
         {SERVICES.map(({ title, text, src, alt }) => (
-          <li
-            key={title}
-            className="services__item relative flex gap-5 py-7.5 before:absolute before:inset-x-0 before:-top-px before:h-0.5 before:bg-line"
-          >
+          <li key={title} className="services__item relative flex gap-5 py-7.5">
+            {/* İki maske aynı hızla açılır, tek parça çizginin kalınlığı değişmez. */}
+            <div aria-hidden="true" className="services__line absolute inset-x-0 -top-px h-0.5 overflow-hidden">
+              <div className="services__line-mask size-full overflow-hidden">
+                <div className="services__line-fill size-full bg-line" />
+              </div>
+            </div>
+
             <div className="services__text flex max-w-125 flex-1 flex-col gap-6">
-              <h3 className="services__title text-h1 font-bold tracking-[-0.02em] text-heading uppercase">
-                {title}
+              <h3 className="services__title overflow-y-clip text-h1 font-bold tracking-[-0.02em] text-heading uppercase">
+                <span className="services__rise block">{title}</span>
               </h3>
-              <p className="services__body text-body font-normal tracking-tight text-logo">
-                {text}
+              <p className="services__body overflow-y-clip text-body font-normal tracking-tight text-logo">
+                <span className="services__rise block">{text}</span>
               </p>
             </div>
 
             <div className="services__image relative aspect-[488.11/421] flex-1 overflow-hidden rounded-[1.875rem]">
-              {/* Orijinal çözünürlük: Next.js yeniden sıkıştırmaz */}
-              <Image src={src} alt={alt} fill unoptimized className="object-cover" />
+              {/* Maske kart boyutunda kalır. Yalnızca içindeki görsel paralaks için taşar. */}
+              <div className="services__mask absolute inset-0 overflow-hidden">
+                <div className="services__photo absolute inset-0">
+                  <div className="services__media absolute inset-0 gallery-motion:inset-y-[var(--services-bleed,-13%)]">
+                    <Image src={src} alt={alt} fill unoptimized className="object-cover" />
+                  </div>
+                </div>
+              </div>
             </div>
           </li>
         ))}
       </ul>
+      <ServicesMotion />
     </section>
   );
 }
