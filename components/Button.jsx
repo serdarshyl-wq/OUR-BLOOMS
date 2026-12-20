@@ -7,7 +7,7 @@ import TransitionLink from "@/components/TransitionLink";
  *
  * Giriş animasyonu için katmanlı kurulur (statik görünüm tek parça buton ile aynı):
  * dolgu ayrı katman (ortadan büyür), yazı kendi kutusunda (kutunun altından gelir).
- * Animasyon: CtaMotion.
+ * Animasyon: CtaMotion (ana sayfa), AboutMotion (About).
  */
 export default function Button({ href, children, className = "" }) {
   return (
