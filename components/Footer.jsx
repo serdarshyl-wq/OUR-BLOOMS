@@ -31,7 +31,7 @@ export default function Footer() {
           className="object-cover object-[50%_40%]"
         />
         {/* Rüzgarda kıpırdayan yapraklar: aynı fotoğraf, aynı kadraj (WebGL; ilk kareye kadar görünmez) */}
-        <MotionOnly>
+        <MotionOnly fullEffects>
           <FooterPetals />
         </MotionOnly>
         {/* Alttan koyulaşan zeytin tonlu katman (referanstan ölçüldü) */}
@@ -41,7 +41,7 @@ export default function Footer() {
         />
 
         {/* Rüzgarda akan polenler: kartın üst %60'ı (yazı alanına girmez) */}
-        <MotionOnly>
+        <MotionOnly fullEffects>
           <FooterPollen />
         </MotionOnly>
 

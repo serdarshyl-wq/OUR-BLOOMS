@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { ReactLenis } from "lenis/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { monitorSafariFrames } from "./safariPower";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,8 +22,14 @@ export default function LenisProvider({ children }) {
 
     const lenis = lenisRef.current?.lenis;
     lenis?.on("scroll", ScrollTrigger.update);
+    const stopMonitoring = monitorSafariFrames((limited) => {
+      // Geçişlerin kaydırma kilidini koruyarak tekerleği tarayıcıya bırak.
+      const instance = lenisRef.current?.lenis;
+      if (instance) instance.options.smoothWheel = !limited;
+    });
 
     return () => {
+      stopMonitoring?.();
       gsap.ticker.remove(update);
       lenis?.off("scroll", ScrollTrigger.update);
     };

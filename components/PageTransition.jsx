@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useLenis } from "lenis/react";
 import gsap from "gsap";
+import { getFrameProfile } from "./safariPower";
 import { emitPageReveal, registerPageTransition, setPageCovered } from "./pageTransitionState";
 
 /*
@@ -251,6 +252,7 @@ export default function PageTransition() {
     let width = 0;
     let height = 0;
     let maxPollen = MIN_POLLEN;
+    let lightweight = false;
     let sprites = null;
     const pool = [];
     let time = 0;
@@ -301,11 +303,13 @@ export default function PageTransition() {
       const rect = root.getBoundingClientRect();
       width = rect.width;
       height = rect.height;
-      const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+      const dpr = Math.min(window.devicePixelRatio || 1, lightweight ? 1 : MAX_DPR);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
       maxPollen = Math.max(MIN_POLLEN, Math.min(MAX_POLLEN, Math.round((width * height) / PIXELS_PER_POLLEN)));
+      if (lightweight) maxPollen = Math.round(maxPollen * 0.4);
+      if (!drawing && pool.length > maxPollen) pool.length = maxPollen;
       while (pool.length < maxPollen) pool.push({ active: false });
     };
 
@@ -340,6 +344,11 @@ export default function PageTransition() {
       setFont(size); // canvas boyutu değişince ayarlar sıfırlanır
       text.fillStyle = "#fff";
       text.fillText(name, pad, pad + ascent);
+      // Düşük çözünürlükte ince harflerin polenleri kesintiye uğramasın.
+      if (lightweight) {
+        text.lineWidth = size * 0.045;
+        text.strokeText(name, pad, pad + ascent);
+      }
       const { data, width: textWidth, height: textHeight } = text.getImageData(0, 0, textCanvas.width, textCanvas.height);
       const inside = (x, y) => {
         const px = Math.round(x);
@@ -359,7 +368,8 @@ export default function PageTransition() {
         }
       }
       // Fazlası rastgele elenir
-      while (points.length > MAX_LETTER_POLLEN) points.splice(Math.floor(Math.random() * points.length), 1);
+      const limit = lightweight ? 900 : MAX_LETTER_POLLEN;
+      while (points.length > limit) points.splice(Math.floor(Math.random() * points.length), 1);
       return { points, size };
     };
 
@@ -395,7 +405,7 @@ export default function PageTransition() {
         p.delay = random(0, FORM_STAGGER);
         p.curve = random(-1, 1) * 0.08 * width; // yol boyunca yana savrulma
         // Harfler okunaklı olsun: küçük, net, tek renk polen
-        p.size = random(2.2, 4) * sizeScale;
+        p.size = random(2.2, 4) * sizeScale * (lightweight ? 1.2 : 1);
         p.softness = 0;
         p.color = NAME_COLOR;
         p.alpha = random(0.8, 1);
@@ -563,6 +573,8 @@ export default function PageTransition() {
     // ---------- Katman ----------
 
     const show = () => {
+      // Perde açıkken çözünürlüğü ve harflerin yoğunluğunu değiştirme.
+      if (!drawing) lightweight = getFrameProfile() === "limited";
       if (!sprites) sprites = createSprites();
       resize();
       gsap.killTweensOf(state);
