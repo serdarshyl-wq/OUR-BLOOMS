@@ -2,6 +2,7 @@ import localFont from "next/font/local";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import LenisProvider from "@/components/LenisProvider";
+import MotionOnly from "@/components/MotionOnly";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";
@@ -34,13 +35,14 @@ export default function RootLayout({ children }) {
       className={`${outfit.variable} ${caprasimo.variable} h-full antialiased scrollbar-none [&::-webkit-scrollbar]:hidden`}
     >
       <body className="min-h-full flex flex-col font-sans">
-        <LenisProvider>
-          <Header />
-          {/* Sayfa geçişi (polen perdesi): efekti sayfanınkinden önce kurulur */}
-          <PageTransition />
-          {children}
-          <Footer />
-        </LenisProvider>
+        <Header />
+        <MotionOnly>
+          <LenisProvider>
+            <PageTransition />
+          </LenisProvider>
+        </MotionOnly>
+        {children}
+        <Footer />
       </body>
     </html>
   );

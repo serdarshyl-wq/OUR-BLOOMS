@@ -1,6 +1,7 @@
 import Button from "@/components/Button";
 import RevealText from "@/components/RevealText";
 import CtaMotion from "@/components/home/CtaMotion";
+import MotionOnly from "@/components/MotionOnly";
 
 /**
  * Üst etiket + başlık + "About us" butonu.
@@ -38,7 +39,11 @@ export default function CtaBlock({
         About us
       </Button>
 
-      {reveal && <CtaMotion />}
+      {reveal && (
+        <MotionOnly>
+          <CtaMotion />
+        </MotionOnly>
+      )}
     </section>
   );
 }

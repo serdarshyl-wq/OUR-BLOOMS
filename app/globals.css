@@ -14,7 +14,7 @@
   yüklenince işareti kaldırır ve aynı durumu kendisi kurar. JS kapalıyken uygulanmaz: statik görünüm aynen kalır.
 */
 @custom-variant pending {
-  @media (scripting: enabled) {
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
     [data-entrance="pending"] & {
       @slot;
     }

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import HeroMotion from "./HeroMotion";
+import MotionOnly from "@/components/MotionOnly";
 import { STAR_SIZE, STAR_PATH } from "./heroStar";
 
 export default function Hero() {
@@ -78,7 +79,9 @@ export default function Hero() {
         </div>
       </div>
 
-      <HeroMotion />
+      <MotionOnly>
+        <HeroMotion />
+      </MotionOnly>
     </section>
   );
 }

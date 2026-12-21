@@ -10,7 +10,9 @@ gsap.registerPlugin(ScrollTrigger);
 function entrance(trigger) {
   return gsap.timeline({
     defaults: { duration: 0.85, ease: "power3.out" },
-    scrollTrigger: { trigger, start: "top 90%", once: true },
+    // Tercih sayfanın altında değişirse ölçüm sırasında tetikleyicileri silme.
+    // Tamamlanmış giriş geri kaydırmada yeniden oynamaz.
+    scrollTrigger: { trigger, start: "top 90%", toggleActions: "play none none none" },
   });
 }
 

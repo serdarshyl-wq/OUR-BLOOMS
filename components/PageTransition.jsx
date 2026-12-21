@@ -762,11 +762,17 @@ export default function PageTransition() {
       history.scrollRestoration = previousRestoration;
       formCall?.kill();
       gsap.killTweensOf(state);
-      if (phase !== "idle") lenisRef.current?.start();
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduced && phase !== "idle") lenisRef.current?.start();
       setPageCovered(false);
       finish();
       pathListeners.clear();
       pathListenersRef.current = null;
+      // Tercih perde kapanırken değişirse tıklamayı veya geri/ileri isteğini kaybetme.
+      if (pending && reduced) {
+        if (pending.type === "link") routerRef.current.push(pending.href);
+        else navigate(pending);
+      }
     };
   }, []);
 

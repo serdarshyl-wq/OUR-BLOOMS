@@ -100,6 +100,9 @@ export default function HeroMotion() {
 
     return () => {
       ctx.revert();
+      // Intro da aynı görseli ölçekler. İki efekt hangi sırayla kapanırsa
+      // kapansın statik kadraj ve rozetin açısı geri gelsin.
+      gsap.set([media, star], { clearProps: "transform,transformOrigin" });
       entranceRef.current = null;
       shape.setAttribute("d", STAR_PATH);
     };

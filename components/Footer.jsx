@@ -2,6 +2,7 @@ import Image from "next/image";
 import FooterPetals from "./FooterPetals";
 import FooterPollen from "./FooterPollen";
 import FooterTextMotion from "./FooterTextMotion";
+import MotionOnly from "./MotionOnly";
 
 // "Our Blooms." harfleri: [harf, fazla mı] — fazla harfler "OB." dışındakilerdir
 const LOGO = [
@@ -30,7 +31,9 @@ export default function Footer() {
           className="object-cover object-[50%_40%]"
         />
         {/* Rüzgarda kıpırdayan yapraklar: aynı fotoğraf, aynı kadraj (WebGL; ilk kareye kadar görünmez) */}
-        <FooterPetals />
+        <MotionOnly>
+          <FooterPetals />
+        </MotionOnly>
         {/* Alttan koyulaşan zeytin tonlu katman (referanstan ölçüldü) */}
         <div
           aria-hidden="true"
@@ -38,7 +41,9 @@ export default function Footer() {
         />
 
         {/* Rüzgarda akan polenler: kartın üst %60'ı (yazı alanına girmez) */}
-        <FooterPollen />
+        <MotionOnly>
+          <FooterPollen />
+        </MotionOnly>
 
         {/*
           Logo harflere bölünür: animasyonda fazla harfler "OB."nin arasında açılıp "Our Blooms." olur, sonra kapanıp "OB." kalır.
@@ -63,7 +68,9 @@ export default function Footer() {
           </p>
         </div>
 
-        <FooterTextMotion />
+        <MotionOnly>
+          <FooterTextMotion />
+        </MotionOnly>
       </div>
     </footer>
   );

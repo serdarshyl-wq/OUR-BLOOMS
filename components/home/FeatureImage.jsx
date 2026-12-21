@@ -1,5 +1,6 @@
 import Image from "next/image";
 import FeatureImageMotion from "./FeatureImageMotion";
+import MotionOnly from "@/components/MotionOnly";
 
 /*
   Görsel kutusu (feature-image__media) görselin kendi oranındadır (2:3), kutunun tam genişliğinde
@@ -19,7 +20,9 @@ export default function FeatureImage() {
           className="object-cover"
         />
       </div>
-      <FeatureImageMotion />
+      <MotionOnly>
+        <FeatureImageMotion />
+      </MotionOnly>
     </div>
   );
 }

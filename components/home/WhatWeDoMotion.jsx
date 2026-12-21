@@ -35,11 +35,12 @@ export default function WhatWeDoMotion() {
     const list = section.querySelector(".wwd__list");
     const title = section.querySelector(".wwd__title");
     const subtitle = section.querySelector(".wwd__subtitle");
+    const chars = section.querySelectorAll(".wwd__char");
 
     const ctx = gsap.context(() => {
       // Başlık bloğu: başlığın üstü ekranın %80'inden alt metnin altı %45'ine gelene kadar
       gsap.fromTo(
-        section.querySelectorAll(".wwd__char"),
+        chars,
         { opacity: TEXT_START_OPACITY },
         {
           opacity: 1,
@@ -84,6 +85,7 @@ export default function WhatWeDoMotion() {
 
     return () => {
       ctx.revert();
+      chars.forEach((char) => char.style.removeProperty("opacity"));
       contextRef.current = null;
       itemsRef.current = [];
     };

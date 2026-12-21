@@ -1,6 +1,7 @@
 import Image from "next/image";
 import RevealText from "@/components/RevealText";
 import WhatWeDoMotion from "./WhatWeDoMotion";
+import MotionOnly from "@/components/MotionOnly";
 
 const SERVICES = [
   {
@@ -74,7 +75,9 @@ export default function WhatWeDo() {
           </li>
         ))}
       </ol>
-      <WhatWeDoMotion />
+      <MotionOnly>
+        <WhatWeDoMotion />
+      </MotionOnly>
 
       {/* Başlık bloğu (Figma sırası: listenin altında, sümbül görselinin üstünde) */}
       <div className="flex w-full flex-col gap-10 text-center">

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import CarouselMotion from "./CarouselMotion";
+import MotionOnly from "@/components/MotionOnly";
 
 /*
   Görsel kutusu (carousel__media) görselin kendi oranındadır ve kartın %105'i genişliğindedir:
@@ -31,7 +32,9 @@ export default function Carousel() {
           </div>
         </div>
       ))}
-      <CarouselMotion />
+      <MotionOnly>
+        <CarouselMotion />
+      </MotionOnly>
     </section>
   );
 }

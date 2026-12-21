@@ -1,5 +1,6 @@
 import OurStory from "@/components/about/OurStory";
 import AboutMotion from "@/components/about/AboutMotion";
+import MotionOnly from "@/components/MotionOnly";
 
 export const metadata = {
   title: "About | Our Blooms",
@@ -25,7 +26,9 @@ export default function About() {
         <OurStory />
       </div>
 
-      <AboutMotion />
+      <MotionOnly>
+        <AboutMotion />
+      </MotionOnly>
     </main>
   );
 }

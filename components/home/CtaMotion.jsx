@@ -68,6 +68,7 @@ export default function CtaMotion() {
 
     return () => {
       ctx.revert();
+      chars.forEach((char) => char.style.removeProperty("opacity"));
       contextRef.current = null;
       buttonTimelineRef.current = null;
     };

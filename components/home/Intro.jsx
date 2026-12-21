@@ -134,10 +134,13 @@ export default function Intro() {
 
     const mm = gsap.matchMedia();
 
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      // Sayfa yenilenince tarayıcı eski kaydırma konumuna dönmesin: geçiş hero'ya iner
-      const previousRestoration = history.scrollRestoration;
-      history.scrollRestoration = "manual";
+    // Tercih sonradan değişirse intro yeniden başlamasın veya sayfayı başa sarmasın.
+    mm.add("(prefers-reduced-motion: reduce)", markIntroFinished);
+    mm.add("(prefers-reduced-motion: no-preference)", (ctx) => {
+      if (isIntroFinished()) {
+        gsap.set(overlayRef.current, { display: "none" });
+        return;
+      }
       window.scrollTo(0, 0);
 
       runningRef.current = true;
@@ -322,7 +325,9 @@ export default function Intro() {
         },
         onComplete: () => {
           flow.kill();
-          gsap.delayedCall(OUTRO_DELAY, playOutro);
+          ctx.add(() => {
+            gsap.delayedCall(OUTRO_DELAY, () => ctx.add(playOutro));
+          });
         },
       });
 
@@ -345,7 +350,6 @@ export default function Intro() {
 
       return () => {
         gsap.ticker.remove(waitForSmoothFrames);
-        history.scrollRestoration = previousRestoration;
         // Intro yarıda kesilirse (sayfadan ayrılma) kaydırma kilidi kalmasın
         if (runningRef.current) {
           runningRef.current = false;
