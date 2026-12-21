@@ -11,6 +11,7 @@ export default function WorkWithUs() {
       paddingX="px-10"
       innerWidth="w-100"
       eyebrowSize="text-[0.875rem] leading-5"
+      reveal
     />
   );
 }
